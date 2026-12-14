@@ -1,0 +1,3 @@
+scenario,lam_live,lam_occ,lam_fov,n_post_tau_support_ticks,max_abs_b_eq5_minus_piecewise,mean_abs_b_diff,p95_abs_b_diff,share_abs_b_diff_gt_0.1_pct,OOF_IFU_transitions_of_stale_entities,mean_jump_eq5_at_transition,max_jump_eq5_at_transition,jumps_eq5_beyond_max_smooth_decay,jumps_piecewise_beyond_max_smooth_decay,max_abs_halo_eq6_minus_piecewise_m,mean_belief_piecewise_OOF,mean_belief_piecewise_IFU,share_post_tau_belief_below_0.5_pct
+lossless (dense_G),0.08,0.017,0.37,4040,0.7494,0.1252,0.5327,31.56,11,0.3929,0.7493,10,0,2.545,0.321,0.3196,77.35
+"Ccal p=0.058, T_B=2.39 s (50 CRN, dense_G)",0.08,0.017,0.37,199463,0.7547,0.1328,0.5437,33.81,549,0.4048,0.7545,505,0,2.545,0.3104,0.3183,78.51

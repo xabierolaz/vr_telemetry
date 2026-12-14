@@ -1,0 +1,15 @@
+{
+  "python": "3.12.6",
+  "numpy": "2.5.2",
+  "pandas": "3.1.0",
+  "scipy": "1.18.1",
+  "opencv": "5.0.0",
+  "torch": "2.11.0+cu128",
+  "ultralytics": "8.4.86",
+  "matplotlib": "3.11.2",
+  "pyav": "19.0.2",
+  "libavcodec(pyav)": "(63, 1, 102)",
+  "ffmpeg": "ffmpeg version 8.1.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffmpeg_config_x264_x265": "configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-lcms2 --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --en",
+  "gpu": "NVIDIA GeForce RTX 5090"
+}

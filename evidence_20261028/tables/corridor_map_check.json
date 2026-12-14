@@ -1,0 +1,65 @@
+{
+  "funnel": {
+    "raw": 487,
+    "range_gate_rejected": 23,
+    "row_gate_rejected": 70,
+    "accepted": 394
+  },
+  "verification": {
+    "A1": {
+      "n_authors": 248,
+      "n_recomputed": 248,
+      "n_matched": 248,
+      "n_missing": 0,
+      "max_abs_diff_m": 0.0
+    },
+    "A2": {
+      "n_authors": 392,
+      "n_recomputed": 392,
+      "n_matched": 392,
+      "n_missing": 0,
+      "max_abs_diff_m": 0.0
+    },
+    "A3": {
+      "n_authors": 392,
+      "n_recomputed": 392,
+      "n_matched": 392,
+      "n_missing": 0,
+      "max_abs_diff_m": 0.0
+    },
+    "A4": {
+      "n_authors": 394,
+      "n_recomputed": 394,
+      "n_matched": 394,
+      "n_missing": 0,
+      "max_abs_diff_m": 0.0
+    },
+    "A4_position_max_diff_m": 0.069
+  },
+  "row_endpoint_nearest_gt": [
+    [
+      "A",
+      0,
+      "P1",
+      4.3
+    ],
+    [
+      "A",
+      1,
+      "P9",
+      10.6
+    ],
+    [
+      "B",
+      0,
+      "T_B1",
+      4.8
+    ],
+    [
+      "B",
+      1,
+      "T_B3",
+      8.6
+    ]
+  ]
+}

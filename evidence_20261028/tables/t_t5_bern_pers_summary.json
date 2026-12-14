@@ -1,0 +1,115 @@
+{
+  "max_abs_diff_static_objectives_pp": {
+    "source": "t_twinB_filter_sweep",
+    "key": "dense_G_reprojection|delta=0.0|gamma=0.95",
+    "metric": "OOFA_mean",
+    "bernoulli": 18.875,
+    "persistence": 16.913,
+    "abs_diff": 1.962
+  },
+  "static_objectives_n_compared": 352,
+  "max_abs_diff_loss_silences_warned_pp": {
+    "source": "t_cell_twin_main",
+    "key": "Ccell_C",
+    "metric": "ep_loss_warned_pct",
+    "bernoulli": 66.6667,
+    "persistence": 50.0,
+    "abs_diff": 16.6667
+  },
+  "max_abs_diff_false_presence_s": {
+    "source": "t_twinB_filter_sweep",
+    "key": "blind_tracks|delta=0.0|gamma=0.8",
+    "metric": "retire_fp_tot_mean",
+    "bernoulli": 19.849,
+    "persistence": 19.816,
+    "abs_diff": 0.033
+  },
+  "max_abs_diff_retirement_detection_pp": {
+    "source": "t_twinB_retire",
+    "key": "C0",
+    "metric": "detected_mean",
+    "bernoulli": 52.0,
+    "persistence": 52.0,
+    "abs_diff": 0.0
+  },
+  "max_abs_diff_unsupported_display_s": {
+    "source": "t_t5_phantom_objective",
+    "key": "Ccell",
+    "metric": "PH_all_s",
+    "bernoulli": 194.07,
+    "persistence": 234.51,
+    "abs_diff": 40.44
+  },
+  "paired_Ccal": {
+    "UNW_all": {
+      "diff": "0.0118",
+      "channel_ci": [
+        "0.001",
+        "0.0227"
+      ],
+      "pass_ci": [
+        "0.0",
+        "0.0397"
+      ]
+    },
+    "UNW_loss": {
+      "diff": "0.0051",
+      "channel_ci": [
+        "-0.0025",
+        "0.0126"
+      ],
+      "pass_ci": [
+        "0.0",
+        "0.0304"
+      ]
+    },
+    "NUIS_F": {
+      "diff": "0.0743",
+      "channel_ci": [
+        "0.0664",
+        "0.0821"
+      ],
+      "pass_ci": [
+        "0.0",
+        "0.1756"
+      ]
+    },
+    "OOFA": {
+      "diff": "0.0",
+      "channel_ci": [
+        "0.0",
+        "0.0"
+      ],
+      "pass_ci": [
+        "0.0",
+        "0.0"
+      ]
+    },
+    "DEL": {
+      "diff": "-0.0172",
+      "channel_ci": [
+        "-0.0189",
+        "-0.0156"
+      ],
+      "pass_ci": [
+        "-0.0491",
+        "0.0"
+      ]
+    },
+    "AOII": {
+      "diff": "-0.0161",
+      "channel_ci": [
+        "-0.0184",
+        "-0.0139"
+      ],
+      "pass_ci": [
+        "-0.0478",
+        "0.0043"
+      ]
+    }
+  },
+  "state_agreement_all_cells_pct": 98.812,
+  "state_agreement_discovered_track_ticks_pct": 97.3443,
+  "state_agreement_discovered_support_ticks_215m_pct": 99.9509,
+  "n_discovered_support_ticks_215m": 110077
+}

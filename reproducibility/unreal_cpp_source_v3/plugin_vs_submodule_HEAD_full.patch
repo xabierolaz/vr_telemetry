@@ -1,0 +1,859 @@
+diff --git a/Plugins/PorceTelemetry/Source/PorceTelemetry/PorceTelemetry.Build.cs b/Plugins/PorceTelemetry/Source/PorceTelemetry/PorceTelemetry.Build.cs
+index 846ed07..0648a85 100644
+--- a/Plugins/PorceTelemetry/Source/PorceTelemetry/PorceTelemetry.Build.cs
++++ b/Plugins/PorceTelemetry/Source/PorceTelemetry/PorceTelemetry.Build.cs
+@@ -5,6 +5,9 @@ public class PorceTelemetry : ModuleRules
+     public PorceTelemetry(ReadOnlyTargetRules Target) : base(Target)
+     {
+         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
++        // PorceSemanticProxyActor.cpp and PorceSemanticProxyInstancedBatchActor.cpp define the same
++        // anonymous-namespace helpers; a unity blob that merges both fails with C2084 (2026-10-16).
++        bUseUnity = false;
+         PublicDefinitions.AddRange(
+             new string[]
+             {
+diff --git a/Plugins/PorceTelemetry/Source/PorceTelemetry/Private/PorceSemanticProxyActor.cpp b/Plugins/PorceTelemetry/Source/PorceTelemetry/Private/PorceSemanticProxyActor.cpp
+index b0c8616..c02c747 100644
+--- a/Plugins/PorceTelemetry/Source/PorceTelemetry/Private/PorceSemanticProxyActor.cpp
++++ b/Plugins/PorceTelemetry/Source/PorceTelemetry/Private/PorceSemanticProxyActor.cpp
+@@ -1453,103 +1453,81 @@ void APorceSemanticProxyActor::EnsureAgeAnnotationComponent()
+     AgeAnnotationComponent->SetMobility(EComponentMobility::Movable);
+     AgeAnnotationComponent->SetHorizontalAlignment(EHTA_Center);
+     AgeAnnotationComponent->SetVerticalAlignment(EVRTA_TextBottom);
+-    AgeAnnotationComponent->SetTextRenderColor(FColor(255, 150, 40));
+-    AgeAnnotationComponent->SetWorldSize(80.0f);
+-    AgeAnnotationComponent->SetRelativeRotation(FRotator(0.0f, 180.0f, 0.0f));
+-    AgeAnnotationComponent->SetHiddenInGame(true);
++    AgeAnnotationComponent->SetTextRenderColor(FColor(20, 255, 130));
++    AgeAnnotationComponent->SetWorldSize(52.0f);
++    AgeAnnotationComponent->SetRelativeRotation(FRotator(18.0f, 180.0f, 0.0f));
++    AgeAnnotationComponent->SetHiddenInGame(false);
+     AgeAnnotationComponent->RegisterComponent();
+ }
+ 
+-void APorceSemanticProxyActor::SetStaleAppearance(bool bStale, float AgeSeconds)
++void APorceSemanticProxyActor::SetStaleAppearance(bool bStale, float AgeSeconds, bool bHasExpectedVisible, bool bExpectedVisible, float BeliefOverride)
+ {
+-    if (bStale)
+-    {
+-        if (!bStaleAppearanceActive)
+-        {
+-            PreStalePartColors.Reset();
+-            PreStalePartColors.SetNum(GeneratedComponents.Num());
+-            for (int32 Index = 0; Index < GeneratedComponents.Num(); ++Index)
+-            {
+-                FLinearColor CurrentColor(0.55f, 0.55f, 0.58f, 1.0f);
+-                UStaticMeshComponent* Component = GeneratedComponents[Index];
+-                if (IsValid(Component))
+-                {
+-                    if (UMaterialInstanceDynamic* DynamicMaterial = Cast<UMaterialInstanceDynamic>(Component->GetMaterial(0)))
+-                    {
+-                        const FLinearColor ReadColor = DynamicMaterial->K2_GetVectorParameterValue(TEXT("Color"));
+-                        if (ReadColor != FLinearColor::Black)
+-                        {
+-                            CurrentColor = ReadColor;
+-                        }
+-                    }
+-                }
+-                PreStalePartColors[Index] = CurrentColor;
+-            }
+-            bStaleAppearanceActive = true;
+-        }
++    const float ClampedAgeS = FMath::Max(0.0f, AgeSeconds);
++    const bool bOutOfView = bHasExpectedVisible && !bExpectedVisible;
++    bStaleAppearanceActive = bStale;
+ 
+-        const float Desaturate = 0.85f;
+-        for (int32 Index = 0; Index < GeneratedComponents.Num(); ++Index)
+-        {
+-            UStaticMeshComponent* Component = GeneratedComponents[Index];
+-            if (!IsValid(Component) || !PreStalePartColors.IsValidIndex(Index))
+-            {
+-                continue;
+-            }
+-            if (UMaterialInstanceDynamic* DynamicMaterial = Cast<UMaterialInstanceDynamic>(Component->GetMaterial(0)))
+-            {
+-                FLinearColor StaleColor = PreStalePartColors[Index];
+-                StaleColor.R = FMath::Lerp(StaleColor.R, 0.22f, Desaturate);
+-                StaleColor.G = FMath::Lerp(StaleColor.G, 0.22f, Desaturate);
+-                StaleColor.B = FMath::Lerp(StaleColor.B, 0.22f, Desaturate);
+-                DynamicMaterial->SetVectorParameterValue(TEXT("Color"), StaleColor);
+-            }
+-        }
++    FLinearColor TargetColor(0.05f, 0.92f, 0.45f, 1.0f);
++    const float TauStaleS = 1.0f;
++    const float LambdaLive = 0.08f;
++    float PostStaleLambda = 0.08f;
++    FColor TextColor(20, 255, 130);
++    FString StatePrefix = TEXT("LIVE");
+ 
+-        EnsureAgeAnnotationComponent();
+-        if (IsValid(AgeAnnotationComponent))
+-        {
+-            FBox LocalBounds(ForceInit);
+-            FVector Anchor(0.0f, 0.0f, 100.0f);
+-            if (TryComputeLocalBounds(LocalBounds))
+-            {
+-                Anchor = FVector(LocalBounds.GetCenter().X, LocalBounds.GetCenter().Y, LocalBounds.Max.Z + 30.0f);
+-                if (CurrentUncertaintyRadiusM > 0.0f)
+-                {
+-                    const float SphereTopZ = LocalBounds.GetCenter().Z + CurrentUncertaintyRadiusM * 100.0f + 30.0f;
+-                    Anchor.Z = FMath::Max(Anchor.Z, SphereTopZ);
+-                }
+-            }
+-            AgeAnnotationComponent->SetRelativeLocation(Anchor);
+-            AgeAnnotationComponent->SetText(FText::FromString(
+-                FString::Printf(TEXT("STALE %d s"), FMath::Max(0, FMath::RoundToInt(AgeSeconds)))));
+-            AgeAnnotationComponent->SetHiddenInGame(false);
+-        }
++    if (bStale && bOutOfView)
++    {
++        // State 2: OUT_OF_FOV_RETAINED (expected out-of-frustum persistence, Eq. 5: lambda_occ = 0.017 s^-1)
++        TargetColor = FLinearColor(0.28f, 0.62f, 0.98f, 1.0f);
++        PostStaleLambda = 0.017f;
++        TextColor = FColor(110, 200, 255);
++        StatePrefix = TEXT("OUT-OF-FOV");
+     }
+-    else
++    else if (bStale && !bOutOfView)
++    {
++        // State 3: IN_FRUSTUM_UNCONFIRMED (anomalous in-frustum silence / burst drop, Eq. 5: lambda_fov = 0.37 s^-1)
++        TargetColor = FLinearColor(1.00f, 0.36f, 0.05f, 1.0f);
++        PostStaleLambda = 0.37f;
++        TextColor = FColor(255, 130, 30);
++        StatePrefix = TEXT("UNCONFIRMED");
++    }
++
++    // Eq. (5): C0-continuous piecewise belief mass integral b_i(t) = exp(-lambda_live * min(dt, tau_s) - lambda(sigma_i) * max(0, dt - tau_s))
++    const float IntegratedHazard = (LambdaLive * FMath::Min(ClampedAgeS, TauStaleS))
++        + (PostStaleLambda * FMath::Max(0.0f, ClampedAgeS - TauStaleS));
++    const float BeliefMass = BeliefOverride >= 0.0f
++        ? FMath::Clamp(BeliefOverride, 0.01f, 1.0f)
++        : FMath::Clamp(FMath::Exp(-IntegratedHazard), 0.01f, 1.0f);
++
++    for (int32 Index = 0; Index < GeneratedComponents.Num(); ++Index)
+     {
+-        if (bStaleAppearanceActive)
++        UStaticMeshComponent* Component = GeneratedComponents[Index];
++        if (!IsValid(Component))
+         {
+-            for (int32 Index = 0; Index < GeneratedComponents.Num(); ++Index)
+-            {
+-                UStaticMeshComponent* Component = GeneratedComponents[Index];
+-                if (!IsValid(Component) || !PreStalePartColors.IsValidIndex(Index))
+-                {
+-                    continue;
+-                }
+-                if (UMaterialInstanceDynamic* DynamicMaterial = Cast<UMaterialInstanceDynamic>(Component->GetMaterial(0)))
+-                {
+-                    DynamicMaterial->SetVectorParameterValue(TEXT("Color"), PreStalePartColors[Index]);
+-                }
+-            }
+-            PreStalePartColors.Reset();
+-            bStaleAppearanceActive = false;
++            continue;
+         }
+-        if (IsValid(AgeAnnotationComponent))
++        if (UMaterialInstanceDynamic* DynamicMaterial = Cast<UMaterialInstanceDynamic>(Component->GetMaterial(0)))
+         {
+-            AgeAnnotationComponent->SetHiddenInGame(true);
++            DynamicMaterial->SetVectorParameterValue(TEXT("Color"), TargetColor);
++            DynamicMaterial->SetVectorParameterValue(TEXT("BaseColor"), TargetColor);
+         }
+     }
++
++    EnsureAgeAnnotationComponent();
++    if (IsValid(AgeAnnotationComponent))
++    {
++        const float AnchorZ = (bStale && !bOutOfView) ? 555.0f : 520.0f;
++        AgeAnnotationComponent->SetRelativeLocation(FVector(0.0f, 0.0f, AnchorZ));
++        AgeAnnotationComponent->SetRelativeRotation(FRotator(18.0f, 180.0f, 0.0f));
++        AgeAnnotationComponent->SetWorldSize(52.0f);
++        AgeAnnotationComponent->SetTextRenderColor(TextColor);
++        const FString AgeText = FString::Printf(
++            TEXT("%s %.1f s (b=%.2f)"),
++            *StatePrefix,
++            ClampedAgeS,
++            BeliefMass
++        );
++        AgeAnnotationComponent->SetText(FText::FromString(AgeText));
++        AgeAnnotationComponent->SetHiddenInGame(false);
++    }
+ }
+ 
+ void APorceSemanticProxyActor::SetUncertaintyRadius(float RadiusMeters)
+@@ -1604,7 +1582,8 @@ void APorceSemanticProxyActor::SetUncertaintyRadius(float RadiusMeters)
+     }
+     const float RadiusCm = FMath::Max(RadiusMeters, 0.05f) * 100.0f;
+     const float EngineSphereRadiusCm = 50.0f;
++    const float ParentScale = FMath::Max(0.01f, GetActorScale3D().GetMax());
+     UncertaintyVolumeComponent->SetRelativeLocation(Center);
+-    UncertaintyVolumeComponent->SetRelativeScale3D(FVector(RadiusCm / EngineSphereRadiusCm));
++    UncertaintyVolumeComponent->SetRelativeScale3D(FVector((RadiusCm / EngineSphereRadiusCm) / ParentScale));
+     UncertaintyVolumeComponent->SetHiddenInGame(false);
+ }
+diff --git a/Plugins/PorceTelemetry/Source/PorceTelemetry/Private/PorceTelemetryComponent.cpp b/Plugins/PorceTelemetry/Source/PorceTelemetry/Private/PorceTelemetryComponent.cpp
+index 3743be7..bff2de8 100644
+--- a/Plugins/PorceTelemetry/Source/PorceTelemetry/Private/PorceTelemetryComponent.cpp
++++ b/Plugins/PorceTelemetry/Source/PorceTelemetry/Private/PorceTelemetryComponent.cpp
+@@ -1,8 +1,14 @@
+ #include "PorceTelemetryComponent.h"
+ 
++#include "PorceGroundFrustum.h"
+ #include "PorceSemanticProxyActor.h"
+ #include "PorceSemanticProxyInstancedBatchActor.h"
+ 
++#include "GenericPlatform/GenericPlatformFile.h"
++#include "HAL/PlatformFileManager.h"
++#include "Misc/DateTime.h"
++#include "Misc/Paths.h"
++
+ #include "Components/SceneComponent.h"
+ #include "Components/StaticMeshComponent.h"
+ #include "Components/TextRenderComponent.h"
+@@ -254,6 +260,9 @@ UPorceTelemetryComponent::UPorceTelemetryComponent()
+ {
+     PrimaryComponentTick.bCanEverTick = true;
+     PrimaryComponentTick.bStartWithTickEnabled = true;
++    // Only read when bGroundFrustum is enabled (values from run_matched_degradation_benchmark.py:277-279).
++    ArchetypeHeightM.Add(TEXT("mv_distribution_pole"), 10.5);
++    ArchetypeHeightM.Add(TEXT("hv_lattice_tower"), 26.0);
+ }
+ 
+ void UPorceTelemetryComponent::BeginPlay()
+@@ -322,10 +331,12 @@ void UPorceTelemetryComponent::BeginPlay()
+ 
+     ApplyConfiguredSpawnBackendFromEnvironment();
+     InstallSpawnBackendSwitchUI();
++    OpenEpistemicCsv();
+ }
+ 
+ void UPorceTelemetryComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
+ {
++    CloseEpistemicCsv();
+     RemoveSpawnBackendSwitchUI();
+     DestroyAllSpawnedActors();
+     DestroyInstancedBatchActor();
+@@ -353,6 +364,7 @@ void UPorceTelemetryComponent::TickComponent(float DeltaTime, ELevelTick TickTyp
+     {
+         ApplyInstancedBatchFromStates();
+     }
++    WriteEpistemicCsv(NowTs);
+ }
+ 
+ void UPorceTelemetryComponent::PollNow()
+@@ -420,6 +432,7 @@ bool UPorceTelemetryComponent::ApplyObstacleBatchJson(const FString& PayloadJson
+         TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(TrimmedPayload);
+         if (FJsonSerializer::Deserialize(Reader, Root) && Root.IsValid())
+         {
++            ParseUavPose(Root);
+             const TArray<TSharedPtr<FJsonValue>>* Obstacles = nullptr;
+             if (Root->TryGetArrayField(TEXT("obstacles"), Obstacles) && Obstacles != nullptr)
+             {
+@@ -743,6 +756,7 @@ void UPorceTelemetryComponent::OnPollResponse(FHttpRequestPtr Request, FHttpResp
+         return;
+     }
+ 
++    ParseUavPose(Root);
+     const TArray<TSharedPtr<FJsonValue>>* Obstacles = nullptr;
+     if (!Root->TryGetArrayField(TEXT("obstacles"), Obstacles) || Obstacles == nullptr)
+     {
+@@ -932,6 +946,28 @@ void UPorceTelemetryComponent::ApplyObstacleBatch(
+         FString SppaUpdatePacketJson;
+         TryExtractJsonPayload(Obj, TEXT("sppa_update_packet"), TEXT("sppa_update_packet_json"), SppaUpdatePacketJson);
+ 
++        bool bExpectedVisible = false;
++        const bool bHasExpectedVisible = Obj->TryGetBoolField(TEXT("expected_visible"), bExpectedVisible);
++        double StaleGrowthRadiusM = 0.0;
++        const bool bHasStaleGrowthRadiusM =
++            Obj->TryGetNumberField(TEXT("stale_growth_radius_m"), StaleGrowthRadiusM)
++            && FMath::IsFinite(StaleGrowthRadiusM)
++            && StaleGrowthRadiusM >= 0.0;
++        FString Archetype;
++        Obj->TryGetStringField(TEXT("sppa_archetype"), Archetype);
++        {
++            FPorceTwinEntityState& PreState = EntityStates.FindOrAdd(EntityId);
++            PreState.EntityId = EntityId;
++            if (!Archetype.IsEmpty())
++            {
++                PreState.Archetype = Archetype;
++            }
++            PreState.bHasExpectedVisible = bHasExpectedVisible;
++            PreState.bExpectedVisible = bExpectedVisible;
++            PreState.bHasStaleGrowthRadiusM = bHasStaleGrowthRadiusM;
++            PreState.StaleGrowthRadiusM = StaleGrowthRadiusM;
++        }
++
+         UpsertObstacle(
+             EntityId,
+             ClassName,
+@@ -971,14 +1007,9 @@ void UPorceTelemetryComponent::ApplyObstacleBatch(
+ 
+         if (FPorceTwinEntityState* Upserted = EntityStates.Find(EntityId))
+         {
+-            bool bExpectedVisible = false;
+-            Upserted->bHasExpectedVisible = Obj->TryGetBoolField(TEXT("expected_visible"), bExpectedVisible);
++            Upserted->bHasExpectedVisible = bHasExpectedVisible;
+             Upserted->bExpectedVisible = bExpectedVisible;
+-            double StaleGrowthRadiusM = 0.0;
+-            Upserted->bHasStaleGrowthRadiusM =
+-                Obj->TryGetNumberField(TEXT("stale_growth_radius_m"), StaleGrowthRadiusM)
+-                && FMath::IsFinite(StaleGrowthRadiusM)
+-                && StaleGrowthRadiusM >= 0.0;
++            Upserted->bHasStaleGrowthRadiusM = bHasStaleGrowthRadiusM;
+             Upserted->StaleGrowthRadiusM = StaleGrowthRadiusM;
+         }
+     }
+@@ -1211,6 +1242,15 @@ void UPorceTelemetryComponent::UpsertObstacle(
+         }
+ 
+         Existing->LastSeenTs = CandidateLastSeenTs;
++        if (bHasLatLon)
++        {
++            Existing->bHasLatLon = true;
++            Existing->LastLatDeg = LatDeg;
++            Existing->LastLonDeg = LonDeg;
++        }
++        // New confirmation: the hazard integral restarts from this observation.
++        Existing->HazardIntegral = 0.0;
++        Existing->HazardLastAgeS = -1.0;
+         if (bResetForNewStream)
+         {
+             Existing->SmoothedWorldLocation = MeasuredWorldCm;
+@@ -1228,6 +1268,8 @@ void UPorceTelemetryComponent::UpsertObstacle(
+         // Repeated snapshots may make an observation older, never newer or spatially different.
+         Existing->LastSeenTs = FMath::Min(Existing->LastSeenTs, CandidateLastSeenTs);
+     }
++    UpdateGroundFov(*Existing);
++    UpdatePiecewiseBelief(*Existing, NowTs);
+ 
+     if (bBenchmarkDisableActorSpawning)
+     {
+@@ -1365,10 +1407,17 @@ void UPorceTelemetryComponent::UpsertObstacle(
+             const double AnnotationAgeS = Existing->bHasMeasurementAgeS
+                 ? Existing->LastMeasurementAgeS
+                 : FMath::Max(0.0, NowTs - Existing->LastSeenTs);
+-            SemanticProxy->SetStaleAppearance(Existing->bStale, static_cast<float>(AnnotationAgeS));
+-            SemanticProxy->SetUncertaintyRadius(Existing->bHasUncertaintyRadius95M
+-                ? static_cast<float>(Existing->LastUncertaintyRadius95M)
+-                : 0.0f);
++            // Out-of-view decision: onboard expected_visible (legacy) or ground Eq. (3) (bGroundFrustum).
++            const bool bOutOfView = IsOutOfViewForState(*Existing);
++            const double EffectiveRadiusM = ComputeHaloRadiusM(*Existing, AnnotationAgeS, bOutOfView);
++            SemanticProxy->SetUncertaintyRadius(static_cast<float>(EffectiveRadiusM));
++            SemanticProxy->SetStaleAppearance(
++                Existing->bStale,
++                static_cast<float>(AnnotationAgeS),
++                bGroundFrustum ? true : Existing->bHasExpectedVisible,
++                bGroundFrustum ? !bOutOfView : Existing->bExpectedVisible,
++                ResolveBeliefOverride(*Existing)
++            );
+         }
+         else if (Existing->SpawnedActor.IsValid())
+         {
+@@ -1387,6 +1436,8 @@ void UPorceTelemetryComponent::PruneStaleEntities(double NowTs)
+         FPorceTwinEntityState& State = Pair.Value;
+         const double ObservationAgeS = FMath::Max(0.0, NowTs - State.LastSeenTs);
+         State.bStale = State.bStale || !State.bFreshnessKnown || ObservationAgeS > FMath::Max(0.0, static_cast<double>(StaleAfterS));
++        UpdateGroundFov(State);
++        UpdatePiecewiseBelief(State, NowTs);
+         if (State.SpawnedActor.IsValid())
+         {
+             if (State.bStale)
+@@ -1396,7 +1447,16 @@ void UPorceTelemetryComponent::PruneStaleEntities(double NowTs)
+                 State.SpawnedActor->SetActorEnableCollision(false);
+                 if (APorceSemanticProxyActor* SemanticProxy = Cast<APorceSemanticProxyActor>(State.SpawnedActor.Get()))
+                 {
+-                    SemanticProxy->SetStaleAppearance(true, static_cast<float>(ObservationAgeS));
++                    const bool bOutOfView = IsOutOfViewForState(State);
++                    const double EffectiveRadiusM = ComputeHaloRadiusM(State, ObservationAgeS, bOutOfView);
++                    SemanticProxy->SetUncertaintyRadius(static_cast<float>(EffectiveRadiusM));
++                    SemanticProxy->SetStaleAppearance(
++                        true,
++                        static_cast<float>(ObservationAgeS),
++                        bGroundFrustum ? true : State.bHasExpectedVisible,
++                        bGroundFrustum ? !bOutOfView : State.bExpectedVisible,
++                        ResolveBeliefOverride(State)
++                    );
+                 }
+                 else
+                 {
+@@ -1868,7 +1928,7 @@ void UPorceTelemetryComponent::ApplyGenericDemotionVisual(FPorceTwinEntityState&
+             }
+             if (IsValid(Annotation))
+             {
+-                const bool bOutOfView = State.bHasExpectedVisible && !State.bExpectedVisible;
++                const bool bOutOfView = IsOutOfViewForState(State);
+                 const FColor TextColor = bOutOfView ? FColor(170, 170, 170) : FColor(255, 150, 40);
+                 Annotation->SetTextRenderColor(TextColor);
+                 const FString AgeText = bOutOfView
+@@ -1949,3 +2009,292 @@ void UPorceTelemetryComponent::ApplyGenericDemotionVisual(FPorceTwinEntityState&
+         }
+     }
+ }
++
++// -------------------------------------------------------------------------------------------------
++// Ground-side epistemic contract (opt-in). With bGroundFrustum, bPiecewiseBelief and EpistemicCsvPath
++// left at their defaults none of the functions below changes the legacy behaviour.
++// -------------------------------------------------------------------------------------------------
++
++bool UPorceTelemetryComponent::EvaluateGroundFrustumForTest(
++    double UavLatDeg, double UavLonDeg, double UavAltAglM, double UavYawDeg, double UavPitchDeg, double UavRollDeg,
++    double ObsLatDeg, double ObsLonDeg, double ObsHeightM,
++    double MountYawDeg, double MountPitchDeg, double MountRollDeg,
++    double VFovDeg, double Aspect, double DMinM, double DMaxM, double MarginDeg)
++{
++    PorceEpistemic::FGroundFrustumParams Params;
++    Params.MountYawDeg = MountYawDeg;
++    Params.MountPitchDeg = MountPitchDeg;
++    Params.MountRollDeg = MountRollDeg;
++    Params.VFovDeg = VFovDeg;
++    Params.Aspect = Aspect;
++    Params.DMinM = DMinM;
++    Params.DMaxM = DMaxM;
++    Params.MarginDeg = MarginDeg;
++    return PorceEpistemic::GroundFrustumVisibility(
++        UavLatDeg, UavLonDeg, UavAltAglM, UavYawDeg, UavPitchDeg, UavRollDeg, ObsLatDeg, ObsLonDeg, ObsHeightM, Params
++    ).bVisible;
++}
++
++void UPorceTelemetryComponent::ParseUavPose(const TSharedPtr<FJsonObject>& Root)
++{
++    if (!Root.IsValid())
++    {
++        return;
++    }
++    const TSharedPtr<FJsonObject>* PoseObj = nullptr;
++    if (
++        !(Root->TryGetObjectField(TEXT("uav_pose"), PoseObj) || Root->TryGetObjectField(TEXT("pose"), PoseObj))
++        || PoseObj == nullptr
++        || !PoseObj->IsValid()
++    )
++    {
++        return;
++    }
++    const TSharedPtr<FJsonObject>& Pose = *PoseObj;
++    auto GetNumber = [&Pose](const TCHAR* A, const TCHAR* B, double& Out) -> bool
++    {
++        return (Pose->TryGetNumberField(A, Out) || Pose->TryGetNumberField(B, Out)) && FMath::IsFinite(Out);
++    };
++    double Lat = 0.0, Lon = 0.0, Alt = 0.0, Yaw = 0.0, Pitch = 0.0, Roll = 0.0, Ts = 0.0;
++    if (
++        !GetNumber(TEXT("lat"), TEXT("lat_deg"), Lat)
++        || !GetNumber(TEXT("lon"), TEXT("lon_deg"), Lon)
++        || !GetNumber(TEXT("alt_msl"), TEXT("alt_msl_m"), Alt)
++        || !GetNumber(TEXT("yaw"), TEXT("yaw_deg"), Yaw)
++        || !GetNumber(TEXT("pitch"), TEXT("pitch_deg"), Pitch)
++        || !GetNumber(TEXT("roll"), TEXT("roll_deg"), Roll)
++    )
++    {
++        return;
++    }
++    const bool bHasTs = GetNumber(TEXT("t_unix"), TEXT("timestamp_s"), Ts);
++    if (LastUavPose.bValid && bHasTs && Ts < LastUavPose.TimestampS)
++    {
++        return; // never step back to an older pose
++    }
++    LastUavPose.bValid = true;
++    LastUavPose.TimestampS = bHasTs ? Ts : 0.0;
++    LastUavPose.LatDeg = Lat;
++    LastUavPose.LonDeg = Lon;
++    LastUavPose.AltMslM = Alt;
++    LastUavPose.YawDeg = Yaw;
++    LastUavPose.PitchDeg = Pitch;
++    LastUavPose.RollDeg = Roll;
++}
++
++void UPorceTelemetryComponent::UpdateGroundFov(FPorceTwinEntityState& State) const
++{
++    if (!bGroundFrustum)
++    {
++        return;
++    }
++    if (!State.bHasLatLon)
++    {
++        // No geodetic position to test: fall back to the onboard flag (IsOutOfViewForState).
++        State.bHasGroundFov = false;
++        return;
++    }
++    State.bHasGroundFov = true;
++    if (!LastUavPose.bValid)
++    {
++        State.bGroundFov = false; // no pose received yet: nothing can be expected to be in view
++        return;
++    }
++    const double* HeightPtr = ArchetypeHeightM.Find(State.Archetype);
++    const double ObjectHeightM = HeightPtr != nullptr ? *HeightPtr : DefaultObjectHeightM;
++    PorceEpistemic::FGroundFrustumParams Params;
++    Params.MountYawDeg = CameraMountYawDeg;
++    Params.MountPitchDeg = CameraMountPitchDeg;
++    Params.MountRollDeg = CameraMountRollDeg;
++    Params.VFovDeg = CameraVFovDeg;
++    Params.Aspect = CameraAspect;
++    Params.DMinM = FrustumMinRangeM;
++    Params.DMaxM = FrustumMaxRangeM;
++    Params.MarginDeg = FrustumMarginDeg;
++    State.bGroundFov = PorceEpistemic::GroundFrustumVisibility(
++        LastUavPose.LatDeg,
++        LastUavPose.LonDeg,
++        LastUavPose.AltMslM - TerrainMslM,
++        LastUavPose.YawDeg,
++        LastUavPose.PitchDeg,
++        LastUavPose.RollDeg,
++        State.LastLatDeg,
++        State.LastLonDeg,
++        FrustumTargetHeightFraction * ObjectHeightM,
++        Params
++    ).bVisible;
++}
++
++bool UPorceTelemetryComponent::IsOutOfViewForState(const FPorceTwinEntityState& State) const
++{
++    if (bGroundFrustum && State.bHasGroundFov)
++    {
++        return !State.bGroundFov;
++    }
++    return State.bHasExpectedVisible && !State.bExpectedVisible;
++}
++
++double UPorceTelemetryComponent::ComputeHaloRadiusM(const FPorceTwinEntityState& State, double AgeS, bool bOutOfView) const
++{
++    // Eq. (6): r_halo(t) = min(r_halo_max, kappa_vis * R_95(d) + v_halo(sigma_i) * max(0, dt - tau_s))
++    constexpr double KappaVis = 0.10;
++    constexpr double MaxHaloRadiusM = 4.50;
++    const double BaseHaloM = State.bHasUncertaintyRadius95M
++        ? (KappaVis * State.LastUncertaintyRadius95M)
++        : 2.30;
++    double EffectiveRadiusM = BaseHaloM;
++    if (State.bStale && !bOutOfView)
++    {
++        if (State.bHasStaleGrowthRadiusM && (KappaVis * State.StaleGrowthRadiusM) > BaseHaloM)
++        {
++            EffectiveRadiusM = FMath::Min(MaxHaloRadiusM, KappaVis * State.StaleGrowthRadiusM);
++        }
++        else
++        {
++            const double ExcessStaleS = FMath::Max(0.0, AgeS - FMath::Max(0.0, static_cast<double>(StaleAfterS)));
++            EffectiveRadiusM = FMath::Min(MaxHaloRadiusM, BaseHaloM + 0.55 * ExcessStaleS);
++        }
++    }
++    return EffectiveRadiusM;
++}
++
++void UPorceTelemetryComponent::UpdatePiecewiseBelief(FPorceTwinEntityState& State, double NowTs)
++{
++    if (!bPiecewiseBelief)
++    {
++        return;
++    }
++    const double AgeS = FMath::Max(0.0, NowTs - State.LastSeenTs);
++    const double TauS = FMath::Max(0.0, static_cast<double>(StaleAfterS));
++    const double LambdaPost = IsOutOfViewForState(State) ? LambdaOutOfFov : LambdaInFrustumUnconfirmed;
++    if (State.HazardLastAgeS < 0.0)
++    {
++        State.HazardIntegral = PorceEpistemic::PiecewiseHazardIncrement(0.0, AgeS, TauS, LambdaLive, LambdaPost);
++        State.HazardLastAgeS = AgeS;
++    }
++    else if (AgeS > State.HazardLastAgeS)
++    {
++        State.HazardIntegral += PorceEpistemic::PiecewiseHazardIncrement(State.HazardLastAgeS, AgeS, TauS, LambdaLive, LambdaPost);
++        State.HazardLastAgeS = AgeS;
++    }
++}
++
++double UPorceTelemetryComponent::ComputeEq5BeliefAsShipped(const FPorceTwinEntityState& State, double AgeS) const
++{
++    // Closed form used by APorceSemanticProxyActor::SetStaleAppearance: lambda of the CURRENT state times the
++    // whole post-tau_s age (not continuous when the state changes). Logged for comparison only.
++    const double TauS = FMath::Max(0.0, static_cast<double>(StaleAfterS));
++    const double LambdaPost = !State.bStale
++        ? LambdaLive
++        : (IsOutOfViewForState(State) ? LambdaOutOfFov : LambdaInFrustumUnconfirmed);
++    return FMath::Exp(-(LambdaLive * FMath::Min(AgeS, TauS) + LambdaPost * FMath::Max(0.0, AgeS - TauS)));
++}
++
++float UPorceTelemetryComponent::ResolveBeliefOverride(const FPorceTwinEntityState& State) const
++{
++    if (!bPiecewiseBelief)
++    {
++        return -1.0f;
++    }
++    return static_cast<float>(FMath::Exp(-State.HazardIntegral));
++}
++
++void UPorceTelemetryComponent::OpenEpistemicCsv()
++{
++    CloseEpistemicCsv();
++    const FString Path = EpistemicCsvPath.TrimStartAndEnd();
++    if (Path.IsEmpty())
++    {
++        return;
++    }
++    IPlatformFile& PlatformFile = FPlatformFileManager::Get().GetPlatformFile();
++    PlatformFile.CreateDirectoryTree(*FPaths::GetPath(Path));
++    EpistemicCsvHandle = PlatformFile.OpenWrite(*Path, false, true);
++    if (EpistemicCsvHandle == nullptr)
++    {
++        UE_LOG(LogPorceTelemetry, Warning, TEXT("PORCE Twin V2 could not open epistemic CSV %s"), *Path);
++        return;
++    }
++    const FTCHARToUTF8 Header(TEXT(
++        "unix_s,mono_s,entity_id,archetype,state,stale,age_s,ground_frustum,fov_ground,has_ev,ev_last,"
++        "belief_piecewise,belief_eq5_shipped,belief_displayed,halo_r_m,ent_lat,ent_lon,"
++        "pose_valid,pose_t_s,pose_lat,pose_lon,pose_alt_msl,pose_yaw,pose_pitch,pose_roll,spawned\n"));
++    EpistemicCsvHandle->Write(reinterpret_cast<const uint8*>(Header.Get()), Header.Length());
++    EpistemicCsvHandle->Flush();
++    LastEpistemicCsvTs = -1.0;
++    EpistemicCsvRows = 0;
++    UE_LOG(LogPorceTelemetry, Log, TEXT("PORCE Twin V2 epistemic CSV -> %s"), *Path);
++}
++
++void UPorceTelemetryComponent::CloseEpistemicCsv()
++{
++    if (EpistemicCsvHandle != nullptr)
++    {
++        EpistemicCsvHandle->Flush();
++        delete EpistemicCsvHandle;
++        EpistemicCsvHandle = nullptr;
++        UE_LOG(LogPorceTelemetry, Log, TEXT("PORCE Twin V2 epistemic CSV closed (%lld rows)"), EpistemicCsvRows);
++    }
++}
++
++void UPorceTelemetryComponent::WriteEpistemicCsv(double NowTs)
++{
++    if (EpistemicCsvHandle == nullptr)
++    {
++        return;
++    }
++    if (EpistemicCsvPeriodS > 0.0f && LastEpistemicCsvTs >= 0.0 && (NowTs - LastEpistemicCsvTs) < EpistemicCsvPeriodS)
++    {
++        return;
++    }
++    LastEpistemicCsvTs = NowTs;
++    const double UnixS = (FDateTime::UtcNow() - FDateTime(1970, 1, 1)).GetTotalSeconds();
++    FString Rows;
++    for (const TPair<FString, FPorceTwinEntityState>& Pair : EntityStates)
++    {
++        const FPorceTwinEntityState& State = Pair.Value;
++        const double AgeS = FMath::Max(0.0, NowTs - State.LastSeenTs);
++        const bool bOutOfView = IsOutOfViewForState(State);
++        const TCHAR* StateName = !State.bStale ? TEXT("LIVE") : (bOutOfView ? TEXT("OOF") : TEXT("IFU"));
++        const double BeliefEq5 = ComputeEq5BeliefAsShipped(State, AgeS);
++        const double BeliefPiecewise = FMath::Exp(-State.HazardIntegral);
++        const double BeliefDisplayed = bPiecewiseBelief ? BeliefPiecewise : BeliefEq5;
++        const FString BeliefPiecewiseText = bPiecewiseBelief ? FString::Printf(TEXT("%.6f"), BeliefPiecewise) : FString();
++        Rows += FString::Printf(
++            TEXT("%.3f,%.6f,%s,%s,%s,%d,%.4f,%d,%d,%d,%d,%s,%.6f,%.6f,%.4f,%.7f,%.7f,%d,%.3f,%.7f,%.7f,%.3f,%.3f,%.3f,%.3f,%d\n"),
++            UnixS,
++            NowTs,
++            *State.EntityId,
++            *State.Archetype,
++            StateName,
++            State.bStale ? 1 : 0,
++            AgeS,
++            bGroundFrustum ? 1 : 0,
++            State.bHasGroundFov ? (State.bGroundFov ? 1 : 0) : -1,
++            State.bHasExpectedVisible ? 1 : 0,
++            State.bExpectedVisible ? 1 : 0,
++            *BeliefPiecewiseText,
++            BeliefEq5,
++            BeliefDisplayed,
++            ComputeHaloRadiusM(State, AgeS, bOutOfView),
++            State.LastLatDeg,
++            State.LastLonDeg,
++            LastUavPose.bValid ? 1 : 0,
++            LastUavPose.TimestampS,
++            LastUavPose.LatDeg,
++            LastUavPose.LonDeg,
++            LastUavPose.AltMslM,
++            LastUavPose.YawDeg,
++            LastUavPose.PitchDeg,
++            LastUavPose.RollDeg,
++            State.SpawnedActor.IsValid() ? 1 : 0
++        );
++        ++EpistemicCsvRows;
++    }
++    if (!Rows.IsEmpty())
++    {
++        const FTCHARToUTF8 Utf8(*Rows);
++        EpistemicCsvHandle->Write(reinterpret_cast<const uint8*>(Utf8.Get()), Utf8.Length());
++        EpistemicCsvHandle->Flush();
++    }
++}
+diff --git a/Plugins/PorceTelemetry/Source/PorceTelemetry/Public/PorceSemanticProxyActor.h b/Plugins/PorceTelemetry/Source/PorceTelemetry/Public/PorceSemanticProxyActor.h
+index 7facbe9..48e3428 100644
+--- a/Plugins/PorceTelemetry/Source/PorceTelemetry/Public/PorceSemanticProxyActor.h
++++ b/Plugins/PorceTelemetry/Source/PorceTelemetry/Public/PorceSemanticProxyActor.h
+@@ -28,7 +28,9 @@ public:
+     bool ApplyProxyUpdatePacketJson(const FString& UpdatePacketJson, bool bConfirmed = false);
+ 
+     UFUNCTION(BlueprintCallable, Category="PORCE Twin V2|SPPA")
+-    void SetStaleAppearance(bool bStale, float AgeSeconds);
++    // BeliefOverride >= 0 displays that belief (the component's piecewise hazard integral, bPiecewiseBelief)
++    // instead of the closed-form value computed here from the current state and age (legacy default: -1).
++    void SetStaleAppearance(bool bStale, float AgeSeconds, bool bHasExpectedVisible = false, bool bExpectedVisible = true, float BeliefOverride = -1.0f);
+ 
+     UFUNCTION(BlueprintCallable, Category="PORCE Twin V2|SPPA")
+     void SetUncertaintyRadius(float RadiusMeters);
+diff --git a/Plugins/PorceTelemetry/Source/PorceTelemetry/Public/PorceTelemetryComponent.h b/Plugins/PorceTelemetry/Source/PorceTelemetry/Public/PorceTelemetryComponent.h
+index 7ed61c4..1cd1aeb 100644
+--- a/Plugins/PorceTelemetry/Source/PorceTelemetry/Public/PorceTelemetryComponent.h
++++ b/Plugins/PorceTelemetry/Source/PorceTelemetry/Public/PorceTelemetryComponent.h
+@@ -12,6 +12,7 @@ class STextBlock;
+ class SWidget;
+ class UStaticMeshComponent;
+ class UTextRenderComponent;
++class IFileHandle;
+ 
+ UENUM(BlueprintType)
+ enum class EPorceTwinSpawnBackend : uint8
+@@ -62,6 +63,28 @@ struct FPorceTwinEntityState
+     EPorceTwinSpawnBackend SpawnedBackend = EPorceTwinSpawnBackend::UnrealAssets;
+     bool bCesiumBaseHeightInitialized = false;
+     double CesiumBaseHeightM = 0.0;
++    // Ground-side epistemic state (opt-in: bGroundFrustum / bPiecewiseBelief / EpistemicCsvPath).
++    bool bHasLatLon = false;
++    double LastLatDeg = 0.0;
++    double LastLonDeg = 0.0;
++    FString Archetype;
++    bool bHasGroundFov = false;
++    bool bGroundFov = false;
++    double HazardIntegral = 0.0;
++    double HazardLastAgeS = -1.0; // < 0: not yet integrated since the last applied measurement
++};
++
++// Last UAV pose received by the ground service (root field "uav_pose" of the polled payload).
++struct FPorceUavPose
++{
++    bool bValid = false;
++    double TimestampS = 0.0;
++    double LatDeg = 0.0;
++    double LonDeg = 0.0;
++    double AltMslM = 0.0;
++    double YawDeg = 0.0;
++    double PitchDeg = 0.0;
++    double RollDeg = 0.0;
+ };
+ 
+ UCLASS(ClassGroup=(PORCEV2), meta=(BlueprintSpawnableComponent, DisplayName="PORCE Twin V2 Component"))
+@@ -91,6 +114,14 @@ public:
+     UFUNCTION(BlueprintCallable, Category="PORCE Twin V2|Debug")
+     FString GetFreshnessStateJsonForTest() const;
+ 
++    /** Eq. (3) camera-frame frustum test exactly as GeoProjector.frustum_visibility_3d (numerical tests). */
++    UFUNCTION(BlueprintCallable, Category="PORCE Twin V2|Epistemic")
++    static bool EvaluateGroundFrustumForTest(
++        double UavLatDeg, double UavLonDeg, double UavAltAglM, double UavYawDeg, double UavPitchDeg, double UavRollDeg,
++        double ObsLatDeg, double ObsLonDeg, double ObsHeightM,
++        double MountYawDeg, double MountPitchDeg, double MountRollDeg,
++        double VFovDeg, double Aspect, double DMinM, double DMaxM, double MarginDeg);
++
+     UFUNCTION(BlueprintCallable, Category="PORCE Twin V2|Spawn")
+     void SetSpawnBackend(EPorceTwinSpawnBackend NewBackend);
+ 
+@@ -193,12 +224,88 @@ public:
+     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Geodesy")
+     double HomeLonDeg = 0.0;
+ 
++    // ---------------------------------------------------------------------------------------------
++    // Ground-side epistemic contract (all opt-in; the defaults keep the legacy behaviour, in which the
++    // OUT_OF_FOV / IN_FRUSTUM decision uses the onboard `expected_visible` flag of the last packet).
++    // ---------------------------------------------------------------------------------------------
++
++    /** Evaluate Eq. (3) on the ground with the last received UAV pose (root field "uav_pose") and the camera
++     *  calibration below; `expected_visible` is then ignored for the OUT_OF_FOV vs IN_FRUSTUM decision. */
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    bool bGroundFrustum = false;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double CameraMountYawDeg = 24.0;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double CameraMountPitchDeg = -31.0;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double CameraMountRollDeg = 0.0;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double CameraVFovDeg = 77.0;
++
++    /** Ratio used as in GeoProjector: hfov = 2 atan(tan(vfov/2) * aspect). */
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double CameraAspect = 0.5625;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double FrustumMinRangeM = 18.0;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double FrustumMaxRangeM = 215.0;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double FrustumMarginDeg = 4.0;
++
++    /** Terrain height (MSL) under the corridor; UAV AGL = alt_msl - TerrainMslM. */
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double TerrainMslM = 256.4;
++
++    /** Height of each SPPA archetype (packet field "sppa_archetype"); the tested point is at
++     *  FrustumTargetHeightFraction of that height (DefaultObjectHeightM if the archetype is unknown). */
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    TMap<FString, double> ArchetypeHeightM;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double DefaultObjectHeightM = 10.5;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double FrustumTargetHeightFraction = 0.5;
++
++    /** Belief b = exp(-int lambda(sigma(s)) ds) accumulated per entity (continuous across state changes)
++     *  instead of lambda(current state) times the whole post-tau_s age. tau_s = StaleAfterS. */
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    bool bPiecewiseBelief = false;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double LambdaLive = 0.08;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double LambdaOutOfFov = 0.017;
++
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    double LambdaInFrustumUnconfirmed = 0.37;
++
++    /** If non-empty, one CSV row per entity and logged tick is written to this file. */
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    FString EpistemicCsvPath;
++
++    /** Minimum period between logged ticks (0 = every component tick). */
++    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="PORCE Twin V2|Epistemic")
++    float EpistemicCsvPeriodS = 0.0f;
++
+ private:
+     double LastPollTs = 0.0;
+     double LastRequestStartTs = 0.0;
+     bool bRequestInFlight = false;
+     bool bLastPollSucceededForTest = false;
+     TMap<FString, FPorceTwinEntityState> EntityStates;
++    FPorceUavPose LastUavPose;
++    IFileHandle* EpistemicCsvHandle = nullptr;
++    double LastEpistemicCsvTs = -1.0;
++    int64 EpistemicCsvRows = 0;
+     TWeakObjectPtr<APorceSemanticProxyInstancedBatchActor> InstancedBatchActor;
+ 
+     bool IsTwinConsumerEnabled() const;
+@@ -252,6 +359,16 @@ private:
+         double ConservativeTransitAgeS
+     );
+     void PruneStaleEntities(double NowTs);
++    void ParseUavPose(const TSharedPtr<FJsonObject>& Root);
++    void UpdateGroundFov(FPorceTwinEntityState& State) const;
++    bool IsOutOfViewForState(const FPorceTwinEntityState& State) const;
++    double ComputeHaloRadiusM(const FPorceTwinEntityState& State, double AgeS, bool bOutOfView) const;
++    void UpdatePiecewiseBelief(FPorceTwinEntityState& State, double NowTs);
++    double ComputeEq5BeliefAsShipped(const FPorceTwinEntityState& State, double AgeS) const;
++    float ResolveBeliefOverride(const FPorceTwinEntityState& State) const;
++    void OpenEpistemicCsv();
++    void CloseEpistemicCsv();
++    void WriteEpistemicCsv(double NowTs);
+     void ApplyGenericDemotionVisual(FPorceTwinEntityState& State, double NowTs);
+     void ResetGenericDemotionVisuals();
+     void DestroyAllSpawnedActors();

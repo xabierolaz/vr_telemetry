@@ -1,0 +1,95 @@
+{
+  "script": "s87_twinB_sync.py",
+  "agent": "T4",
+  "variants": {
+    "all_m0.5": {
+      "shift_s": {
+        "M_20_1RR": -0.5,
+        "M_20_1R": -0.5,
+        "M_20_1": -0.5,
+        "M_1_LiDAR+RGB": -0.5
+      },
+      "shift_frames": {
+        "M_20_1RR": -29,
+        "M_20_1R": -29,
+        "M_20_1": -29,
+        "M_1_LiDAR+RGB": -29
+      }
+    },
+    "all_p0.5": {
+      "shift_s": {
+        "M_20_1RR": 0.5,
+        "M_20_1R": 0.5,
+        "M_20_1": 0.5,
+        "M_1_LiDAR+RGB": 0.5
+      },
+      "shift_frames": {
+        "M_20_1RR": 29,
+        "M_20_1R": 29,
+        "M_20_1": 29,
+        "M_1_LiDAR+RGB": 29
+      }
+    },
+    "M1_m1.0": {
+      "shift_s": {
+        "M_1_LiDAR+RGB": -1.0
+      },
+      "shift_frames": {
+        "M_1_LiDAR+RGB": -58
+      }
+    },
+    "M1_p1.0": {
+      "shift_s": {
+        "M_1_LiDAR+RGB": 1.0
+      },
+      "shift_frames": {
+        "M_1_LiDAR+RGB": 58
+      }
+    }
+  },
+  "calibration": {
+    "label": "Ccal",
+    "p": 0.057905427650189634,
+    "TB": 2.3919127990828937,
+    "name": "trace-calibrated (pooled airborne SMM)",
+    "p_ci95": [
+      0.02943903899298727,
+      0.10333544653474608
+    ],
+    "T_B_ci95": [
+      1.1222604190613894,
+      4.308869380063769
+    ],
+    "source": "tables/t_channel_calibration.json sha256=a468855fd60744dc4bd614ef98f74756ae8a95b59924222eab0c9991664f65ab",
+    "stress": {
+      "label": "Cstress",
+      "p": 0.2463453625980673,
+      "TB": 3.961379719127874,
+      "p_ci95": [
+        0.10671444548019438,
+        0.4396169595640981
+      ],
+      "T_B_ci95": [
+        1.2718084322096077,
+        9.588251011525161
+      ],
+      "name": "measured stress: M_20_1 trajectory window (SMM)"
+    }
+  },
+  "inputs_sha256": {
+    "T4/tracks_dt0.pkl": "718f5ad090aad41e5222d9e211b0af55950081f13dcaf81258291f4af28ac413",
+    "T4/feed_all_m0.5/dense_G_detections.csv": "587295ea8e58da05a3929b6a7d184fef0b1cc11507a7943f970085d6cb69a174",
+    "T4/feed_all_p0.5/dense_G_detections.csv": "4a571b24c63a0d16bd0dd1f3f6bf98e847a27f92e003c3a8b7dec3ca3436dff1",
+    "T4/feed_M1_m1.0/dense_G_detections.csv": "f04d33ec8dc36846307e71d51539437eb6c390c14917804bfbef5812e5d5efc9",
+    "T4/feed_M1_p1.0/dense_G_detections.csv": "b6026ef8bead4327e0c0458d5aee07cc365d481055a5070d7a38512434903725"
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "date": "2026-10-28 23:03:59"
+  },
+  "runtime_s": 35.4
+}

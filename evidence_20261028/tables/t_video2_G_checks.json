@@ -1,0 +1,46 @@
+{
+  "video_all_csv": {
+    "rows_old": 400,
+    "rows_new": 400,
+    "rows_matched": 400,
+    "cells_differing": 0,
+    "identical": true
+  },
+  "table3_video_rows": {
+    "_ccal": {
+      "video_rows": 16,
+      "identical": true
+    },
+    "_c1stress": {
+      "video_rows": 16,
+      "identical": true
+    },
+    "_worst": {
+      "video_rows": 16,
+      "identical": true
+    },
+    "_stress": {
+      "video_rows": 16,
+      "identical": true
+    },
+    "_trace_aligned": {
+      "video_rows": 16,
+      "identical": true
+    },
+    "_trace_shift": {
+      "video_rows": 16,
+      "identical": true
+    }
+  },
+  "twin_window_loss_dense_vs_G": {
+    "pairs": 2604,
+    "same_seed": true,
+    "obs_loss_identical": 2604,
+    "pose_loss_identical": 2604
+  },
+  "video_vs_twin_window_loss": {
+    "pairs": 2600,
+    "pearson_r": 0.9975,
+    "mean_abs_diff": 0.0071
+  }
+}

@@ -1,0 +1,66 @@
+variant,condition,d,kind,value,pass_ci,hier_ci,lofo,pass_P_x_below_y_above,hier_P_x_below_y_above
+paper,Ccal,0.01,point_sequence_s120_grid,"[[0.01, ""AoI30""], [0.0112, ""AoI2""], [1.9953, ""HoldLast""]]",,,,,
+paper,Ccal,0.01,breakeven AoI30->AoI10,0.01,"[0.010, 0.010]","[0.010, 0.010]",w/o M_20_1RR: 0.010; w/o M_20_1R: 0.010; w/o M_20_1: 0.010; w/o M_1_LiDAR+RGB: 0.010,0.0,0.0
+paper,Ccal,0.01,breakeven AoI10->AoI5,0.0101,"[0.010, 0.010]","[0.010, 0.010]",w/o M_20_1RR: 0.010; w/o M_20_1R: 0.010; w/o M_20_1: 0.010; w/o M_1_LiDAR+RGB: 0.010,0.0,0.0
+paper,Ccal,0.01,breakeven AoI5->AoI2,0.0106,"[0.010, 0.011]","[0.010, 0.011]",w/o M_20_1RR: 0.011; w/o M_20_1R: 0.011; w/o M_20_1: 0.011; w/o M_1_LiDAR+RGB: 0.010,0.0,0.0
+paper,Ccal,0.01,breakeven AoI2->HoldLast,1.8232,"[0.970, 2.382]","[0.906, 2.413]",w/o M_20_1RR: 1.964; w/o M_20_1R: 1.883; w/o M_20_1: 1.823; w/o M_1_LiDAR+RGB: 1.185,0.362,0.226
+paper,Ccal,0.01,lofo_sequence_wo_M_20_1RR,"[[0.01, ""AoI30""], [0.0112, ""AoI2""], [1.2589, ""Bernoulli""], [3.1623, ""HoldLast""]]",,,,,
+paper,Ccal,0.01,lofo_sequence_wo_M_20_1R,"[[0.01, ""AoI30""], [0.0112, ""AoI2""], [1.9953, ""HoldLast""]]",,,,,
+paper,Ccal,0.01,lofo_sequence_wo_M_20_1,"[[0.01, ""AoI30""], [0.0112, ""AoI2""], [1.9953, ""HoldLast""]]",,,,,
+paper,Ccal,0.01,lofo_sequence_wo_M_1_LiDAR+RGB,"[[0.01, ""AoI10""], [0.0112, ""AoI2""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,0.1,point_sequence_s120_grid,"[[0.01, ""AoI30""], [0.0224, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,0.1,breakeven AoI30->EpiR1,0.0202,"[-0.006, 0.037]","[-0.022, 0.050]",w/o M_20_1RR: 0.037; w/o M_20_1R: 0.017; w/o M_20_1: 0.020; w/o M_1_LiDAR+RGB: -0.003,0.21,0.115
+paper,Ccal,0.1,breakeven EpiR1->EpiPD,0.9932,"[0.887, 1.266]","[0.920, 1.122]",w/o M_20_1RR: 0.993; w/o M_20_1R: 0.993; w/o M_20_1: 0.993; w/o M_1_LiDAR+RGB: nan,0.391,0.202
+paper,Ccal,0.1,breakeven EpiPD->HoldLast,1.1437,"[1.028, 1.617]","[0.857, 1.536]",w/o M_20_1RR: 1.143; w/o M_20_1R: 1.144; w/o M_20_1: 1.144; w/o M_1_LiDAR+RGB: 1.143,0.297,0.162
+paper,Ccal,0.1,lofo_sequence_wo_M_20_1RR,"[[0.01, ""AoI30""], [0.0398, ""EpiR1""], [0.8913, ""Bernoulli""], [1.9953, ""HoldLast""]]",,,,,
+paper,Ccal,0.1,lofo_sequence_wo_M_20_1R,"[[0.01, ""AoI30""], [0.0178, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,0.1,lofo_sequence_wo_M_20_1,"[[0.01, ""AoI30""], [0.0224, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,0.1,lofo_sequence_wo_M_1_LiDAR+RGB,"[[0.01, ""EpiR1""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,1.0,point_sequence_s120_grid,"[[0.01, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,1.0,breakeven EpiR1->EpiPD,0.9932,"[0.887, 1.266]","[0.920, 1.122]",w/o M_20_1RR: 0.993; w/o M_20_1R: 0.993; w/o M_20_1: 0.993; w/o M_1_LiDAR+RGB: nan,0.436,0.322
+paper,Ccal,1.0,breakeven EpiPD->HoldLast,1.1437,"[1.028, 1.617]","[0.857, 1.536]",w/o M_20_1RR: 1.143; w/o M_20_1R: 1.144; w/o M_20_1: 1.144; w/o M_1_LiDAR+RGB: 1.143,0.348,0.274
+paper,Ccal,1.0,lofo_sequence_wo_M_20_1RR,"[[0.01, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,1.0,lofo_sequence_wo_M_20_1R,"[[0.01, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,1.0,lofo_sequence_wo_M_20_1,"[[0.01, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,1.0,lofo_sequence_wo_M_1_LiDAR+RGB,"[[0.01, ""EpiR1""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,10.0,point_sequence_s120_grid,"[[0.01, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,10.0,breakeven EpiR1->EpiPD,0.9932,"[0.887, 1.266]","[0.920, 1.122]",w/o M_20_1RR: 0.993; w/o M_20_1R: 0.993; w/o M_20_1: 0.993; w/o M_1_LiDAR+RGB: nan,0.436,0.322
+paper,Ccal,10.0,breakeven EpiPD->HoldLast,1.1437,"[1.028, 1.617]","[0.857, 1.536]",w/o M_20_1RR: 1.143; w/o M_20_1R: 1.144; w/o M_20_1: 1.144; w/o M_1_LiDAR+RGB: 1.143,0.348,0.274
+paper,Ccal,10.0,lofo_sequence_wo_M_20_1RR,"[[0.01, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,10.0,lofo_sequence_wo_M_20_1R,"[[0.01, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,10.0,lofo_sequence_wo_M_20_1,"[[0.01, ""EpiR1""], [1.0, ""EpiPD""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,10.0,lofo_sequence_wo_M_1_LiDAR+RGB,"[[0.01, ""EpiR1""], [1.2589, ""HoldLast""]]",,,,,
+paper,Ccal,1.0,named EpiR1 vs HoldLast,1.1386,"[1.027, 1.566]","[0.857, 1.503]",w/o M_20_1RR: 1.137; w/o M_20_1R: 1.139; w/o M_20_1: 1.139; w/o M_1_LiDAR+RGB: 1.143,,
+paper,Ccal,1.0,named EpiPD vs HoldLast,1.1437,"[1.028, 1.617]","[0.857, 1.536]",w/o M_20_1RR: 1.143; w/o M_20_1R: 1.144; w/o M_20_1: 1.144; w/o M_1_LiDAR+RGB: 1.143,,
+paper,Ccal,1.0,named EpiPD vs EpiR1,0.9932,"[0.887, 1.266]","[0.920, 1.122]",w/o M_20_1RR: 0.993; w/o M_20_1R: 0.993; w/o M_20_1: 0.993; w/o M_1_LiDAR+RGB: nan,,
+paper,Ccal,0.1,named AoI30 vs EpiR1,0.0202,"[-0.006, 0.037]","[-0.022, 0.050]",w/o M_20_1RR: 0.037; w/o M_20_1R: 0.017; w/o M_20_1: 0.020; w/o M_1_LiDAR+RGB: -0.003,,
+paper,Ccell,0.01,point_sequence_s120_grid,"[[0.01, ""AoI5""], [0.0112, ""AoI2""], [1.5849, ""HoldLast""]]",,,,,
+paper,Ccell,0.01,breakeven AoI5->AoI2,0.01,"[0.010, 0.010]","[0.010, 0.010]",w/o M_20_1RR: 0.010; w/o M_20_1R: 0.010; w/o M_20_1: 0.010; w/o M_1_LiDAR+RGB: 0.010,0.0,0.0
+paper,Ccell,0.01,breakeven AoI2->HoldLast,1.4532,"[0.679, 1.938]","[0.722, 1.989]",w/o M_20_1RR: 1.592; w/o M_20_1R: 1.487; w/o M_20_1: 1.453; w/o M_1_LiDAR+RGB: 0.915,0.272,0.179
+paper,Ccell,0.01,lofo_sequence_wo_M_20_1RR,"[[0.01, ""AoI10""], [0.0112, ""AoI2""], [0.631, ""Bernoulli""], [5.0119, ""HoldLast""]]",,,,,
+paper,Ccell,0.01,lofo_sequence_wo_M_20_1R,"[[0.01, ""AoI5""], [0.0112, ""AoI2""], [1.5849, ""HoldLast""]]",,,,,
+paper,Ccell,0.01,lofo_sequence_wo_M_20_1,"[[0.01, ""AoI5""], [0.0112, ""AoI2""], [1.5849, ""HoldLast""]]",,,,,
+paper,Ccell,0.01,lofo_sequence_wo_M_1_LiDAR+RGB,"[[0.01, ""AoI5""], [0.0112, ""AoI2""], [0.8913, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,0.1,point_sequence_s120_grid,"[[0.01, ""AoI30""], [0.0224, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,0.1,breakeven AoI30->EpiR1,0.0209,"[-0.004, 0.038]","[-0.019, 0.051]",w/o M_20_1RR: 0.037; w/o M_20_1R: 0.018; w/o M_20_1: 0.021; w/o M_1_LiDAR+RGB: -0.000,0.227,0.123
+paper,Ccell,0.1,breakeven EpiR1->HoldLast,0.9276,"[0.899, 1.007]","[0.897, 1.005]",w/o M_20_1RR: 0.919; w/o M_20_1R: 0.928; w/o M_20_1: 0.928; w/o M_1_LiDAR+RGB: 1.000,0.771,0.6
+paper,Ccell,0.1,lofo_sequence_wo_M_20_1RR,"[[0.01, ""AoI30""], [0.0398, ""EpiR1""], [0.5012, ""Bernoulli""], [2.8184, ""HoldLast""]]",,,,,
+paper,Ccell,0.1,lofo_sequence_wo_M_20_1R,"[[0.01, ""AoI30""], [0.02, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,0.1,lofo_sequence_wo_M_20_1,"[[0.01, ""AoI30""], [0.0224, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,0.1,lofo_sequence_wo_M_1_LiDAR+RGB,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,1.0,point_sequence_s120_grid,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,1.0,breakeven EpiR1->HoldLast,0.9276,"[0.899, 1.007]","[0.897, 1.005]",w/o M_20_1RR: 0.919; w/o M_20_1R: 0.928; w/o M_20_1: 0.928; w/o M_1_LiDAR+RGB: 1.000,0.997,0.925
+paper,Ccell,1.0,lofo_sequence_wo_M_20_1RR,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,1.0,lofo_sequence_wo_M_20_1R,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,1.0,lofo_sequence_wo_M_20_1,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,1.0,lofo_sequence_wo_M_1_LiDAR+RGB,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,10.0,point_sequence_s120_grid,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,10.0,breakeven EpiR1->HoldLast,0.9276,"[0.899, 1.007]","[0.897, 1.005]",w/o M_20_1RR: 0.919; w/o M_20_1R: 0.928; w/o M_20_1: 0.928; w/o M_1_LiDAR+RGB: 1.000,0.997,0.925
+paper,Ccell,10.0,lofo_sequence_wo_M_20_1RR,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,10.0,lofo_sequence_wo_M_20_1R,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,10.0,lofo_sequence_wo_M_20_1,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,10.0,lofo_sequence_wo_M_1_LiDAR+RGB,"[[0.01, ""EpiR1""], [1.0, ""HoldLast""]]",,,,,
+paper,Ccell,1.0,named EpiR1 vs HoldLast,0.9276,"[0.899, 1.007]","[0.897, 1.005]",w/o M_20_1RR: 0.919; w/o M_20_1R: 0.928; w/o M_20_1: 0.928; w/o M_1_LiDAR+RGB: 1.000,,
+paper,Ccell,1.0,named EpiPD vs HoldLast,0.9248,"[0.897, 1.008]","[0.895, 1.005]",w/o M_20_1RR: 0.915; w/o M_20_1R: 0.925; w/o M_20_1: 0.925; w/o M_1_LiDAR+RGB: 1.000,,
+paper,Ccell,1.0,named EpiPD vs EpiR1,1.0,"[1.000, 1.000]","[1.000, 1.000]",w/o M_20_1RR: 1.000; w/o M_20_1R: 1.000; w/o M_20_1: 1.000; w/o M_1_LiDAR+RGB: nan,,
+paper,Ccell,0.1,named AoI30 vs EpiR1,0.0209,"[-0.004, 0.038]","[-0.019, 0.051]",w/o M_20_1RR: 0.037; w/o M_20_1R: 0.018; w/o M_20_1: 0.021; w/o M_1_LiDAR+RGB: -0.000,,

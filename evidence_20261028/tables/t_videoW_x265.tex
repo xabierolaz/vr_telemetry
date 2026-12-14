@@ -1,0 +1,46 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Clean (lossless) detection recall on clip A1 ($n_\mathrm{pos}=112$) for two builds of the same encoders, with the same ffmpeg arguments, reference, boxes and detector. $\Delta$: difference to the earlier build, pp [95\,\% moving-block bootstrap CI]. x265 4.2 + frame-threads=5 re-encodes with the thread setting recorded in the earlier bitstream.}
+\label{tab:x265-build}
+\begin{tabular}{lrccc}
+\toprule
+Encoder build & kbps & PSNR-Y (dB) & Recall (\%) & $\Delta$ (pp) \\
+\midrule
+x265 4.0+6 (earlier) & 158 & 24.38 & 0.0 & -- \\
+x265 4.2+37 (this study) & 124 & 28.71 & 25.9 & +25.9 [+10.7, +46.4] \\
+x265 4.2+37, frame-threads=5 & 124 & 28.71 & 25.9 & +25.9 [+10.7, +46.4] \\
+\addlinespace[1pt]
+x265 4.0+6 (earlier) & 272 & 28.56 & 19.6 & -- \\
+x265 4.2+37 (this study) & 279 & 30.93 & 66.1 & +46.4 [+22.3, +61.6] \\
+x265 4.2+37, frame-threads=5 & 279 & 30.93 & 64.3 & +44.6 [+20.5, +61.6] \\
+\addlinespace[1pt]
+x265 4.0+6 (earlier) & 529 & 30.08 & 46.4 & -- \\
+x265 4.2+37 (this study) & 536 & 32.87 & 75.0 & +28.6 [+15.2, +49.1] \\
+x265 4.2+37, frame-threads=5 & 536 & 32.87 & 75.0 & +28.6 [+15.2, +49.1] \\
+\addlinespace[1pt]
+x265 4.0+6 (earlier) & 1045 & 31.70 & 69.6 & -- \\
+x265 4.2+37 (this study) & 1050 & 35.18 & 83.9 & +14.3 [+3.6, +28.6] \\
+x265 4.2+37, frame-threads=5 & 1050 & 35.18 & 83.9 & +14.3 [+3.6, +28.6] \\
+\addlinespace[1pt]
+x265 4.0+6 (earlier) & 2069 & 33.64 & 75.0 & -- \\
+x265 4.2+37 (this study) & 2076 & 37.53 & 86.6 & +11.6 [+5.4, +22.3] \\
+x265 4.2+37, frame-threads=5 & 2076 & 37.53 & 86.6 & +11.6 [+5.4, +22.3] \\
+\midrule
+x264 r3192 (earlier) & 90 & 24.76 & 0.0 & -- \\
+x264 r3223 (this study) & 90 & 24.76 & 0.0 & +0.0 [+0.0, +0.0] \\
+\addlinespace[1pt]
+x264 r3192 (earlier) & 261 & 27.42 & 8.9 & -- \\
+x264 r3223 (this study) & 261 & 27.43 & 11.6 & +2.7 [-1.8, +10.7] \\
+\addlinespace[1pt]
+x264 r3192 (earlier) & 523 & 30.06 & 52.7 & -- \\
+x264 r3223 (this study) & 523 & 30.08 & 54.5 & +1.8 [-3.6, +12.5] \\
+\addlinespace[1pt]
+x264 r3192 (earlier) & 1045 & 33.45 & 75.0 & -- \\
+x264 r3223 (this study) & 1045 & 33.46 & 68.8 & -6.2 [-15.2, +3.6] \\
+\addlinespace[1pt]
+x264 r3192 (earlier) & 2092 & 36.50 & 75.9 & -- \\
+x264 r3223 (this study) & 2092 & 36.51 & 77.7 & +1.8 [-5.4, +8.9] \\
+\bottomrule
+\end{tabular}
+\end{table}

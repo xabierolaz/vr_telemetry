@@ -1,0 +1,6 @@
+subset,n_cases,n_visible_python,n_visible_cpp,n_disagree,max_abs_err_cam_xyz_m,max_abs_err_slant_m
+random,20000,3217,3217,0,1.4210854715202004e-13,0.0
+replayed_pose_entity_pairs,21317,3057,3057,0,2.2737367544323206e-13,0.0
+boundary,4000,2036,2036,0,2.842170943040401e-14,0.0
+all,45317,8310,8310,0,2.2737367544323206e-13,0.0
+all_via_UE_plugin_DLL_UFUNCTION,45317,8310,8310,0,,

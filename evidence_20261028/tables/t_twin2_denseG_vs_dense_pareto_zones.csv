@@ -1,0 +1,11 @@
+condition,feed,dominated_UNW_axis,dominated_UNWloss_axis
+C0,dense,,AoI2;AoI5;AoI10;AoI30;EpiR1;EpiR2;Bernoulli;Persistence;EpiPD
+C0,dense_G,,AoI2;AoI5;AoI10;AoI30;EpiR1;EpiR2;Bernoulli;Persistence;EpiPD
+Ccal,dense,EpiR2,EpiR2
+Ccal,dense_G,EpiR2,EpiR2
+Ctrace_shift,dense,EpiR2,AoI30;EpiR1;EpiR2
+Ctrace_shift,dense_G,EpiR2,EpiR2;Bernoulli
+C1,dense,EpiR2,EpiR2
+C1,dense_G,EpiR2,EpiR2
+Cstress,dense,EpiR2,EpiR2
+Cstress,dense_G,EpiR2,EpiR2

@@ -1,0 +1,54 @@
+{
+ "CGEd": {
+  "beta_per_100m": 0.941171,
+  "beta_se_cluster": 0.178594,
+  "intercept_c": -6.610742668350157,
+  "p_target": 0.057905427650189634,
+  "T_B_s": 2.3919127990828937,
+  "per_flight": {
+   "M_20_1RR": {
+    "mean_pi_airborne": 0.004455392314494514,
+    "mean_pi_trajectory": 0.008320582542614731,
+    "measured_bad_share_airborne": 0.04360496919032809,
+    "measured_bad_share_trajectory": 0.0947817061478717,
+    "max_dist_trajectory_m": 269.000969
+   },
+   "M_20_1R": {
+    "mean_pi_airborne": 0.007406412773014753,
+    "mean_pi_trajectory": 0.01507682104479542,
+    "measured_bad_share_airborne": 0.018236003806380997,
+    "measured_bad_share_trajectory": 0.043765540932764184,
+    "max_dist_trajectory_m": 339.379509
+   },
+   "M_20_1": {
+    "mean_pi_airborne": 0.12897215491755637,
+    "mean_pi_trajectory": 0.2238105539101746,
+    "measured_bad_share_airborne": 0.12931791416595562,
+    "measured_bad_share_trajectory": 0.2365732923801286,
+    "max_dist_trajectory_m": 783.44264
+   },
+   "M_1_LiDAR+RGB": {
+    "mean_pi_airborne": 0.03280528702691645,
+    "mean_pi_trajectory": 0.03986603235652858,
+    "measured_bad_share_airborne": 0.006029762418707432,
+    "measured_bad_share_trajectory": 0.00714623718558316,
+    "max_dist_trajectory_m": 520.25268
+   }
+  },
+  "mc_bad_share_by_flight": {
+   "M_1_LiDAR+RGB": 0.044127601112488694,
+   "M_20_1": 0.22002684996241004,
+   "M_20_1R": 0.019116835326586937,
+   "M_20_1RR": 0.010229735587342869
+  },
+  "mc_share_bad_time_ge200m": 0.5792195113294069,
+  "measured_share_episodes_ge200m": 0.85
+ },
+ "Ccell_contig": {
+  "same_window_as_Ccell": "200/200",
+  "mean_bad_share_contig": 0.0019343111091548433,
+  "mean_bad_share_slots": 0.0019324128860497552,
+  "mean_bursts_contig": 16.495,
+  "mean_bursts_slots": 24.24
+ }
+}

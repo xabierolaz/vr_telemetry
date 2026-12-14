@@ -1,0 +1,61 @@
+{
+  "B": 2000,
+  "flights": [
+    "M_20_1RR",
+    "M_20_1R",
+    "M_1_LiDAR+RGB"
+  ],
+  "clips_per_flight": {
+    "M_20_1RR": 2,
+    "M_20_1R": 2,
+    "M_1_LiDAR+RGB": 8
+  },
+  "hier_distinct_flight_multisets": 10,
+  "pairs_per_clip": {
+    "N01_m20_1rr_000": 434,
+    "N02_m20_1rr_020": 471,
+    "N03_m20_1r_020": 23,
+    "N04_m20_1r_040": 60,
+    "N05_m1_000": 30,
+    "N06_m1_040": 200,
+    "N07_m1_080": 63,
+    "N08_m1_120": 129,
+    "N09_m1_140": 117,
+    "N10_m1_180": 200,
+    "N11_m1_200": 39,
+    "N12_m1_260": 136
+  },
+  "kish_effective_clips": 6.5829436148647416,
+  "pairs_per_flight": {
+    "M_20_1RR": 905,
+    "M_20_1R": 83,
+    "M_1_LiDAR+RGB": 914
+  },
+  "kish_effective_flights": 2.1775610813153476,
+  "checks": {
+    "s150_rad35_and_R3_vs_V4_rows": {
+      "rows": 38592,
+      "max_abs_diff": 0
+    },
+    "s150_shap_cells_present_in_V4": {
+      "rows": 25600,
+      "max_abs_diff": 0
+    },
+    "stale_QT_vs_V4": {
+      "rows": 6400,
+      "qt_n": 0,
+      "twin_nl": 0,
+      "video_nl": 0,
+      "video_disp": 0
+    },
+    "pose_lossless_equals_main": {
+      "rows": 256,
+      "max_abs_diff": 0
+    }
+  },
+  "ub_k_match": {
+    "rows": 4872,
+    "k_match_all": true,
+    "decoded": 2084
+  }
+}

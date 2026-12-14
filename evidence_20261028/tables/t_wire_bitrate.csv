@@ -1,0 +1,9 @@
+obstacle_feed,R,headers_B_per_packet,n_obstacle_datagrams,pose_rate_hz,mean_pose_B,mean_obstacle_B,pose_kbps,obstacle_kbps_mission_avg,obstacle_kbps_active_5hz,total_kbps_mission_avg,total_kbps_active_pass
+sparse_log,1,0,259,19.407,221.1,575.3,34.33,1.93,23.01,36.26,57.34
+sparse_log,1,40,259,19.407,221.1,575.3,40.54,2.06,24.61,42.6,65.15
+sparse_log,2,0,259,19.407,221.1,575.3,34.33,3.85,46.02,38.18,80.35
+sparse_log,2,40,259,19.407,221.1,575.3,40.54,4.12,49.22,44.66,89.76
+dense_feed,1,0,486,19.407,221.1,575.3,34.33,3.61,23.01,37.94,57.34
+dense_feed,1,40,486,19.407,221.1,575.3,40.54,3.86,24.61,44.41,65.15
+dense_feed,2,0,486,19.407,221.1,575.3,34.33,7.23,46.02,41.56,80.35
+dense_feed,2,40,486,19.407,221.1,575.3,40.54,7.73,49.22,48.27,89.76

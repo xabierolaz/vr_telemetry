@@ -1,0 +1,9 @@
+frameset,config,geom,gate,n_tracks,n_assigned_hungarian35,supports_assigned,median_err_hungarian,mean_err_hungarian,median_err_nearest_all_tracks,n_tracks_majority_id_C2,median_err_to_majority_id
+authors619,C0_authors,A4_authors,none,12,6,P2;P3;P9;T_B1;T_B2;T_B3,10.77,11.22,34.88,5,11.57
+authors619,C0_authors,A4_authors,row_authors,6,6,P2;P3;P9;T_B1;T_B2;T_B3,10.77,11.22,10.77,5,11.57
+authors619,C2_heldout,A4_full,none,12,5,P2;P3;P9;T_B1;T_B3,18.88,18.32,27.35,5,20.69
+authors619,C2_heldout,A4_full,osm_or_none,12,5,P2;P3;P9;T_B1;T_B3,18.88,18.32,26.9,5,20.69
+dense5hz,C0_authors,A4_authors,none,21,7,P2;P3;P4;P9;T_B1;T_B2;T_B3,12.8,12.02,44.61,9,13.83
+dense5hz,C0_authors,A4_authors,row_authors,9,7,P2;P3;P4;P9;T_B1;T_B2;T_B3,12.8,12.15,13.83,8,13.31
+dense5hz,C2_heldout,A4_full,none,21,7,P2;P3;P4;P9;T_B1;T_B2;T_B3,15.2,15.19,52.67,11,18.57
+dense5hz,C2_heldout,A4_full,osm_or_none,19,7,P2;P3;P4;P9;T_B1;T_B2;T_B3,15.2,15.19,30.33,10,18.22

@@ -1,0 +1,8 @@
+scenario,lam_live,lam_occ,lam_fov,n_post_tau_support_ticks,max_abs_b_eq5_minus_piecewise,mean_abs_b_diff,p95_abs_b_diff,share_abs_b_diff_gt_0.1_pct,OOF_IFU_transitions_of_stale_entities,mean_jump_eq5_at_transition,max_jump_eq5_at_transition,jumps_eq5_beyond_max_smooth_decay,jumps_piecewise_beyond_max_smooth_decay,max_abs_halo_eq6_minus_piecewise_m,mean_belief_piecewise_OOF,mean_belief_piecewise_IFU,share_post_tau_belief_below_0.5_pct,varied
+"p=0.15, T_B=1.03 s; lam_LIVE x0.5",0.04,0.017,0.37,206471,0.784,0.1215,0.4817,37.19,1018,0.3999,0.7838,903,0,2.61,0.3583,0.4002,72.87,lam_LIVE x0.5
+"p=0.15, T_B=1.03 s; lam_LIVE x1",0.08,0.017,0.37,206471,0.7532,0.1167,0.4628,36.97,1018,0.3843,0.7531,903,0,2.61,0.3443,0.3845,74.73,base
+"p=0.15, T_B=1.03 s; lam_LIVE x2",0.16,0.017,0.37,206471,0.6953,0.1077,0.4272,36.35,1018,0.3547,0.6952,903,0,2.61,0.3178,0.3549,77.84,lam_LIVE x2
+"p=0.15, T_B=1.03 s; lam_OOF x0.5",0.08,0.0085,0.37,206471,0.8087,0.153,0.5774,40.62,1018,0.4641,0.8228,945,0,2.61,0.4641,0.4005,61.13,lam_OOF x0.5
+"p=0.15, T_B=1.03 s; lam_OOF x2",0.08,0.034,0.37,206471,0.6528,0.0743,0.3322,27.84,1018,0.2964,0.6624,728,0,2.61,0.2278,0.3703,83.47,lam_OOF x2
+"p=0.15, T_B=1.03 s; lam_IFU x0.5",0.08,0.017,0.185,206471,0.6336,0.077,0.3358,30.98,1018,0.3098,0.6609,903,0,2.61,0.3888,0.4901,66.37,lam_IFU x0.5
+"p=0.15, T_B=1.03 s; lam_IFU x2",0.08,0.017,0.74,206471,0.8224,0.1617,0.5902,38.55,1018,0.4622,0.8283,806,0,2.61,0.2937,0.2803,77.51,lam_IFU x2

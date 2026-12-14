@@ -1,0 +1,197 @@
+condition,reference,policy,metric,diff,ci95,ci_type
+Ccell,C0,EpiR1,live_F_post,-0.009,"[-0.0252, 0.0073]",t (reference deterministic)
+Ccell,C0,EpiR1,UNW_all,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,EpiR1,UNW_loss,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,EpiR1,NUIS_F,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,EpiR1,OOFA,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,EpiR1,DEL,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,EpiR1,AOII,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,EpiPD,live_F_post,-0.009,"[-0.0252, 0.0073]",t (reference deterministic)
+Ccell,C0,EpiPD,UNW_all,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,EpiPD,UNW_loss,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,EpiPD,NUIS_F,-0.0,"[-0.0000, -0.0000]",t (reference deterministic)
+Ccell,C0,EpiPD,OOFA,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,EpiPD,DEL,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,EpiPD,AOII,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,HoldLast,live_F_post,-0.009,"[-0.0252, 0.0073]",t (reference deterministic)
+Ccell,C0,HoldLast,UNW_all,0.0051,"[-0.0051, 0.0152]",t (reference deterministic)
+Ccell,C0,HoldLast,UNW_loss,0.0051,"[-0.0051, 0.0152]",t (reference deterministic)
+Ccell,C0,HoldLast,NUIS_F,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,HoldLast,OOFA,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,HoldLast,DEL,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,HoldLast,AOII,0.0011,"[-0.0011, 0.0033]",t (reference deterministic)
+Ccell,C0,Bernoulli,live_F_post,-0.009,"[-0.0252, 0.0073]",t (reference deterministic)
+Ccell,C0,Bernoulli,UNW_all,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,Bernoulli,UNW_loss,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,Bernoulli,NUIS_F,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,Bernoulli,OOFA,0.0666,"[-0.0672, 0.2003]",t (reference deterministic)
+Ccell,C0,Bernoulli,DEL,0.0011,"[-0.0011, 0.0033]",t (reference deterministic)
+Ccell,C0,Bernoulli,AOII,0.0532,"[-0.0537, 0.1601]",t (reference deterministic)
+Ccell,C0,Persistence,live_F_post,-0.009,"[-0.0252, 0.0073]",t (reference deterministic)
+Ccell,C0,Persistence,UNW_all,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,Persistence,UNW_loss,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,Persistence,NUIS_F,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,Persistence,OOFA,0.0666,"[-0.0672, 0.2003]",t (reference deterministic)
+Ccell,C0,Persistence,DEL,0.0011,"[-0.0011, 0.0033]",t (reference deterministic)
+Ccell,C0,Persistence,AOII,0.0532,"[-0.0537, 0.1601]",t (reference deterministic)
+Ccell,C0,AoI5,live_F_post,-0.009,"[-0.0252, 0.0073]",t (reference deterministic)
+Ccell,C0,AoI5,UNW_all,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,AoI5,UNW_loss,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,AoI5,NUIS_F,-0.0,"[-0.0000, -0.0000]",t (reference deterministic)
+Ccell,C0,AoI5,OOFA,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,AoI5,DEL,-0.0,"[-0.0000, -0.0000]",t (reference deterministic)
+Ccell,C0,AoI5,AOII,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,AoI30,live_F_post,-0.009,"[-0.0252, 0.0073]",t (reference deterministic)
+Ccell,C0,AoI30,UNW_all,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,AoI30,UNW_loss,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,AoI30,NUIS_F,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,AoI30,OOFA,-0.0,"[-0.0000, -0.0000]",t (reference deterministic)
+Ccell,C0,AoI30,DEL,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,C0,AoI30,AOII,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell,Ccal,EpiR1,live_F_post,3.0172,"[2.3428, 3.6916]",Welch
+Ccell,Ccal,EpiR1,UNW_all,0.0658,"[-0.0330, 0.1647]",Welch
+Ccell,Ccal,EpiR1,UNW_loss,-0.0354,"[-0.0707, -0.0001]",Welch
+Ccell,Ccal,EpiR1,NUIS_F,0.0473,"[0.0015, 0.0930]",Welch
+Ccell,Ccal,EpiR1,OOFA,-0.12,"[-0.1887, -0.0512]",Welch
+Ccell,Ccal,EpiR1,DEL,0.0,"[0.0000, 0.0000]",Welch
+Ccell,Ccal,EpiR1,AOII,-0.1016,"[-0.1551, -0.0482]",Welch
+Ccell,Ccal,EpiPD,live_F_post,3.0172,"[2.3428, 3.6916]",Welch
+Ccell,Ccal,EpiPD,UNW_all,0.0743,"[-0.0250, 0.1735]",Welch
+Ccell,Ccal,EpiPD,UNW_loss,-0.0422,"[-0.0848, 0.0004]",Welch
+Ccell,Ccal,EpiPD,NUIS_F,0.0388,"[0.0015, 0.0761]",Welch
+Ccell,Ccal,EpiPD,OOFA,-0.1195,"[-0.1883, -0.0508]",Welch
+Ccell,Ccal,EpiPD,DEL,0.0,"[0.0000, 0.0000]",Welch
+Ccell,Ccal,EpiPD,AOII,-0.1027,"[-0.1562, -0.0492]",Welch
+Ccell,Ccal,HoldLast,live_F_post,3.0172,"[2.3428, 3.6916]",Welch
+Ccell,Ccal,HoldLast,UNW_all,-1.8329,"[-2.2558, -1.4100]",Welch
+Ccell,Ccal,HoldLast,UNW_loss,-1.8633,"[-2.2841, -1.4425]",Welch
+Ccell,Ccal,HoldLast,NUIS_F,0.0,"[0.0000, 0.0000]",Welch
+Ccell,Ccal,HoldLast,OOFA,0.0,"[0.0000, 0.0000]",Welch
+Ccell,Ccal,HoldLast,DEL,0.0,"[0.0000, 0.0000]",Welch
+Ccell,Ccal,HoldLast,AOII,-0.3984,"[-0.4903, -0.3065]",Welch
+Ccell,Ccal,Bernoulli,live_F_post,3.0172,"[2.3428, 3.6916]",Welch
+Ccell,Ccal,Bernoulli,UNW_all,-1.8616,"[-2.2532, -1.4700]",Welch
+Ccell,Ccal,Bernoulli,UNW_loss,-1.6624,"[-2.0388, -1.2861]",Welch
+Ccell,Ccal,Bernoulli,NUIS_F,0.1603,"[0.0979, 0.2228]",Welch
+Ccell,Ccal,Bernoulli,OOFA,0.1237,"[-0.3876, 0.6351]",Welch
+Ccell,Ccal,Bernoulli,DEL,0.5437,"[0.2079, 0.8794]",Welch
+Ccell,Ccal,Bernoulli,AOII,0.2792,"[-0.1419, 0.7002]",Welch
+Ccell,Ccal,Persistence,live_F_post,3.0172,"[2.3428, 3.6916]",Welch
+Ccell,Ccal,Persistence,UNW_all,-1.8734,"[-2.2653, -1.4815]",Welch
+Ccell,Ccal,Persistence,UNW_loss,-1.6675,"[-2.0447, -1.2903]",Welch
+Ccell,Ccal,Persistence,NUIS_F,0.1705,"[0.1066, 0.2343]",Welch
+Ccell,Ccal,Persistence,OOFA,0.1237,"[-0.3876, 0.6351]",Welch
+Ccell,Ccal,Persistence,DEL,0.5426,"[0.2068, 0.8783]",Welch
+Ccell,Ccal,Persistence,AOII,0.277,"[-0.1443, 0.6982]",Welch
+Ccell,Ccal,AoI5,live_F_post,3.0172,"[2.3428, 3.6916]",Welch
+Ccell,Ccal,AoI5,UNW_all,0.0,"[0.0000, 0.0000]",Welch
+Ccell,Ccal,AoI5,UNW_loss,0.0,"[0.0000, 0.0000]",Welch
+Ccell,Ccal,AoI5,NUIS_F,0.0962,"[0.0190, 0.1734]",Welch
+Ccell,Ccal,AoI5,OOFA,0.0951,"[0.0538, 0.1365]",Welch
+Ccell,Ccal,AoI5,DEL,-0.029,"[-0.1723, 0.1143]",Welch
+Ccell,Ccal,AoI5,AOII,0.0455,"[-0.1066, 0.1976]",Welch
+Ccell,Ccal,AoI30,live_F_post,3.0172,"[2.3428, 3.6916]",Welch
+Ccell,Ccal,AoI30,UNW_all,0.0,"[0.0000, 0.0000]",Welch
+Ccell,Ccal,AoI30,UNW_loss,0.0,"[0.0000, 0.0000]",Welch
+Ccell,Ccal,AoI30,NUIS_F,0.0793,"[0.0039, 0.1548]",Welch
+Ccell,Ccal,AoI30,OOFA,0.1997,"[0.0175, 0.3819]",Welch
+Ccell,Ccal,AoI30,DEL,-0.0719,"[-0.1326, -0.0112]",Welch
+Ccell,Ccal,AoI30,AOII,0.0844,"[-0.0631, 0.2318]",Welch
+Ccell_C,C0,EpiR1,live_F_post,-0.0385,"[-0.0738, -0.0032]",t (reference deterministic)
+Ccell_C,C0,EpiR1,UNW_all,-0.0068,"[-0.0203, 0.0068]",t (reference deterministic)
+Ccell_C,C0,EpiR1,UNW_loss,0.0034,"[-0.0034, 0.0102]",t (reference deterministic)
+Ccell_C,C0,EpiR1,NUIS_F,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,EpiR1,OOFA,0.0009,"[-0.0009, 0.0028]",t (reference deterministic)
+Ccell_C,C0,EpiR1,DEL,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,EpiR1,AOII,0.0015,"[-0.0015, 0.0044]",t (reference deterministic)
+Ccell_C,C0,EpiPD,live_F_post,-0.0385,"[-0.0738, -0.0032]",t (reference deterministic)
+Ccell_C,C0,EpiPD,UNW_all,-0.0084,"[-0.0254, 0.0085]",t (reference deterministic)
+Ccell_C,C0,EpiPD,UNW_loss,0.0034,"[-0.0034, 0.0102]",t (reference deterministic)
+Ccell_C,C0,EpiPD,NUIS_F,-0.0,"[-0.0000, -0.0000]",t (reference deterministic)
+Ccell_C,C0,EpiPD,OOFA,0.0005,"[-0.0005, 0.0014]",t (reference deterministic)
+Ccell_C,C0,EpiPD,DEL,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,EpiPD,AOII,0.0011,"[-0.0011, 0.0033]",t (reference deterministic)
+Ccell_C,C0,HoldLast,live_F_post,-0.0385,"[-0.0738, -0.0032]",t (reference deterministic)
+Ccell_C,C0,HoldLast,UNW_all,0.0219,"[-0.0002, 0.0440]",t (reference deterministic)
+Ccell_C,C0,HoldLast,UNW_loss,0.0219,"[-0.0002, 0.0440]",t (reference deterministic)
+Ccell_C,C0,HoldLast,NUIS_F,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,HoldLast,OOFA,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,HoldLast,DEL,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,HoldLast,AOII,0.0048,"[-0.0000, 0.0096]",t (reference deterministic)
+Ccell_C,C0,Bernoulli,live_F_post,-0.0385,"[-0.0738, -0.0032]",t (reference deterministic)
+Ccell_C,C0,Bernoulli,UNW_all,0.0051,"[-0.0025, 0.0126]",t (reference deterministic)
+Ccell_C,C0,Bernoulli,UNW_loss,0.0084,"[0.0012, 0.0157]",t (reference deterministic)
+Ccell_C,C0,Bernoulli,NUIS_F,-0.0034,"[-0.0102, 0.0034]",t (reference deterministic)
+Ccell_C,C0,Bernoulli,OOFA,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,Bernoulli,DEL,0.004,"[-0.0014, 0.0094]",t (reference deterministic)
+Ccell_C,C0,Bernoulli,AOII,0.0059,"[-0.0000, 0.0118]",t (reference deterministic)
+Ccell_C,C0,Persistence,live_F_post,-0.0385,"[-0.0738, -0.0032]",t (reference deterministic)
+Ccell_C,C0,Persistence,UNW_all,0.0068,"[-0.0014, 0.0149]",t (reference deterministic)
+Ccell_C,C0,Persistence,UNW_loss,0.0101,"[0.0023, 0.0180]",t (reference deterministic)
+Ccell_C,C0,Persistence,NUIS_F,-0.0034,"[-0.0102, 0.0034]",t (reference deterministic)
+Ccell_C,C0,Persistence,OOFA,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,Persistence,DEL,0.004,"[-0.0014, 0.0094]",t (reference deterministic)
+Ccell_C,C0,Persistence,AOII,0.0062,"[0.0003, 0.0122]",t (reference deterministic)
+Ccell_C,C0,AoI5,live_F_post,-0.0385,"[-0.0738, -0.0032]",t (reference deterministic)
+Ccell_C,C0,AoI5,UNW_all,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,AoI5,UNW_loss,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,AoI5,NUIS_F,-0.0,"[-0.0000, -0.0000]",t (reference deterministic)
+Ccell_C,C0,AoI5,OOFA,-0.0033,"[-0.0090, 0.0024]",t (reference deterministic)
+Ccell_C,C0,AoI5,DEL,0.0037,"[-0.0030, 0.0103]",t (reference deterministic)
+Ccell_C,C0,AoI5,AOII,0.0011,"[-0.0011, 0.0033]",t (reference deterministic)
+Ccell_C,C0,AoI30,live_F_post,-0.0385,"[-0.0738, -0.0032]",t (reference deterministic)
+Ccell_C,C0,AoI30,UNW_all,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,AoI30,UNW_loss,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,AoI30,NUIS_F,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,AoI30,OOFA,0.0014,"[-0.0014, 0.0042]",t (reference deterministic)
+Ccell_C,C0,AoI30,DEL,0.0,"[0.0000, 0.0000]",t (reference deterministic)
+Ccell_C,C0,AoI30,AOII,0.0011,"[-0.0011, 0.0033]",t (reference deterministic)
+Ccell_C,Ccal,EpiR1,live_F_post,2.9876,"[2.3126, 3.6627]",Welch
+Ccell_C,Ccal,EpiR1,UNW_all,0.0591,"[-0.0406, 0.1588]",Welch
+Ccell_C,Ccal,EpiR1,UNW_loss,-0.0321,"[-0.0680, 0.0038]",Welch
+Ccell_C,Ccal,EpiR1,NUIS_F,0.0473,"[0.0015, 0.0930]",Welch
+Ccell_C,Ccal,EpiR1,OOFA,-0.1191,"[-0.1878, -0.0503]",Welch
+Ccell_C,Ccal,EpiR1,DEL,0.0,"[0.0000, 0.0000]",Welch
+Ccell_C,Ccal,EpiR1,AOII,-0.1001,"[-0.1537, -0.0466]",Welch
+Ccell_C,Ccal,EpiPD,live_F_post,2.9876,"[2.3126, 3.6627]",Welch
+Ccell_C,Ccal,EpiPD,UNW_all,0.0658,"[-0.0347, 0.1664]",Welch
+Ccell_C,Ccal,EpiPD,UNW_loss,-0.0388,"[-0.0819, 0.0043]",Welch
+Ccell_C,Ccal,EpiPD,NUIS_F,0.0388,"[0.0015, 0.0761]",Welch
+Ccell_C,Ccal,EpiPD,OOFA,-0.1191,"[-0.1878, -0.0503]",Welch
+Ccell_C,Ccal,EpiPD,DEL,0.0,"[0.0000, 0.0000]",Welch
+Ccell_C,Ccal,EpiPD,AOII,-0.1016,"[-0.1551, -0.0481]",Welch
+Ccell_C,Ccal,HoldLast,live_F_post,2.9876,"[2.3126, 3.6627]",Welch
+Ccell_C,Ccal,HoldLast,UNW_all,-1.816,"[-2.2394, -1.3927]",Welch
+Ccell_C,Ccal,HoldLast,UNW_loss,-1.8464,"[-2.2676, -1.4252]",Welch
+Ccell_C,Ccal,HoldLast,NUIS_F,0.0,"[0.0000, 0.0000]",Welch
+Ccell_C,Ccal,HoldLast,OOFA,0.0,"[0.0000, 0.0000]",Welch
+Ccell_C,Ccal,HoldLast,DEL,0.0,"[0.0000, 0.0000]",Welch
+Ccell_C,Ccal,HoldLast,AOII,-0.3947,"[-0.4867, -0.3027]",Welch
+Ccell_C,Ccal,Bernoulli,live_F_post,2.9876,"[2.3126, 3.6627]",Welch
+Ccell_C,Ccal,Bernoulli,UNW_all,-1.8565,"[-2.2482, -1.4649]",Welch
+Ccell_C,Ccal,Bernoulli,UNW_loss,-1.654,"[-2.0305, -1.2776]",Welch
+Ccell_C,Ccal,Bernoulli,NUIS_F,0.157,"[0.0942, 0.2198]",Welch
+Ccell_C,Ccal,Bernoulli,OOFA,0.0572,"[-0.4380, 0.5524]",Welch
+Ccell_C,Ccal,Bernoulli,DEL,0.5466,"[0.2108, 0.8823]",Welch
+Ccell_C,Ccal,Bernoulli,AOII,0.2318,"[-0.1768, 0.6404]",Welch
+Ccell_C,Ccal,Persistence,live_F_post,2.9876,"[2.3126, 3.6627]",Welch
+Ccell_C,Ccal,Persistence,UNW_all,-1.8667,"[-2.2586, -1.4747]",Welch
+Ccell_C,Ccal,Persistence,UNW_loss,-1.6574,"[-2.0346, -1.2801]",Welch
+Ccell_C,Ccal,Persistence,NUIS_F,0.1671,"[0.1029, 0.2312]",Welch
+Ccell_C,Ccal,Persistence,OOFA,0.0572,"[-0.4380, 0.5524]",Welch
+Ccell_C,Ccal,Persistence,DEL,0.5455,"[0.2097, 0.8813]",Welch
+Ccell_C,Ccal,Persistence,AOII,0.23,"[-0.1788, 0.6388]",Welch
+Ccell_C,Ccal,AoI5,live_F_post,2.9876,"[2.3126, 3.6627]",Welch
+Ccell_C,Ccal,AoI5,UNW_all,0.0,"[0.0000, 0.0000]",Welch
+Ccell_C,Ccal,AoI5,UNW_loss,0.0,"[0.0000, 0.0000]",Welch
+Ccell_C,Ccal,AoI5,NUIS_F,0.0962,"[0.0190, 0.1734]",Welch
+Ccell_C,Ccal,AoI5,OOFA,0.0919,"[0.0501, 0.1336]",Welch
+Ccell_C,Ccal,AoI5,DEL,-0.0253,"[-0.1688, 0.1181]",Welch
+Ccell_C,Ccal,AoI5,AOII,0.0466,"[-0.1055, 0.1987]",Welch
+Ccell_C,Ccal,AoI30,live_F_post,2.9876,"[2.3126, 3.6627]",Welch
+Ccell_C,Ccal,AoI30,UNW_all,0.0,"[0.0000, 0.0000]",Welch
+Ccell_C,Ccal,AoI30,UNW_loss,0.0,"[0.0000, 0.0000]",Welch
+Ccell_C,Ccal,AoI30,NUIS_F,0.0793,"[0.0039, 0.1548]",Welch
+Ccell_C,Ccal,AoI30,OOFA,0.2011,"[0.0189, 0.3833]",Welch
+Ccell_C,Ccal,AoI30,DEL,-0.0719,"[-0.1326, -0.0112]",Welch
+Ccell_C,Ccal,AoI30,AOII,0.0855,"[-0.0620, 0.2329]",Welch

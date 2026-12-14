@@ -1,0 +1,16 @@
+contrast,unit_of_analysis,manuscript_value,recomputed_from_csv
+A3 vs A4,frame (Wilcoxon),"n=257, W=10122.0, p=6.26e-8","n=257, W=10122.5, p=6.29e-08"
+A3 vs A4,5 s block (Wilcoxon),"n=36, W=152.0, p=0.0046","n=15, W=29.0, p=0.0833; A4 worse in 7/15 blocks"
+A3 vs A4,flight x support pass (Wilcoxon),not reported,"n=7, W=6.0, p=0.219"
+A3 vs A4,mixed model (1|flight)+(1|block),not reported,"A4-A3 = -26.08 m (SE 2.00), p=9.61e-39; 15 blocks, 3 flights"
+A3 vs A4,mixed model (1+cond|block),not reported,"A4-A3 = -29.03 m (SE 11.63), p=0.0126; 15 blocks; converged=True"
+A3 vs A4,medians frame-level (context),A3 16.71 / A4 15.27 (pooled),"unique frames: A3 median 19.68, A4 median 13.31; A3 mean 40.62, A4 mean 14.55"
+LOFO vs YOLOE,frame (Wilcoxon),"n=135, W=3785.0, p=0.0771","n=135, W=3783.5, p=0.0767"
+LOFO vs YOLOE,5 s block (Wilcoxon),"n=21, W=67.0, p=0.0637","n=10, W=13.0, p=0.16"
+LOFO vs YOLOE,flight x support pass (Wilcoxon),not reported,"n=6, W=3.0, p=0.156"
+LOFO vs YOLOE,"TOST +/-2.5 m, frame, Wilcoxon",p_TOST=1.85e-5,p_TOST=1.85e-05
+LOFO vs YOLOE,"TOST +/-2.5 m, frame, paired t","t1=6.95, t2=-4.27","t1=5.85, t2=-3.13, p_TOST=0.00107 (df=134)"
+LOFO vs YOLOE,"TOST +/-2.5 m, 5 s block, Wilcoxon",not reported,p_TOST=0.348 (n=10)
+LOFO vs YOLOE,"TOST +/-2.5 m, 5 s block, paired t",not reported,"t1=1.98, t2=0.38, p_TOST=0.645 (df=9)"
+LOFO vs YOLOE,"mixed model (1|flight)+(1|block), TOST by 90% CI",not reported,"YOLOE-LOFO = -0.76 m (SE 0.54), p=0.16; 90% CI [-1.64, 0.13] -> equivalence YES"
+LOFO vs YOLOE,"mixed model (1+cond|block), TOST by 90% CI",not reported,"YOLOE-LOFO = -3.70 m (SE 3.13), p=0.237; 90% CI [-8.84, 1.45] -> equivalence NO; converged=True"

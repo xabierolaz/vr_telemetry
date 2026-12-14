@@ -1,0 +1,2705 @@
+{
+ "generated_by": "s96_cell_extract.py",
+ "source": {
+  "doi": "10.5281/zenodo.10148422",
+  "version": "1.0.0",
+  "license": "CC BY-NC-SA 4.0",
+  "files": 54,
+  "read": "CSV conversion only"
+ },
+ "iperf_rate_hz_median_over_links": 9.999997856785221,
+ "row_dt_median_s": 0.5012036561965942,
+ "k_reports_per_row_pooled": {
+  "4": 2964,
+  "5": 247428,
+  "6": 2998,
+  "10": 131,
+  "11": 24,
+  "12": 16,
+  "7": 7,
+  "9": 1,
+  "3": 1,
+  "8": 1
+ },
+ "udp_id_step_equals_k_sum_share_median": 0.9797882579403272,
+ "corr_pkts_err_median": 0.016575992850210396,
+ "owl_plus_latency_minus_rtt_median_ms": -0.001521242572945225,
+ "owl_median_ms": 34.3654,
+ "dl_latency_median_ms": 23.984300404166664,
+ "links_with_server_counters": 69,
+ "links_total": 108,
+ "interpretation": {
+  "resolution": "iperf3 reports every 0.1 s; the published table is on a ~0.5-s row grid, each row = mean of k~5 reports",
+  "direction": "Server.* = iperf3 server-side receiver = UAV -> server (cellular uplink); transferMetrics.* = UAV-side metrics (latency = server -> UAV one-way delay; its *Ul loss columns duplicate the non-Ul ones)",
+  "loss_fraction": "err / interval_packet_count (packet count = sequence advance, includes lost datagrams)",
+  "lte_sinr_field": "LteParams.sinr is constant (9) -> unusable; LteParams.snr used as SINR proxy"
+ },
+ "per_flight": {
+  "LocationA__RouteA__Speed10MeterPerSecond__2022-08-03_10_54_29.236053": {
+   "link0": {
+    "n_rows": 3729,
+    "n_observable": 3729,
+    "iperf_rate_hz_median": 9.99999985098736,
+    "row_dt_median_s": 0.5012071132659912,
+    "k_reports_counts": {
+     "4": 22,
+     "5": 3677,
+     "6": 27,
+     "10": 2,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9729077253218884,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.030204778276570393,
+    "owl_plus_latency_minus_rtt_median_ms": 0.008102416626167008,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5235076828997431,
+     0.5160932410886097
+    ],
+    "owl_median_ms": 33.6508,
+    "dl_latency_median_ms": 21.453003459999998,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3729,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012071132659912,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed10MeterPerSecond__2023-03-22_08_58_51.272765": {
+   "link0": {
+    "n_rows": 6945,
+    "n_observable": 6945,
+    "iperf_rate_hz_median": 9.99999758355765,
+    "row_dt_median_s": 0.5012060403823853,
+    "k_reports_counts": {
+     "4": 71,
+     "5": 6792,
+     "6": 75,
+     "10": 6,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9861751152073732,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.002128756665332667,
+    "owl_plus_latency_minus_rtt_median_ms": 0.0018042010475893822,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.7775704021333942,
+     0.7407610596632876
+    ],
+    "owl_median_ms": 33.89920000000001,
+    "dl_latency_median_ms": 24.0657157,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 6945,
+    "n_observable": 6945,
+    "iperf_rate_hz_median": 10.000019796333884,
+    "row_dt_median_s": 0.5012060403823853,
+    "k_reports_counts": {
+     "4": 112,
+     "5": 6747,
+     "6": 80,
+     "10": 5,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9733582949308756,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.5447069527664948,
+    "owl_plus_latency_minus_rtt_median_ms": -0.00593808076836122,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5016360212905246,
+     0.4857641080901476
+    ],
+    "owl_median_ms": 39.4226,
+    "dl_latency_median_ms": 27.66033382277778,
+    "rows_negative_err": 11,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed10MeterPerSecond__2023-05-03_08_35_30.709403": {
+   "link0": {
+    "n_rows": 3735,
+    "n_observable": 3735,
+    "iperf_rate_hz_median": 9.99999753041083,
+    "row_dt_median_s": 0.501203179359436,
+    "k_reports_counts": {
+     "4": 46,
+     "5": 3642,
+     "6": 45,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9772362078200322,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -4.2177146118843546e-05,
+    "owl_plus_latency_minus_rtt_median_ms": 0.000353737466679549,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.7235626178523011,
+     0.678453458347314
+    ],
+    "owl_median_ms": 34.120999999999995,
+    "dl_latency_median_ms": 18.708147530555557,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3735,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.501203179359436,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed10MeterPerSecond__2023-05-03_09_38_17.002650": {
+   "link0": {
+    "n_rows": 3690,
+    "n_observable": 3690,
+    "iperf_rate_hz_median": 10.00002058121573,
+    "row_dt_median_s": 0.5011968612670898,
+    "k_reports_counts": {
+     "4": 25,
+     "5": 3628,
+     "6": 32,
+     "10": 3,
+     "11": 1,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9878015722418,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.003021042526850043,
+    "owl_plus_latency_minus_rtt_median_ms": 0.013147536391186487,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6446402935611322,
+     0.6322510725539008
+    ],
+    "owl_median_ms": 34.069,
+    "dl_latency_median_ms": 18.15352075111111,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3690,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011968612670898,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed12MeterPerSecond__2023-05-03_10_10_36.562716": {
+   "link0": {
+    "n_rows": 3407,
+    "n_observable": 3407,
+    "iperf_rate_hz_median": 9.99999368756082,
+    "row_dt_median_s": 0.501197338104248,
+    "k_reports_counts": {
+     "4": 23,
+     "5": 3348,
+     "6": 36
+    },
+    "udp_id_step_equals_k_sum_share": 0.9906048150322959,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.010757320454225134,
+    "owl_plus_latency_minus_rtt_median_ms": -0.001841880315739397,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6885747018043133,
+     0.6782932652334394
+    ],
+    "owl_median_ms": 34.32920000000001,
+    "dl_latency_median_ms": 18.567500268888892,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3407,
+    "n_observable": 3407,
+    "iperf_rate_hz_median": 9.999989054073408,
+    "row_dt_median_s": 0.501197338104248,
+    "k_reports_counts": {
+     "4": 56,
+     "5": 3314,
+     "6": 36,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9703464474456841,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.24977162310415157,
+    "owl_plus_latency_minus_rtt_median_ms": 0.0036084078666939745,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4621131621677446,
+     0.4939456986696178
+    ],
+    "owl_median_ms": 35.484,
+    "dl_latency_median_ms": 26.89094078796296,
+    "rows_negative_err": 45,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed12MeterPerSecond__2023-05-03_12_16_07.824904": {
+   "link0": {
+    "n_rows": 3646,
+    "n_observable": 3646,
+    "iperf_rate_hz_median": 9.999986781693401,
+    "row_dt_median_s": 0.501168966293335,
+    "k_reports_counts": {
+     "4": 17,
+     "5": 3590,
+     "6": 39
+    },
+    "udp_id_step_equals_k_sum_share": 0.9928669410150892,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.00015247113733366104,
+    "owl_plus_latency_minus_rtt_median_ms": 0.0017146957171192134,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.7723656849086269,
+     0.7628610584531972
+    ],
+    "owl_median_ms": 34.0155,
+    "dl_latency_median_ms": 19.627824463015873,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3646,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.501168966293335,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed15MeterPerSecond__2022-08-03_12_37_30.789933": {
+   "link0": {
+    "n_rows": 4314,
+    "n_observable": 4314,
+    "iperf_rate_hz_median": 9.999991174297268,
+    "row_dt_median_s": 0.5011858940124512,
+    "k_reports_counts": {
+     "4": 17,
+     "5": 4257,
+     "6": 39,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9791328541618363,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.007062430110259845,
+    "owl_plus_latency_minus_rtt_median_ms": -0.004185338852297216,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4208016313005953,
+     0.41110948667386593
+    ],
+    "owl_median_ms": 33.6116,
+    "dl_latency_median_ms": 21.029258679444446,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4314,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011858940124512,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed15MeterPerSecond__2023-03-22_09_56_58.376490": {
+   "link0": {
+    "n_rows": 6650,
+    "n_observable": 6650,
+    "iperf_rate_hz_median": 9.999997529575678,
+    "row_dt_median_s": 0.5012238025665283,
+    "k_reports_counts": {
+     "4": 56,
+     "5": 6521,
+     "6": 69,
+     "7": 1,
+     "10": 3
+    },
+    "udp_id_step_equals_k_sum_share": 0.9884193111746127,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.014325460402069933,
+    "owl_plus_latency_minus_rtt_median_ms": -0.005918348861117667,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.7156056642606025,
+     0.6734783073219665
+    ],
+    "owl_median_ms": 34.039,
+    "dl_latency_median_ms": 23.86828694444445,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 6650,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012238025665283,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed15MeterPerSecond__2023-03-22_10_52_36.985734": {
+   "link0": {
+    "n_rows": 5263,
+    "n_observable": 5263,
+    "iperf_rate_hz_median": 9.999997582741477,
+    "row_dt_median_s": 0.5012162923812866,
+    "k_reports_counts": {
+     "4": 43,
+     "5": 5157,
+     "6": 58,
+     "10": 5
+    },
+    "udp_id_step_equals_k_sum_share": 0.9872671987837324,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.007665342591065247,
+    "owl_plus_latency_minus_rtt_median_ms": -0.00947458124981454,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6076903080898844,
+     0.5969207304342382
+    ],
+    "owl_median_ms": 34.1544,
+    "dl_latency_median_ms": 23.52982778333333,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 5263,
+    "n_observable": 5263,
+    "iperf_rate_hz_median": 9.999990743180248,
+    "row_dt_median_s": 0.5012162923812866,
+    "k_reports_counts": {
+     "4": 58,
+     "5": 5131,
+     "6": 69,
+     "10": 4,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9868871151653363,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.1250721905600804,
+    "owl_plus_latency_minus_rtt_median_ms": -0.0017178456300365186,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.37178959162046177,
+     0.3389899343233631
+    ],
+    "owl_median_ms": 34.6188,
+    "dl_latency_median_ms": 27.464912827777777,
+    "rows_negative_err": 19,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed15MeterPerSecond__2023-03-22_12_35_07.286866": {
+   "link0": {
+    "n_rows": 3596,
+    "n_observable": 3596,
+    "iperf_rate_hz_median": 9.999992145986244,
+    "row_dt_median_s": 0.5011703968048096,
+    "k_reports_counts": {
+     "4": 43,
+     "5": 3511,
+     "6": 40,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9847009735744089,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.015955339397573532,
+    "owl_plus_latency_minus_rtt_median_ms": 0.006439171852199582,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.7487331393419352,
+     0.7284462359926982
+    ],
+    "owl_median_ms": 34.396,
+    "dl_latency_median_ms": 22.35772614924603,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3596,
+    "n_observable": 3596,
+    "iperf_rate_hz_median": 9.999988636981241,
+    "row_dt_median_s": 0.5011703968048096,
+    "k_reports_counts": {
+     "4": 57,
+     "5": 3497,
+     "6": 39,
+     "10": 2,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9705146036161335,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.15215770699350242,
+    "owl_plus_latency_minus_rtt_median_ms": -0.00973310489900403,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5868731393692193,
+     0.5791144457046211
+    ],
+    "owl_median_ms": 40.186,
+    "dl_latency_median_ms": 33.95107048,
+    "rows_negative_err": 13,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed15MeterPerSecond__2023-05-03_09_11_45.379710": {
+   "link0": {
+    "n_rows": 3025,
+    "n_observable": 3025,
+    "iperf_rate_hz_median": 9.99999321837659,
+    "row_dt_median_s": 0.501168966293335,
+    "k_reports_counts": {
+     "4": 16,
+     "5": 2971,
+     "6": 37,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9947089947089947,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.01098444092824831,
+    "owl_plus_latency_minus_rtt_median_ms": -0.001521242572945225,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5640985351518801,
+     0.565678666677498
+    ],
+    "owl_median_ms": 34.1094,
+    "dl_latency_median_ms": 17.85423338888889,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3025,
+    "n_observable": 3025,
+    "iperf_rate_hz_median": 10.000000009024076,
+    "row_dt_median_s": 0.501168966293335,
+    "k_reports_counts": {
+     "4": 32,
+     "5": 2963,
+     "6": 29,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9837962962962963,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.09515939499723784,
+    "owl_plus_latency_minus_rtt_median_ms": 0.00753241296003182,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4210788810442845,
+     0.42917756195962053
+    ],
+    "owl_median_ms": 37.492999999999995,
+    "dl_latency_median_ms": 26.994750916666664,
+    "rows_negative_err": 22,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed15MeterPerSecond__2023-05-03_10_40_23.006484": {
+   "link0": {
+    "n_rows": 4229,
+    "n_observable": 4229,
+    "iperf_rate_hz_median": 10.000005842939713,
+    "row_dt_median_s": 0.5012170076370239,
+    "k_reports_counts": {
+     "4": 29,
+     "5": 4155,
+     "6": 44,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9905392620624409,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.037545731695934975,
+    "owl_plus_latency_minus_rtt_median_ms": -0.0076769429610337725,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.501080809671449,
+     0.4805395061713777
+    ],
+    "owl_median_ms": 34.276399999999995,
+    "dl_latency_median_ms": 17.744497447916668,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4229,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012170076370239,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed15MeterPerSecond__2023-05-03_11_47_59.752427": {
+   "link0": {
+    "n_rows": 3154,
+    "n_observable": 3154,
+    "iperf_rate_hz_median": 10.000004766872616,
+    "row_dt_median_s": 0.501215934753418,
+    "k_reports_counts": {
+     "4": 24,
+     "5": 3103,
+     "6": 27
+    },
+    "udp_id_step_equals_k_sum_share": 0.9876308277830638,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.004057323296517515,
+    "owl_plus_latency_minus_rtt_median_ms": -0.0017916759089235679,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5606728453741577,
+     0.5117431775706286
+    ],
+    "owl_median_ms": 34.0736,
+    "dl_latency_median_ms": 18.04261531666667,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3154,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.501215934753418,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed15MeterPerSecond__2023-05-03_13_01_28.374705": {
+   "link0": {
+    "n_rows": 3705,
+    "n_observable": 3705,
+    "iperf_rate_hz_median": 9.999997735962221,
+    "row_dt_median_s": 0.5012005567550659,
+    "k_reports_counts": {
+     "4": 61,
+     "5": 3589,
+     "6": 53,
+     "10": 1,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9659827213822895,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.052473256042704884,
+    "owl_plus_latency_minus_rtt_median_ms": -0.00268658906751873,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6457332018798487,
+     0.6353325380852454
+    ],
+    "owl_median_ms": 34.0432,
+    "dl_latency_median_ms": 18.62268100555556,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3705,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012005567550659,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed7MeterPerSecond__2022-08-01_10_30_42.668593": {
+   "link0": {
+    "n_rows": 4728,
+    "n_observable": 4728,
+    "iperf_rate_hz_median": 10.000043102285936,
+    "row_dt_median_s": 0.5011990070343018,
+    "k_reports_counts": {
+     "4": 52,
+     "5": 4618,
+     "6": 58
+    },
+    "udp_id_step_equals_k_sum_share": 0.9847683520203089,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.09297227070129883,
+    "owl_plus_latency_minus_rtt_median_ms": -0.007628966891725514,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6802316313073136,
+     0.6347199070559812
+    ],
+    "owl_median_ms": 33.4158,
+    "dl_latency_median_ms": 21.75509851861111,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4728,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011990070343018,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed7MeterPerSecond__2022-08-01_12_29_26.390697": {
+   "link0": {
+    "n_rows": 4584,
+    "n_observable": 4584,
+    "iperf_rate_hz_median": 9.99999993644278,
+    "row_dt_median_s": 0.5012009143829346,
+    "k_reports_counts": {
+     "4": 46,
+     "5": 4482,
+     "6": 52,
+     "10": 3,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9838533711542657,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.08050291595052218,
+    "owl_plus_latency_minus_rtt_median_ms": -0.07092366613081422,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.8820362405063051,
+     0.6100753743495095
+    ],
+    "owl_median_ms": 33.692600000000006,
+    "dl_latency_median_ms": 24.959266411111113,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4584,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012009143829346,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed7MeterPerSecond__2022-08-03_09_22_54.603579": {
+   "link0": {
+    "n_rows": 4833,
+    "n_observable": 4833,
+    "iperf_rate_hz_median": 9.999988544002582,
+    "row_dt_median_s": 0.5012023448944092,
+    "k_reports_counts": {
+     "4": 24,
+     "5": 4757,
+     "6": 50,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9815811258278145,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.02291927071272134,
+    "owl_plus_latency_minus_rtt_median_ms": -0.006249555576355592,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4226148341647529,
+     0.4131088468174726
+    ],
+    "owl_median_ms": 33.6244,
+    "dl_latency_median_ms": 21.058969050000005,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4833,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012023448944092,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed7MeterPerSecond__2022-08-03_15_25_29.870654": {
+   "link0": {
+    "n_rows": 6678,
+    "n_observable": 6678,
+    "iperf_rate_hz_median": 9.999995511255246,
+    "row_dt_median_s": 0.5012071132659912,
+    "k_reports_counts": {
+     "4": 35,
+     "5": 6577,
+     "6": 58,
+     "7": 2,
+     "10": 4,
+     "11": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9689980530178224,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.0027778047824067297,
+    "owl_plus_latency_minus_rtt_median_ms": -0.004463621966568215,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.41439547745004796,
+     0.38398442519461257
+    ],
+    "owl_median_ms": 33.5786,
+    "dl_latency_median_ms": 22.78065437277778,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 6678,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012071132659912,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed7MeterPerSecond__2023-03-17_10_36_19.681966": {
+   "link0": {
+    "n_rows": 3450,
+    "n_observable": 3450,
+    "iperf_rate_hz_median": 10.000048068902238,
+    "row_dt_median_s": 0.5012140274047852,
+    "k_reports_counts": {
+     "4": 12,
+     "5": 3395,
+     "6": 39,
+     "10": 2,
+     "11": 1,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9863728616990431,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.0054485694283863285,
+    "owl_plus_latency_minus_rtt_median_ms": 0.005644793741016452,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.8038674706463862,
+     0.7713746046827501
+    ],
+    "owl_median_ms": 34.119099999999996,
+    "dl_latency_median_ms": 19.047533684027776,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3450,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012140274047852,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed7MeterPerSecond__2023-03-17_11_07_43.750918": {
+   "link0": {
+    "n_rows": 3230,
+    "n_observable": 3230,
+    "iperf_rate_hz_median": 10.000035641567319,
+    "row_dt_median_s": 0.5011961460113525,
+    "k_reports_counts": {
+     "4": 10,
+     "5": 3177,
+     "6": 36,
+     "10": 5,
+     "11": 1,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9804893155775782,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.0026585056719235917,
+    "owl_plus_latency_minus_rtt_median_ms": -0.0006488138561341894,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.7511656321610404,
+     0.7854846021594798
+    ],
+    "owl_median_ms": 33.814499999999995,
+    "dl_latency_median_ms": 19.395088814220085,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3230,
+    "n_observable": 3230,
+    "iperf_rate_hz_median": 9.999982018931487,
+    "row_dt_median_s": 0.5011961460113525,
+    "k_reports_counts": {
+     "4": 65,
+     "5": 3107,
+     "6": 54,
+     "10": 4
+    },
+    "udp_id_step_equals_k_sum_share": 0.970579126664602,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.2577091240304401,
+    "owl_plus_latency_minus_rtt_median_ms": 0.019001138027031905,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5043633609224403,
+     0.5391066826364934
+    ],
+    "owl_median_ms": 38.3492,
+    "dl_latency_median_ms": 29.26473624722222,
+    "rows_negative_err": 16,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteA__Speed7MeterPerSecond__2023-03-22_08_20_16.952750": {
+   "link0": {
+    "n_rows": 4610,
+    "n_observable": 4610,
+    "iperf_rate_hz_median": 9.999997780607984,
+    "row_dt_median_s": 0.5012080669403076,
+    "k_reports_counts": {
+     "4": 42,
+     "5": 4513,
+     "6": 53,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9882837925797353,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.01119859524855086,
+    "owl_plus_latency_minus_rtt_median_ms": 0.002157894111239067,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.8046391685379884,
+     0.7360209852071993
+    ],
+    "owl_median_ms": 33.9362,
+    "dl_latency_median_ms": 24.144670284722224,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4610,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012080669403076,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteB__Speed10MeterPerSecond__2023-05-04_10_16_27.651695": {
+   "link0": {
+    "n_rows": 4417,
+    "n_observable": 4417,
+    "iperf_rate_hz_median": 10.000018666543264,
+    "row_dt_median_s": 0.5012084245681763,
+    "k_reports_counts": {
+     "4": 10,
+     "5": 4351,
+     "6": 48,
+     "10": 6,
+     "12": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9877717391304348,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.016600217201541586,
+    "owl_plus_latency_minus_rtt_median_ms": -0.0009512582323442653,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5548229216157524,
+     0.5306667743085955
+    ],
+    "owl_median_ms": 34.187000000000005,
+    "dl_latency_median_ms": 24.048420615740742,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4417,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012084245681763,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteB__Speed10MeterPerSecond__2023-05-09_09_05_39.654481": {
+   "link0": {
+    "n_rows": 3450,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011920928955078,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3450,
+    "n_observable": 3450,
+    "iperf_rate_hz_median": 10.000002382751024,
+    "row_dt_median_s": 0.5011920928955078,
+    "k_reports_counts": {
+     "4": 43,
+     "5": 3373,
+     "6": 32,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9808640185561032,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.00870631281121909,
+    "owl_plus_latency_minus_rtt_median_ms": 0.00024986029277529465,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4102776512586309,
+     0.3912910661431519
+    ],
+    "owl_median_ms": 38.8866,
+    "dl_latency_median_ms": 33.57159775729167,
+    "rows_negative_err": 27,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteB__Speed12MeterPerSecond__2023-05-04_11_16_23.407638": {
+   "link0": {
+    "n_rows": 3068,
+    "n_observable": 3068,
+    "iperf_rate_hz_median": 9.999997582355178,
+    "row_dt_median_s": 0.5011768341064453,
+    "k_reports_counts": {
+     "4": 5,
+     "5": 3025,
+     "6": 35,
+     "10": 3
+    },
+    "udp_id_step_equals_k_sum_share": 0.9905445060319531,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.008734064302347562,
+    "owl_plus_latency_minus_rtt_median_ms": 0.003262689496311144,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5531143141683098,
+     0.48856913355377685
+    ],
+    "owl_median_ms": 34.3058,
+    "dl_latency_median_ms": 23.75794785729167,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3068,
+    "n_observable": 3068,
+    "iperf_rate_hz_median": 9.99999555827304,
+    "row_dt_median_s": 0.5011768341064453,
+    "k_reports_counts": {
+     "4": 42,
+     "5": 2991,
+     "6": 32,
+     "10": 2,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9791327029670688,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.16744084727816658,
+    "owl_plus_latency_minus_rtt_median_ms": 0.005540148884927015,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4714813230417714,
+     0.44562848039289904
+    ],
+    "owl_median_ms": 35.1639,
+    "dl_latency_median_ms": 26.6085231375,
+    "rows_negative_err": 26,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteB__Speed15MeterPerSecond__2023-05-04_09_32_54.980680": {
+   "link0": {
+    "n_rows": 2401,
+    "n_observable": 2401,
+    "iperf_rate_hz_median": 10.000005084340573,
+    "row_dt_median_s": 0.5012309551239014,
+    "k_reports_counts": {
+     "4": 4,
+     "5": 2366,
+     "6": 28,
+     "10": 2,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9920833333333333,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.028504744608668944,
+    "owl_plus_latency_minus_rtt_median_ms": -0.000495274228573539,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.44168028058073905,
+     0.4065429342655358
+    ],
+    "owl_median_ms": 34.102199999999996,
+    "dl_latency_median_ms": 21.243549752777774,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2401,
+    "n_observable": 2401,
+    "iperf_rate_hz_median": 9.999999851397696,
+    "row_dt_median_s": 0.5012309551239014,
+    "k_reports_counts": {
+     "4": 36,
+     "5": 2338,
+     "6": 24,
+     "10": 2,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9733333333333334,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.3367666337318051,
+    "owl_plus_latency_minus_rtt_median_ms": -0.010881909346074914,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4520228510162261,
+     0.4413278447163438
+    ],
+    "owl_median_ms": 35.0224,
+    "dl_latency_median_ms": 26.87478166444445,
+    "rows_negative_err": 23,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteB__Speed15MeterPerSecond__2023-05-04_09_54_15.657370": {
+   "link0": {
+    "n_rows": 2438,
+    "n_observable": 2438,
+    "iperf_rate_hz_median": 9.99999765210671,
+    "row_dt_median_s": 0.5012261867523193,
+    "k_reports_counts": {
+     "4": 9,
+     "5": 2397,
+     "6": 31,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9909725071809602,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.012372638847496288,
+    "owl_plus_latency_minus_rtt_median_ms": -0.019870270982835087,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6528632710350399,
+     0.624293082777597
+    ],
+    "owl_median_ms": 34.1192,
+    "dl_latency_median_ms": 22.132706865555555,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2438,
+    "n_observable": 2438,
+    "iperf_rate_hz_median": 9.999995449031953,
+    "row_dt_median_s": 0.5012261867523193,
+    "k_reports_counts": {
+     "4": 34,
+     "5": 2379,
+     "6": 25
+    },
+    "udp_id_step_equals_k_sum_share": 0.9803036520311859,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.19147524424974172,
+    "owl_plus_latency_minus_rtt_median_ms": 0.00897936501689442,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4793828031122854,
+     0.4842484642827421
+    ],
+    "owl_median_ms": 35.228899999999996,
+    "dl_latency_median_ms": 27.01898171595238,
+    "rows_negative_err": 20,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteB__Speed15MeterPerSecond__2023-05-08_08_44_11.412473": {
+   "link0": {
+    "n_rows": 2536,
+    "n_observable": 2536,
+    "iperf_rate_hz_median": 9.999988914520662,
+    "row_dt_median_s": 0.5012316703796387,
+    "k_reports_counts": {
+     "4": 45,
+     "5": 2444,
+     "6": 45,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9668639053254438,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.10732816701068029,
+    "owl_plus_latency_minus_rtt_median_ms": -0.0021124229670869965,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6490389260214603,
+     0.6439447080924914
+    ],
+    "owl_median_ms": 34.801399999999994,
+    "dl_latency_median_ms": 25.04346163404762,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2536,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012316703796387,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteB__Speed15MeterPerSecond__2023-05-08_09_06_36.358827": {
+   "link0": {
+    "n_rows": 2526,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.501197099685669,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2526,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.501197099685669,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteB__Speed15MeterPerSecond__2023-05-09_07_57_27.257495": {
+   "link0": {
+    "n_rows": 2586,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012149810791016,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2586,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012149810791016,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteB__Speed15MeterPerSecond__2023-05-09_08_21_19.870240": {
+   "link0": {
+    "n_rows": 2440,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012161731719971,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2440,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012161731719971,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteB__Speed15MeterPerSecond__2023-05-09_08_42_49.556248": {
+   "link0": {
+    "n_rows": 2589,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012120008468628,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2589,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012120008468628,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteC__Speed10MeterPerSecond__2023-05-08_09_32_06.298637": {
+   "link0": {
+    "n_rows": 3085,
+    "n_observable": 3085,
+    "iperf_rate_hz_median": 10.000018917217322,
+    "row_dt_median_s": 0.5011745691299438,
+    "k_reports_counts": {
+     "4": 31,
+     "5": 3022,
+     "6": 32
+    },
+    "udp_id_step_equals_k_sum_share": 0.9802204928664072,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.010511088206136483,
+    "owl_plus_latency_minus_rtt_median_ms": 0.012482184386722328,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.7517862035149869,
+     0.730279186609395
+    ],
+    "owl_median_ms": 34.3654,
+    "dl_latency_median_ms": 24.770402015555554,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3085,
+    "n_observable": 3085,
+    "iperf_rate_hz_median": 9.999999850991342,
+    "row_dt_median_s": 0.5011745691299438,
+    "k_reports_counts": {
+     "4": 33,
+     "5": 3017,
+     "6": 35
+    },
+    "udp_id_step_equals_k_sum_share": 0.9834630350194552,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.06071416584526295,
+    "owl_plus_latency_minus_rtt_median_ms": -0.011982267576420014,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4466036086305386,
+     0.42035806284400346
+    ],
+    "owl_median_ms": 35.2762,
+    "dl_latency_median_ms": 28.128299294444446,
+    "rows_negative_err": 20,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteC__Speed10MeterPerSecond__2023-05-08_12_04_58.007450": {
+   "link0": {
+    "n_rows": 3053,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011950731277466,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3053,
+    "n_observable": 3053,
+    "iperf_rate_hz_median": 10.00003345336959,
+    "row_dt_median_s": 0.5011950731277466,
+    "k_reports_counts": {
+     "4": 66,
+     "5": 2946,
+     "6": 37,
+     "7": 1,
+     "10": 3
+    },
+    "udp_id_step_equals_k_sum_share": 0.9642857142857143,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.034006604679853634,
+    "owl_plus_latency_minus_rtt_median_ms": -0.006597562473203977,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5434329394559956,
+     0.5452268551040806
+    ],
+    "owl_median_ms": 35.9706,
+    "dl_latency_median_ms": 28.61124759583333,
+    "rows_negative_err": 20,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteC__Speed12MeterPerSecond__2023-05-08_09_58_50.865770": {
+   "link0": {
+    "n_rows": 2371,
+    "n_observable": 2371,
+    "iperf_rate_hz_median": 9.999995208160012,
+    "row_dt_median_s": 0.5012500286102295,
+    "k_reports_counts": {
+     "4": 19,
+     "5": 2319,
+     "6": 29,
+     "7": 1,
+     "10": 3
+    },
+    "udp_id_step_equals_k_sum_share": 0.9839662447257383,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.0022913741016907995,
+    "owl_plus_latency_minus_rtt_median_ms": 0.024658023203089074,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -1.0200034979040637,
+     0.9995985680313415
+    ],
+    "owl_median_ms": 34.444,
+    "dl_latency_median_ms": 27.351950827222222,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2371,
+    "n_observable": 2371,
+    "iperf_rate_hz_median": 9.99998452577811,
+    "row_dt_median_s": 0.5012500286102295,
+    "k_reports_counts": {
+     "4": 30,
+     "5": 2312,
+     "6": 25,
+     "7": 1,
+     "10": 3
+    },
+    "udp_id_step_equals_k_sum_share": 0.9751054852320675,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.24046434219886983,
+    "owl_plus_latency_minus_rtt_median_ms": 0.01683264217665348,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.49477594704006034,
+     0.591153568279535
+    ],
+    "owl_median_ms": 35.059999999999995,
+    "dl_latency_median_ms": 28.957004688888887,
+    "rows_negative_err": 17,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteC__Speed15MeterPerSecond__2023-05-08_10_20_05.802341": {
+   "link0": {
+    "n_rows": 2441,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011829137802124,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2441,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011829137802124,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteC__Speed15MeterPerSecond__2023-05-08_11_36_06.914665": {
+   "link0": {
+    "n_rows": 2521,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011759996414185,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2521,
+    "n_observable": 2521,
+    "iperf_rate_hz_median": 10.000000148291951,
+    "row_dt_median_s": 0.5011759996414185,
+    "k_reports_counts": {
+     "4": 39,
+     "5": 2454,
+     "6": 28
+    },
+    "udp_id_step_equals_k_sum_share": 0.976984126984127,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.08939082166803358,
+    "owl_plus_latency_minus_rtt_median_ms": -0.0008142279442485689,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4281080302446366,
+     0.40104891400606635
+    ],
+    "owl_median_ms": 35.233,
+    "dl_latency_median_ms": 28.571463205555553,
+    "rows_negative_err": 20,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__RouteC__Speed7MeterPerSecond__2023-05-08_10_42_01.964324": {
+   "link0": {
+    "n_rows": 4562,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011999607086182,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4562,
+    "n_observable": 4562,
+    "iperf_rate_hz_median": 10.000000123833715,
+    "row_dt_median_s": 0.5011999607086182,
+    "k_reports_counts": {
+     "4": 43,
+     "5": 4454,
+     "6": 57,
+     "7": 1,
+     "10": 5,
+     "11": 1,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9828984871738654,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.03395511371711026,
+    "owl_plus_latency_minus_rtt_median_ms": -0.005418797715889961,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.35206579505962093,
+     0.3271788931011963
+    ],
+    "owl_median_ms": 35.08690000000001,
+    "dl_latency_median_ms": 27.391490785833334,
+    "rows_negative_err": 22,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__Validation__2023-09-07_08_00_11.054476": {
+   "link0": {
+    "n_rows": 4581,
+    "n_observable": 4581,
+    "iperf_rate_hz_median": 10.000026004121564,
+    "row_dt_median_s": 0.5012073516845703,
+    "k_reports_counts": {
+     "4": 62,
+     "5": 4468,
+     "6": 51
+    },
+    "udp_id_step_equals_k_sum_share": 0.9794759825327511,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.001661969241207109,
+    "owl_plus_latency_minus_rtt_median_ms": 0.005646158024188996,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.44856092422997096,
+     0.42555822703868595
+    ],
+    "owl_median_ms": 34.6098,
+    "dl_latency_median_ms": 23.118350619444445,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4581,
+    "n_observable": 4581,
+    "iperf_rate_hz_median": 9.999981481807305,
+    "row_dt_median_s": 0.5012073516845703,
+    "k_reports_counts": {
+     "4": 57,
+     "5": 4465,
+     "6": 59
+    },
+    "udp_id_step_equals_k_sum_share": 0.9820960698689957,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.3103725031312911,
+    "owl_plus_latency_minus_rtt_median_ms": 0.0003418220147974327,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.2923413536953662,
+     0.27185845221328747
+    ],
+    "owl_median_ms": 33.6238,
+    "dl_latency_median_ms": 26.843401855555552,
+    "rows_negative_err": 10,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__Validation__2023-09-07_08_23_56.022599": {
+   "link0": {
+    "n_rows": 3142,
+    "n_observable": 3142,
+    "iperf_rate_hz_median": 10.000037334516922,
+    "row_dt_median_s": 0.5011956691741943,
+    "k_reports_counts": {
+     "4": 55,
+     "5": 3050,
+     "6": 37
+    },
+    "udp_id_step_equals_k_sum_share": 0.9703915950334289,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.004464762989182505,
+    "owl_plus_latency_minus_rtt_median_ms": -0.0031736542714586036,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5204654449749417,
+     0.5091095508342504
+    ],
+    "owl_median_ms": 35.4436,
+    "dl_latency_median_ms": 23.984300404166664,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3142,
+    "n_observable": 3142,
+    "iperf_rate_hz_median": 9.999988778379661,
+    "row_dt_median_s": 0.5011956691741943,
+    "k_reports_counts": {
+     "4": 32,
+     "5": 3076,
+     "6": 33,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9859917223814072,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.014686237676141599,
+    "owl_plus_latency_minus_rtt_median_ms": -0.009301299516744493,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.33553425528934194,
+     0.3136867956027526
+    ],
+    "owl_median_ms": 35.252,
+    "dl_latency_median_ms": 26.999018194444446,
+    "rows_negative_err": 2,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__Validation__2023-09-07_08_56_32.273400": {
+   "link0": {
+    "n_rows": 4552,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012221336364746,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4552,
+    "n_observable": 4552,
+    "iperf_rate_hz_median": 10.000002184260683,
+    "row_dt_median_s": 0.5012221336364746,
+    "k_reports_counts": {
+     "4": 51,
+     "5": 4439,
+     "6": 59,
+     "9": 1,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.983300373544276,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.003939573519895511,
+    "owl_plus_latency_minus_rtt_median_ms": -0.00877635852348374,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5214381700695339,
+     0.47140225473089536
+    ],
+    "owl_median_ms": 40.8121,
+    "dl_latency_median_ms": 27.726377096388887,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__Validation__2023-09-07_09_15_28.552459": {
+   "link0": {
+    "n_rows": 5569,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012140274047852,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 5569,
+    "n_observable": 5569,
+    "iperf_rate_hz_median": 10.000002390787614,
+    "row_dt_median_s": 0.5012140274047852,
+    "k_reports_counts": {
+     "4": 91,
+     "5": 5395,
+     "6": 81,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9739583333333334,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.04996833883091297,
+    "owl_plus_latency_minus_rtt_median_ms": -0.10392358135126456,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.8853751685082706,
+     0.4006609858838994
+    ],
+    "owl_median_ms": 38.0236,
+    "dl_latency_median_ms": 27.57577760648148,
+    "rows_negative_err": 15,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__Validation__2023-09-07_09_45_17.930563": {
+   "link0": {
+    "n_rows": 5386,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012085437774658,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 5386,
+    "n_observable": 5386,
+    "iperf_rate_hz_median": 9.99999122052099,
+    "row_dt_median_s": 0.5012085437774658,
+    "k_reports_counts": {
+     "4": 81,
+     "5": 5222,
+     "6": 77,
+     "10": 3,
+     "11": 1,
+     "12": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9756731662024141,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.007942532115551423,
+    "owl_plus_latency_minus_rtt_median_ms": -0.1753395695422849,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -1.1892435621107569,
+     0.323761341594609
+    ],
+    "owl_median_ms": 40.5215,
+    "dl_latency_median_ms": 27.6187235475,
+    "rows_negative_err": 5,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationA__Validation__2023-09-07_10_11_20.527576": {
+   "link0": {
+    "n_rows": 4054,
+    "n_observable": 4054,
+    "iperf_rate_hz_median": 10.000036735380295,
+    "row_dt_median_s": 0.501209020614624,
+    "k_reports_counts": {
+     "4": 85,
+     "5": 3914,
+     "6": 49,
+     "10": 2,
+     "11": 3,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9674315321983715,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.3262341451159782,
+    "owl_plus_latency_minus_rtt_median_ms": -0.000171360911557783,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.4809386673794436,
+     0.43862531374290126
+    ],
+    "owl_median_ms": 35.1669,
+    "dl_latency_median_ms": 23.610200472222225,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4054,
+    "n_observable": 4054,
+    "iperf_rate_hz_median": 9.999982041218686,
+    "row_dt_median_s": 0.501209020614624,
+    "k_reports_counts": {
+     "3": 1,
+     "4": 53,
+     "5": 3946,
+     "6": 49,
+     "10": 3,
+     "11": 1,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9787811497656057,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.05376237381147931,
+    "owl_plus_latency_minus_rtt_median_ms": 0.002969077180330071,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5530693342404198,
+     0.5383362297604333
+    ],
+    "owl_median_ms": 41.9819,
+    "dl_latency_median_ms": 29.353486082499998,
+    "rows_negative_err": 56,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationB__Speed10MeterPerSecond__2022-08-04_10_13_10.814976_latency_10ms_filtered": {
+   "link0": {
+    "n_rows": 2079,
+    "n_observable": 2079,
+    "iperf_rate_hz_median": 9.999995484963588,
+    "row_dt_median_s": 0.5012050867080688,
+    "k_reports_counts": {
+     "4": 18,
+     "5": 2036,
+     "6": 23,
+     "10": 1,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9793070259865255,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.024365673959594276,
+    "owl_plus_latency_minus_rtt_median_ms": -0.027472148234723714,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6459785172968704,
+     0.6468180879486627
+    ],
+    "owl_median_ms": 33.702799999999996,
+    "dl_latency_median_ms": 18.128913104166664,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2079,
+    "n_observable": 2079,
+    "iperf_rate_hz_median": 10.000006420483258,
+    "row_dt_median_s": 0.5012050867080688,
+    "k_reports_counts": {
+     "4": 27,
+     "5": 2030,
+     "6": 19,
+     "10": 2,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9797882579403272,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.09017427207175936,
+    "owl_plus_latency_minus_rtt_median_ms": 0.02132353893988248,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6951848616567301,
+     0.6882600917550095
+    ],
+    "owl_median_ms": 33.6534,
+    "dl_latency_median_ms": 26.493255322222222,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationB__Speed15MeterPerSecond__2022-08-04_11_12_38.142094_latency_15ms_filtered": {
+   "link0": {
+    "n_rows": 1671,
+    "n_observable": 1671,
+    "iperf_rate_hz_median": 9.99999789497288,
+    "row_dt_median_s": 0.5012049674987793,
+    "k_reports_counts": {
+     "4": 33,
+     "5": 1616,
+     "6": 20,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9646706586826347,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.00619960463503591,
+    "owl_plus_latency_minus_rtt_median_ms": 0.060193667179339605,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.7937878171961621,
+     0.8680822035366104
+    ],
+    "owl_median_ms": 34.4184,
+    "dl_latency_median_ms": 19.226934422222225,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 1671,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012049674987793,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationB__Speed7MeterPerSecond__2022-08-04_08_25_00.682402_latency_filtered": {
+   "link0": {
+    "n_rows": 3301,
+    "n_observable": 3301,
+    "iperf_rate_hz_median": 10.000032658484436,
+    "row_dt_median_s": 0.5012089014053345,
+    "k_reports_counts": {
+     "4": 60,
+     "5": 3193,
+     "6": 47,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9666666666666667,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": -0.02412759727651921,
+    "owl_plus_latency_minus_rtt_median_ms": 0.009699231215243298,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.5040806793496638,
+     0.5151061713316862
+    ],
+    "owl_median_ms": 33.24059999999999,
+    "dl_latency_median_ms": 18.16763868825397,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3301,
+    "n_observable": 3301,
+    "iperf_rate_hz_median": 9.999997856785221,
+    "row_dt_median_s": 0.5012089014053345,
+    "k_reports_counts": {
+     "4": 59,
+     "5": 3204,
+     "6": 37,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.973030303030303,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.03684854831399114,
+    "owl_plus_latency_minus_rtt_median_ms": -0.00886550491425997,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6618066763750957,
+     0.6668231851389914
+    ],
+    "owl_median_ms": 33.0904,
+    "dl_latency_median_ms": 29.122189177777777,
+    "rows_negative_err": 1,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationB__Speed7MeterPerSecond__2022-08-04_09_21_48.798326_latency_filtered": {
+   "link0": {
+    "n_rows": 3385,
+    "n_observable": 3385,
+    "iperf_rate_hz_median": 9.999981423924213,
+    "row_dt_median_s": 0.5012029409408569,
+    "k_reports_counts": {
+     "4": 35,
+     "5": 3307,
+     "6": 41,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9810874704491725,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.04881975084611852,
+    "owl_plus_latency_minus_rtt_median_ms": -0.020308305362939927,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6558925197757624,
+     0.6439505037591914
+    ],
+    "owl_median_ms": 33.2988,
+    "dl_latency_median_ms": 18.332755056349203,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3385,
+    "n_observable": 3385,
+    "iperf_rate_hz_median": 9.999999851778314,
+    "row_dt_median_s": 0.5012029409408569,
+    "k_reports_counts": {
+     "4": 46,
+     "5": 3289,
+     "6": 48,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9810874704491725,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.020539711463783236,
+    "owl_plus_latency_minus_rtt_median_ms": 0.009568385217414987,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6693423006152027,
+     0.63821465485564
+    ],
+    "owl_median_ms": 33.7798,
+    "dl_latency_median_ms": 29.660762167222224,
+    "rows_negative_err": 3,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationB__Speed7MeterPerSecond__2022-08-09_08_58_41.935402_latency_filtered": {
+   "link0": {
+    "n_rows": 4071,
+    "n_observable": 4071,
+    "iperf_rate_hz_median": 9.99998572248257,
+    "row_dt_median_s": 0.5012036561965942,
+    "k_reports_counts": {
+     "4": 142,
+     "5": 3823,
+     "6": 105,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9272727272727272,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.48051702983967937,
+    "owl_plus_latency_minus_rtt_median_ms": 0.004966339745705872,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.8293941347214256,
+     0.8462268068915382
+    ],
+    "owl_median_ms": 35.202,
+    "dl_latency_median_ms": 19.339392724999996,
+    "rows_negative_err": 1,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 4071,
+    "n_observable": 4071,
+    "iperf_rate_hz_median": 9.999999851796813,
+    "row_dt_median_s": 0.5012036561965942,
+    "k_reports_counts": {
+     "4": 45,
+     "5": 3983,
+     "6": 42,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9847665847665847,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.0361118761934331,
+    "owl_plus_latency_minus_rtt_median_ms": -0.0068812437081303135,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6533878882651889,
+     0.6607330356148897
+    ],
+    "owl_median_ms": 32.860800000000005,
+    "dl_latency_median_ms": 26.522476364583333,
+    "rows_negative_err": 7,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationB__Speed7MeterPerSecond__2022-08-09_10_15_55.083585_latency_filtered": {
+   "link0": {
+    "n_rows": 2680,
+    "n_observable": 2680,
+    "iperf_rate_hz_median": 9.999990805614432,
+    "row_dt_median_s": 0.50118088722229,
+    "k_reports_counts": {
+     "4": 31,
+     "5": 2620,
+     "6": 28,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9768570362075402,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.009710465808693832,
+    "owl_plus_latency_minus_rtt_median_ms": -0.016691641574122923,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.6173607053020016,
+     0.6029108563149789
+    ],
+    "owl_median_ms": 31.571600000000004,
+    "dl_latency_median_ms": 17.665526548842593,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2680,
+    "n_observable": 2680,
+    "iperf_rate_hz_median": 10.0000000166488,
+    "row_dt_median_s": 0.50118088722229,
+    "k_reports_counts": {
+     "4": 31,
+     "5": 2612,
+     "6": 35,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9794699514744307,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.4219629632841205,
+    "owl_plus_latency_minus_rtt_median_ms": -0.023859140488836916,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.602895687309684,
+     0.565604586074634
+    ],
+    "owl_median_ms": 33.15538333333333,
+    "dl_latency_median_ms": 26.887052894444444,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationC__Speed15MeterPerSecond__2022-10-12_12_10_39.408883": {
+   "link0": {
+    "n_rows": 3239,
+    "n_observable": 3238,
+    "iperf_rate_hz_median": 10.000026196174293,
+    "row_dt_median_s": 0.5012024641036987,
+    "k_reports_counts": {
+     "4": 44,
+     "5": 3150,
+     "6": 42,
+     "10": 1,
+     "12": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.963855421686747,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.012112600383851152,
+    "owl_plus_latency_minus_rtt_median_ms": 0.005961819182765532,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.7393470816430339,
+     0.7213161619235229
+    ],
+    "owl_median_ms": 35.3893,
+    "dl_latency_median_ms": 20.162438663333333,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3239,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012024641036987,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationC__Speed7MeterPerSecond__2022-10-12_08_26_07.272519": {
+   "link0": {
+    "n_rows": 2777,
+    "n_observable": 2777,
+    "iperf_rate_hz_median": 10.000026627137368,
+    "row_dt_median_s": 0.5012154579162598,
+    "k_reports_counts": {
+     "4": 60,
+     "5": 2664,
+     "6": 50,
+     "8": 1,
+     "10": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9420028818443804,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.17381020923683277,
+    "owl_plus_latency_minus_rtt_median_ms": 0.016740857886277105,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.8259428084922624,
+     0.837967149560588
+    ],
+    "owl_median_ms": 35.3412,
+    "dl_latency_median_ms": 19.963520438333333,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2777,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5012154579162598,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationC__Speed7MeterPerSecond__2022-10-12_09_16_54.007778": {
+   "link0": {
+    "n_rows": 2627,
+    "n_observable": 2627,
+    "iperf_rate_hz_median": 9.999982248447006,
+    "row_dt_median_s": 0.5011940002441406,
+    "k_reports_counts": {
+     "4": 27,
+     "5": 2561,
+     "6": 38,
+     "10": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9771515613099772,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.06947721357450791,
+    "owl_plus_latency_minus_rtt_median_ms": -0.020518896122097285,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.8373833343718086,
+     0.837601790879397
+    ],
+    "owl_median_ms": 34.7696,
+    "dl_latency_median_ms": 20.12435203571429,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 2627,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011940002441406,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  },
+  "LocationC__Speed7MeterPerSecond__2022-10-12_10_08_42.446922": {
+   "link0": {
+    "n_rows": 3009,
+    "n_observable": 3009,
+    "iperf_rate_hz_median": 10.000011107058517,
+    "row_dt_median_s": 0.5012195110321045,
+    "k_reports_counts": {
+     "4": 43,
+     "5": 2924,
+     "6": 40,
+     "11": 2
+    },
+    "udp_id_step_equals_k_sum_share": 0.9647606382978723,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.016575992850210396,
+    "owl_plus_latency_minus_rtt_median_ms": 0.029141568451254707,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.8615480463966818,
+     0.9038663052625129
+    ],
+    "owl_median_ms": 35.1012,
+    "dl_latency_median_ms": 20.028891268888888,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3009,
+    "n_observable": 3009,
+    "iperf_rate_hz_median": 10.000000007066959,
+    "row_dt_median_s": 0.5012195110321045,
+    "k_reports_counts": {
+     "4": 55,
+     "5": 2919,
+     "6": 32,
+     "10": 2,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.9750664893617021,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.12183091968792885,
+    "owl_plus_latency_minus_rtt_median_ms": -0.00788943324249447,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.46446108147898957,
+     0.48248446601042994
+    ],
+    "owl_median_ms": 36.9592,
+    "dl_latency_median_ms": 26.668600050000002,
+    "rows_negative_err": 4,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   }
+  },
+  "LocationC__Speed7MeterPerSecond__2022-10-12_11_09_10.086173": {
+   "link0": {
+    "n_rows": 3215,
+    "n_observable": 3215,
+    "iperf_rate_hz_median": 9.999997632790986,
+    "row_dt_median_s": 0.5011975765228271,
+    "k_reports_counts": {
+     "4": 58,
+     "5": 3115,
+     "6": 39,
+     "10": 2,
+     "11": 1
+    },
+    "udp_id_step_equals_k_sum_share": 0.962352209085252,
+    "udp_id_step_median": 10.0,
+    "corr_pkts_err": 0.14061819056311328,
+    "owl_plus_latency_minus_rtt_median_ms": -0.03836709064643229,
+    "owl_plus_latency_minus_rtt_iqr_ms": [
+     -0.8591571853930231,
+     0.8863910540006792
+    ],
+    "owl_median_ms": 36.8146,
+    "dl_latency_median_ms": 20.673951182222222,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     9.0
+    ]
+   },
+   "link1": {
+    "n_rows": 3215,
+    "n_observable": 0,
+    "iperf_rate_hz_median": NaN,
+    "row_dt_median_s": 0.5011975765228271,
+    "k_reports_counts": {},
+    "udp_id_step_equals_k_sum_share": NaN,
+    "udp_id_step_median": NaN,
+    "corr_pkts_err": NaN,
+    "owl_plus_latency_minus_rtt_median_ms": NaN,
+    "owl_plus_latency_minus_rtt_iqr_ms": null,
+    "owl_median_ms": NaN,
+    "dl_latency_median_ms": NaN,
+    "rows_negative_err": 0,
+    "lte_sinr_field_unique": [
+     0.0,
+     9.0
+    ]
+   }
+  }
+ },
+ "versions": {
+  "python": "3.12.6",
+  "numpy": "2.5.2",
+  "pandas": "3.1.0"
+ }
+}

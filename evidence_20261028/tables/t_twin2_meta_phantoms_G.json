@@ -1,0 +1,153 @@
+{
+  "script": "s75_twinG_phantoms.py",
+  "agent": "T3",
+  "gate_m": 35.0,
+  "n_unassociated_primary_ticks": 387,
+  "n_phantom_entities_min_obs1": 28,
+  "n_phantom_entities_min_obs3": 17,
+  "n_near_support_35m": 8,
+  "per_flight": {
+    "M_20_1RR": {
+      "unassoc": 84,
+      "entities": 4,
+      "entities_min3": 3,
+      "near_support": 2
+    },
+    "M_20_1R": {
+      "unassoc": 4,
+      "entities": 2,
+      "entities_min3": 0,
+      "near_support": 1
+    },
+    "M_20_1": {
+      "unassoc": 52,
+      "entities": 7,
+      "entities_min3": 3,
+      "near_support": 0
+    },
+    "M_1_LiDAR+RGB": {
+      "unassoc": 247,
+      "entities": 15,
+      "entities_min3": 11,
+      "near_support": 5
+    }
+  },
+  "offline_corridor_count_G_rule": {
+    "primary": {
+      "tracks": 21,
+      "assigned": 7,
+      "unassigned_phantoms": 14,
+      "assigned_ids": [
+        "P2",
+        "P3",
+        "P4",
+        "P9",
+        "T_B1",
+        "T_B2",
+        "T_B3"
+      ]
+    },
+    "all_boxes": {
+      "tracks": 21,
+      "assigned": 7,
+      "unassigned_phantoms": 14,
+      "assigned_ids": [
+        "P2",
+        "P3",
+        "P4",
+        "P9",
+        "T_B1",
+        "T_B2",
+        "T_B3"
+      ]
+    },
+    "G_tracks_csv_all_boxes": {
+      "tracks": 21,
+      "assigned": 7,
+      "unassigned_phantoms": 14
+    }
+  },
+  "calibration": {
+    "label": "Ccal",
+    "p": 0.057905427650189634,
+    "TB": 2.3919127990828937,
+    "name": "trace-calibrated (pooled airborne SMM)",
+    "p_ci95": [
+      0.02943903899298727,
+      0.10333544653474608
+    ],
+    "T_B_ci95": [
+      1.1222604190613894,
+      4.308869380063769
+    ],
+    "source": "tables/t_channel_calibration.json sha256=a468855fd60744dc4bd614ef98f74756ae8a95b59924222eab0c9991664f65ab",
+    "stress": {
+      "label": "Cstress",
+      "p": 0.2463453625980673,
+      "TB": 3.961379719127874,
+      "p_ci95": [
+        0.10671444548019438,
+        0.4396169595640981
+      ],
+      "T_B_ci95": [
+        1.2718084322096077,
+        9.588251011525161
+      ],
+      "name": "measured stress: M_20_1 trajectory window (SMM)"
+    }
+  },
+  "cfg": {
+    "tau_s": 1.0,
+    "margin": 4.0,
+    "k_int": 3,
+    "feed": "dense",
+    "sync": "synced",
+    "alpha": 0.05,
+    "gamma_warn": 0.5,
+    "gamma_drop": 0.05,
+    "lam_surv": 0.0016666666666666668,
+    "ret_s": 600.0,
+    "pd_mode": "lofo"
+  },
+  "P_D_params": {
+    "_all": [
+      -0.11662368604331265,
+      -0.46626816563339674
+    ],
+    "M_20_1RR": [
+      0.2811406104449229,
+      -0.7961150930697193
+    ],
+    "M_20_1R": [
+      -0.09924444433254731,
+      -0.4889315306108788
+    ],
+    "M_20_1": [
+      -0.11662368604331265,
+      -0.46626816563339674
+    ],
+    "M_1_LiDAR+RGB": [
+      -1.3184187672814682,
+      0.6541184646782813
+    ]
+  },
+  "P_D_global": 0.35782747603833864,
+  "seeds": {
+    "GE": "77001 + 100*int(1000 p) + round(1000 T_B) (as s36/s74)",
+    "trace_shift": 64200
+  },
+  "inputs_sha256": {
+    "T3/timelines_G.pkl": "f2dee33e9ea621564782b1f47bd18161cfa995fa2c59e102eec97fab86caa507",
+    "T3/dense_G_detections.csv": "d2792b1adbde56cf2a716da1f793f1eded83bb2a5ac4447f19fb54b3ff62cc5d",
+    "G/tracks.csv": "e64b70b37533ffd97f5b6e808200ddc3a0e1d08b82d259bb522295d967023bb5"
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "date": "2026-10-28 20:19:28"
+  },
+  "runtime_s": 7.1
+}

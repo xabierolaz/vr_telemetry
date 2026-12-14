@@ -1,0 +1,31 @@
+Licences of this repository
+
+Code (evidence_20261028/scripts/, tools/, reproducibility/unreal_cpp_source_v3/): MIT License (see LICENSE).
+
+Result tables (evidence_20261028/tables/, tables/) and figures (figures/paper/): Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), except the files listed below.
+
+Files that contain results computed from the DUCC dataset (P. Purucker, C. Reil, A. Hoess, "DUCC - Dataset for UAS Cellular Communications", Zenodo, version 1.0.0, doi:10.5281/zenodo.10148422, licensed under CC BY-NC-SA 4.0) are adaptations of that dataset and are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/):
+
+1. Every file evidence_20261028/tables/t_cell_* (characterization, calibration and validation of the DUCC uplink, trace realizations, and the twin and video under the LTE trace conditions Ccell and Ccell_C).
+
+2. These files, which contain rows or columns for the LTE trace conditions (Ccell, Ccell_C):
+   evidence_20261028/tables/claims_sources_simpat.json, paper_cost_analysis.json,
+   t_t5_bern_pers.csv, t_t5_bern_pers_summary.json, t_t5_breakeven.csv, t_t5_breakeven.tex, t_t5_cheapest_prob.csv,
+   t_t5_claims.csv, t_t5_denominators.csv, t_t5_meta_uncertainty.json, t_t5_pairs.csv, t_t5_pareto_boot.csv,
+   t_t5_phantom_cheapest_prob.csv, t_t5_phantom_cost.csv, t_t5_phantom_objective.csv, t_t5_phantom_pareto.csv,
+   t_t5_retire.csv, t_t5_retire_pairs.csv, t_t5_window_denominators.csv,
+   t_v4_bridge.csv, t_v4_decomp.csv, t_v4_diff_main.csv, t_v4_diff_main.tex, t_v4_diff_secondary.csv, t_v4_history.csv,
+   t_v4_matched_checks.json, t_v4_per_clip.csv, t_v4_rate10hz.csv, t_v4_stale.csv, t_v4_stale.tex,
+   t_v4_task_main.csv, t_v4_task_main.tex, t_v4_task_secondary.csv;
+   tables/paper_cost_analysis.json, paper_tab_cost.tex, paper_tab_policies.tex,
+   paper_tab_v4_stale.tex, paper_tab_v4_task.tex, supp_tab_policies_cell.tex, supp_tab_retire_full.tex,
+   supp_tab_v4_diff.tex, supp_tab_v4_full_b.tex, supp_tab_v4_secondary.tex, supp_tab_video_streams.tex;
+   figures/paper/fig_channel_validation_cell.pdf and .png (panel e), fig_video_vs_twin.pdf and .png (panel c).
+
+3. Additional files added in release v1.0-simpat that contain results or extracts derived from DUCC:
+   evidence_20261028/tables/t_v5b_hier_ci.csv, t_cap_summary.csv, t_cap_diffs.csv;
+   tables/paper_tab_capacity.tex, supp_tab_capacity_full.tex, paper_tab_channels.tex, supp_tab_criterion_full.tex;
+   figures/paper/fig_capacity_prior.pdf and .png;
+   examples/synthetic_demo/data/ducc_lte_bank_extract.npz.
+
+The other tables and figures do not contain results computed from DUCC.

@@ -1,0 +1,17 @@
+condition,role,p_loss,T_B_s,copies,post_discovery_mean,post_discovery_ci95,post_discovery_pooled,all_supports_mean,all_supports_ci95,n_rollouts,n_F,n_Fpost_mean
+C0,lossless reference,0.0,1.0,R=1 (any policy),68.18,"[68.18, 68.18]",68.18,52.3,"[52.30, 52.30]",1,1176,902.0
+C0,lossless reference,0.0,1.0,R=2 (k_int=3),68.18,"[68.18, 68.18]",68.18,52.3,"[52.30, 52.30]",1,1176,902.0
+Ccal,headline (GE calibrated on measured outages),0.0579,2.3919,R=1 (any policy),65.49,"[64.77, 66.21]",65.47,49.98,"[49.49, 50.46]",50,1176,897.72
+Ccal,headline (GE calibrated on measured outages),0.0579,2.3919,R=2 (k_int=3),65.44,"[64.81, 66.06]",65.43,50.06,"[49.58, 50.54]",50,1176,899.64
+Ctrace,"trace replay, measured alignment (single alignment)",0.0956,nan,R=1 (any policy),67.74,"[67.74, 67.74]",67.74,51.96,"[51.96, 51.96]",50,1176,902.0
+Ctrace,"trace replay, measured alignment (single alignment)",0.0956,nan,R=2 (k_int=3),68.07,"[68.07, 68.07]",68.07,52.21,"[52.21, 52.21]",50,1176,902.0
+Ctrace_shift,"headline (trace replay, circular shift)",0.0943,nan,R=1 (any policy),67.8,"[67.32, 68.27]",67.76,51.53,"[51.31, 51.74]",50,1176,894.2
+Ctrace_shift,"headline (trace replay, circular shift)",0.0943,nan,R=2 (k_int=3),67.86,"[67.40, 68.33]",67.83,51.63,"[51.44, 51.81]",50,1176,895.04
+C1,stress (reference grid of the submitted paper),0.15,1.0286,R=1 (any policy),62.82,"[62.11, 63.53]",62.79,47.5,"[47.03, 47.97]",50,1176,889.64
+C1,stress (reference grid of the submitted paper),0.15,1.0286,R=2 (k_int=3),62.97,"[62.34, 63.60]",62.95,47.86,"[47.42, 48.29]",50,1176,894.04
+Cstress,stress (measured worst flight M_20_1),0.2463,3.9614,R=1 (any policy),57.24,"[55.59, 58.90]",57.03,40.66,"[39.56, 41.76]",50,1176,838.42
+Cstress,stress (measured worst flight M_20_1),0.2463,3.9614,R=2 (k_int=3),56.9,"[55.23, 58.57]",56.7,40.86,"[39.77, 41.94]",50,1176,847.44
+C2,stress grid,0.15,3.0859,R=1 (any policy),61.16,"[60.01, 62.31]",61.14,45.92,"[45.01, 46.83]",50,1176,883.16
+C2,stress grid,0.15,3.0859,R=2 (k_int=3),61.31,"[60.19, 62.44]",61.3,46.12,"[45.22, 47.02]",50,1176,884.86
+C3,stress grid,0.3,3.0859,R=1 (any policy),55.9,"[54.78, 57.02]",55.85,39.96,"[39.03, 40.90]",50,1176,841.54
+C3,stress grid,0.3,3.0859,R=2 (k_int=3),55.84,"[54.73, 56.95]",55.78,40.18,"[39.25, 41.10]",50,1176,846.98

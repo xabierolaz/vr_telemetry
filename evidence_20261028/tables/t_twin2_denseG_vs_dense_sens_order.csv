@@ -1,0 +1,17 @@
+feed,policy,metric,order_by_abs_main_effect,max_abs_2fi
+dense,EpiR1,NUIS_F,tau_s(-9.42) > margin(+6.04) > feed(+2.95) > p(-0.84) > TB(-0.30),0.797
+dense,EpiR1,UNW_all,tau_s(+6.22) > margin(-5.91) > p(+0.52) > TB(+0.26) > feed(-0.19),0.565
+dense,EpiR1,UNW_loss,tau_s(+0.65) > p(+0.55) > feed(-0.13) > margin(-0.09) > TB(+0.09),0.366
+dense,EpiR1,live_F_post,feed(-4.48) > p(-2.80) > TB(-1.26) > tau_s(-0.00) > margin(+0.00),0.596
+dense,EpiPD,NUIS_F,margin(+5.65) > tau_s(-5.41) > feed(+3.22) > p(-0.74) > TB(-0.18),0.465
+dense,EpiPD,UNW_all,margin(-5.63) > tau_s(+4.84) > feed(-1.06) > p(+0.43) > TB(+0.12),0.599
+dense,EpiPD,UNW_loss,p(+0.63) > tau_s(+0.51) > feed(-0.13) > margin(-0.09) > TB(+0.03),0.293
+dense,EpiPD,live_F_post,feed(-4.48) > p(-2.80) > TB(-1.26) > tau_s(-0.00) > margin(+0.00),0.596
+dense_G,EpiR1,NUIS_F,tau_s(-6.18) > margin(+2.09) > feed(+0.89) > TB(-0.44) > p(-0.37),1.471
+dense_G,EpiR1,UNW_all,tau_s(+3.88) > margin(-1.81) > feed(-1.02) > p(+0.15) > TB(+0.01),0.884
+dense_G,EpiR1,UNW_loss,tau_s(+0.30) > p(+0.22) > feed(-0.12) > TB(-0.07) > margin(-0.01),0.187
+dense_G,EpiR1,live_F_post,feed(-12.07) > p(-1.94) > TB(-0.51) > tau_s(-0.00) > margin(-0.00),0.221
+dense_G,EpiPD,NUIS_F,feed(+2.00) > margin(+1.87) > tau_s(-1.69) > TB(-0.40) > p(-0.31),0.177
+dense_G,EpiPD,UNW_all,margin(-1.79) > tau_s(+1.66) > feed(-1.40) > p(+0.15) > TB(-0.07),0.244
+dense_G,EpiPD,UNW_loss,p(+0.33) > feed(-0.18) > tau_s(+0.15) > TB(-0.12) > margin(-0.01),0.114
+dense_G,EpiPD,live_F_post,feed(-12.07) > p(-1.94) > TB(-0.51) > tau_s(-0.00) > margin(-0.00),0.221

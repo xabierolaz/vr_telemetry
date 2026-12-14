@@ -1,0 +1,221 @@
+{
+ "definition": "cost = n_UNW + a*(n_NUIS + n_OOFA) + d*n_DEL, counts of support-ticks per run (mean over replications); an unwarned stale in-view support-tick costs 1; a = cost of a warning, d = cost of a deleted support-tick; policies EpiR2 and Persistence excluded (indistinguishable from EpiR1 and Bernoulli); exact break-evens with bootstrap intervals in t_t5_breakeven.csv",
+ "counts": {
+  "Ccal": {
+   "HoldLast": {
+    "UNW_all": 145.78,
+    "NUIS_F": 0.0,
+    "OOFA": 0.0,
+    "DEL": 0.0
+   },
+   "AoI2": {
+    "UNW_all": 0.0,
+    "NUIS_F": 53.48,
+    "OOFA": 18.18,
+    "DEL": 1516.42
+   },
+   "AoI5": {
+    "UNW_all": 0.0,
+    "NUIS_F": 69.86,
+    "OOFA": 158.95,
+    "DEL": 1349.59
+   },
+   "AoI10": {
+    "UNW_all": 0.0,
+    "NUIS_F": 70.06,
+    "OOFA": 397.17,
+    "DEL": 1109.54
+   },
+   "AoI30": {
+    "UNW_all": 0.0,
+    "NUIS_F": 90.06,
+    "OOFA": 1272.46,
+    "DEL": 213.94
+   },
+   "EpiR1": {
+    "UNW_all": 47.22,
+    "NUIS_F": 75.44,
+    "OOFA": 11.14,
+    "DEL": 0.0
+   },
+   "EpiPD": {
+    "UNW_all": 50.13,
+    "NUIS_F": 72.55,
+    "OOFA": 11.09,
+    "DEL": 0.0
+   },
+   "Bernoulli": {
+    "UNW_all": 65.06,
+    "NUIS_F": 19.1,
+    "OOFA": 176.57,
+    "DEL": 434.42
+   }
+  },
+  "Ccell": {
+   "HoldLast": {
+    "UNW_all": 124.06,
+    "NUIS_F": 0.0,
+    "OOFA": 0.0,
+    "DEL": 0.0
+   },
+   "AoI2": {
+    "UNW_all": 0.0,
+    "NUIS_F": 56.0,
+    "OOFA": 19.0,
+    "DEL": 1507.06
+   },
+   "AoI5": {
+    "UNW_all": 0.0,
+    "NUIS_F": 71.0,
+    "OOFA": 163.0,
+    "DEL": 1348.0
+   },
+   "AoI10": {
+    "UNW_all": 0.0,
+    "NUIS_F": 71.0,
+    "OOFA": 403.0,
+    "DEL": 1108.0
+   },
+   "AoI30": {
+    "UNW_all": 0.0,
+    "NUIS_F": 91.0,
+    "OOFA": 1281.0,
+    "DEL": 210.0
+   },
+   "EpiR1": {
+    "UNW_all": 48.0,
+    "NUIS_F": 76.0,
+    "OOFA": 6.0,
+    "DEL": 0.0
+   },
+   "EpiPD": {
+    "UNW_all": 51.0,
+    "NUIS_F": 73.0,
+    "OOFA": 6.0,
+    "DEL": 0.0
+   },
+   "Bernoulli": {
+    "UNW_all": 43.0,
+    "NUIS_F": 21.0,
+    "OOFA": 181.84,
+    "DEL": 464.06
+   }
+  }
+ },
+ "winners": {
+  "Ccal|d=0.01": [
+   [
+    0.01,
+    "AoI30"
+   ],
+   [
+    0.0112,
+    "AoI2"
+   ],
+   [
+    1.9953,
+    "HoldLast"
+   ]
+  ],
+  "Ccal|d=0.1": [
+   [
+    0.01,
+    "AoI30"
+   ],
+   [
+    0.0224,
+    "EpiR1"
+   ],
+   [
+    1.0,
+    "EpiPD"
+   ],
+   [
+    1.2589,
+    "HoldLast"
+   ]
+  ],
+  "Ccal|d=1.0": [
+   [
+    0.01,
+    "EpiR1"
+   ],
+   [
+    1.0,
+    "EpiPD"
+   ],
+   [
+    1.2589,
+    "HoldLast"
+   ]
+  ],
+  "Ccal|d=10.0": [
+   [
+    0.01,
+    "EpiR1"
+   ],
+   [
+    1.0,
+    "EpiPD"
+   ],
+   [
+    1.2589,
+    "HoldLast"
+   ]
+  ],
+  "Ccell|d=0.01": [
+   [
+    0.01,
+    "AoI30"
+   ],
+   [
+    0.0112,
+    "AoI2"
+   ],
+   [
+    1.5849,
+    "HoldLast"
+   ]
+  ],
+  "Ccell|d=0.1": [
+   [
+    0.01,
+    "AoI30"
+   ],
+   [
+    0.0224,
+    "EpiR1"
+   ],
+   [
+    1.0,
+    "HoldLast"
+   ]
+  ],
+  "Ccell|d=1.0": [
+   [
+    0.01,
+    "EpiR1"
+   ],
+   [
+    1.0,
+    "HoldLast"
+   ]
+  ],
+  "Ccell|d=10.0": [
+   [
+    0.01,
+    "EpiR1"
+   ],
+   [
+    1.0,
+    "HoldLast"
+   ]
+  ]
+ },
+ "Ccal|a_breakeven_EpiR1_vs_HoldLast": 1.138,
+ "Ccal|a_breakeven_EpiPD_vs_HoldLast": 1.144,
+ "Ccal|a_breakeven_EpiPD_vs_EpiR1": 0.989,
+ "Ccell|a_breakeven_EpiR1_vs_HoldLast": 0.928,
+ "Ccell|a_breakeven_EpiPD_vs_HoldLast": 0.925,
+ "Ccell|a_breakeven_EpiPD_vs_EpiR1": 1.0
+}

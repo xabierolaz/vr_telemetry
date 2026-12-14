@@ -1,0 +1,316 @@
+policy,metric,term,order,effect,ci95_lo,ci95_hi,significant_95,grand_mean
+Bernoulli,AOII,margin,1,9.9376,9.6405,10.2346,True,17.3841
+Bernoulli,AOII,p,1,-1.4793,-2.0952,-0.8635,True,17.3841
+Bernoulli,AOII,TB,1,-1.2069,-1.7767,-0.6371,True,17.3841
+Bernoulli,AOII,feed,1,1.1079,0.9241,1.2918,True,17.3841
+Bernoulli,AOII,margin x TB,2,-1.0672,-1.3463,-0.7881,True,17.3841
+Bernoulli,AOII,p x TB,2,-0.8058,-1.3706,-0.2409,True,17.3841
+Bernoulli,AOII,tau_s,1,0.7966,0.7807,0.8126,True,17.3841
+Bernoulli,AOII,margin x feed,2,0.4851,0.319,0.6512,True,17.3841
+Bernoulli,AOII,margin x p,2,-0.2897,-0.5914,0.012,False,17.3841
+Bernoulli,AOII,tau_s x margin,2,-0.1353,-0.1427,-0.1278,True,17.3841
+Bernoulli,AOII,tau_s x feed,2,0.111,0.1053,0.1168,True,17.3841
+Bernoulli,AOII,p x feed,2,-0.1,-0.3207,0.1206,False,17.3841
+Bernoulli,AOII,tau_s x p,2,-0.0688,-0.087,-0.0506,True,17.3841
+Bernoulli,AOII,TB x feed,2,-0.0334,-0.2204,0.1537,False,17.3841
+Bernoulli,AOII,tau_s x TB,2,-0.0051,-0.0193,0.0091,False,17.3841
+Bernoulli,DEL,margin,1,11.7606,11.4681,12.0531,True,11.1624
+Bernoulli,DEL,margin x feed,2,-2.1953,-2.3421,-2.0486,True,11.1624
+Bernoulli,DEL,p,1,-1.8084,-2.2686,-1.3482,True,11.1624
+Bernoulli,DEL,margin x p,2,-1.574,-1.8647,-1.2833,True,11.1624
+Bernoulli,DEL,TB,1,-1.5012,-1.9002,-1.1023,True,11.1624
+Bernoulli,DEL,p x TB,2,-0.9912,-1.3865,-0.596,True,11.1624
+Bernoulli,DEL,margin x TB,2,-0.4961,-0.8152,-0.1769,True,11.1624
+Bernoulli,DEL,tau_s,1,-0.337,-0.3488,-0.3252,True,11.1624
+Bernoulli,DEL,feed,1,-0.3236,-0.4876,-0.1596,True,11.1624
+Bernoulli,DEL,p x feed,2,0.2477,0.0773,0.418,True,11.1624
+Bernoulli,DEL,TB x feed,2,-0.2106,-0.3991,-0.0221,True,11.1624
+Bernoulli,DEL,tau_s x margin,2,-0.1278,-0.1346,-0.1211,True,11.1624
+Bernoulli,DEL,tau_s x TB,2,0.0458,0.0362,0.0553,True,11.1624
+Bernoulli,DEL,tau_s x p,2,0.0352,0.0238,0.0465,True,11.1624
+Bernoulli,DEL,tau_s x feed,2,0.0073,0.0021,0.0125,True,11.1624
+Bernoulli,NUIS_F,p,1,-1.1315,-1.2366,-1.0264,True,3.0508
+Bernoulli,NUIS_F,tau_s,1,-0.8777,-0.9069,-0.8485,True,3.0508
+Bernoulli,NUIS_F,margin x feed,2,0.7348,0.7004,0.7692,True,3.0508
+Bernoulli,NUIS_F,margin,1,-0.6844,-0.7325,-0.6364,True,3.0508
+Bernoulli,NUIS_F,feed,1,-0.3453,-0.3917,-0.299,True,3.0508
+Bernoulli,NUIS_F,tau_s x feed,2,0.1925,0.1804,0.2045,True,3.0508
+Bernoulli,NUIS_F,tau_s x p,2,0.1717,0.1423,0.2011,True,3.0508
+Bernoulli,NUIS_F,tau_s x margin,2,0.1379,0.1266,0.1491,True,3.0508
+Bernoulli,NUIS_F,p x feed,2,-0.0711,-0.1198,-0.0225,True,3.0508
+Bernoulli,NUIS_F,TB,1,0.0703,-0.025,0.1656,False,3.0508
+Bernoulli,NUIS_F,TB x feed,2,0.0541,-0.0007,0.1089,False,3.0508
+Bernoulli,NUIS_F,margin x TB,2,-0.0499,-0.0907,-0.009,True,3.0508
+Bernoulli,NUIS_F,tau_s x TB,2,-0.0386,-0.0652,-0.012,True,3.0508
+Bernoulli,NUIS_F,p x TB,2,-0.0377,-0.1276,0.0522,False,3.0508
+Bernoulli,NUIS_F,margin x p,2,0.0367,-0.0082,0.0815,False,3.0508
+Bernoulli,OOFA,margin x feed,2,3.3992,3.1662,3.6323,True,6.3678
+Bernoulli,OOFA,margin,1,-2.2582,-2.6672,-1.8491,True,6.3678
+Bernoulli,OOFA,feed,1,1.7678,1.4685,2.0671,True,6.3678
+Bernoulli,OOFA,margin x p,2,1.671,1.1496,2.1924,True,6.3678
+Bernoulli,OOFA,margin x TB,2,-0.6882,-1.1532,-0.2232,True,6.3678
+Bernoulli,OOFA,p,1,-0.5728,-0.9742,-0.1715,True,6.3678
+Bernoulli,OOFA,TB,1,-0.4727,-0.8878,-0.0577,True,6.3678
+Bernoulli,OOFA,p x feed,2,-0.3642,-0.7172,-0.0113,True,6.3678
+Bernoulli,OOFA,p x TB,2,-0.36,-0.7585,0.0386,False,6.3678
+Bernoulli,OOFA,TB x feed,2,0.2824,-0.0053,0.5701,False,6.3678
+Bernoulli,OOFA,tau_s,1,-0.0917,-0.096,-0.0874,True,6.3678
+Bernoulli,OOFA,tau_s x margin,2,-0.0153,-0.0186,-0.012,True,6.3678
+Bernoulli,OOFA,tau_s x feed,2,0.0083,0.0047,0.0119,True,6.3678
+Bernoulli,OOFA,tau_s x TB,2,0.0048,0.0005,0.0091,True,6.3678
+Bernoulli,OOFA,tau_s x p,2,0.0022,-0.0024,0.0068,False,6.3678
+Bernoulli,UNW_all,p,1,4.4266,3.8611,4.992,True,11.4458
+Bernoulli,UNW_all,margin,1,-4.3181,-4.4926,-4.1437,True,11.4458
+Bernoulli,UNW_all,TB,1,3.4848,3.0194,3.9502,True,11.4458
+Bernoulli,UNW_all,p x TB,2,2.4988,1.948,3.0497,True,11.4458
+Bernoulli,UNW_all,feed,1,1.944,1.8379,2.0501,True,11.4458
+Bernoulli,UNW_all,tau_s,1,1.6032,1.5576,1.6489,True,11.4458
+Bernoulli,UNW_all,p x feed,2,-0.428,-0.5361,-0.32,True,11.4458
+Bernoulli,UNW_all,margin x p,2,0.2172,0.0405,0.3938,True,11.4458
+Bernoulli,UNW_all,tau_s x feed,2,-0.197,-0.2137,-0.1802,True,11.4458
+Bernoulli,UNW_all,tau_s x margin,2,0.1919,0.1715,0.2123,True,11.4458
+Bernoulli,UNW_all,tau_s x p,2,-0.1493,-0.2031,-0.0956,True,11.4458
+Bernoulli,UNW_all,tau_s x TB,2,-0.1145,-0.1601,-0.0688,True,11.4458
+Bernoulli,UNW_all,TB x feed,2,-0.0934,-0.1924,0.0056,False,11.4458
+Bernoulli,UNW_all,margin x feed,2,-0.0311,-0.1238,0.0615,False,11.4458
+Bernoulli,UNW_all,margin x TB,2,0.0173,-0.1492,0.1838,False,11.4458
+Bernoulli,UNW_loss,p,1,4.2218,3.7268,4.7169,True,2.9259
+Bernoulli,UNW_loss,TB,1,3.3226,2.948,3.6972,True,2.9259
+Bernoulli,UNW_loss,p x TB,2,2.3339,1.8679,2.7998,True,2.9259
+Bernoulli,UNW_loss,feed,1,-0.2879,-0.3581,-0.2178,True,2.9259
+Bernoulli,UNW_loss,p x feed,2,-0.2282,-0.2985,-0.1579,True,2.9259
+Bernoulli,UNW_loss,margin,1,-0.2216,-0.3248,-0.1184,True,2.9259
+Bernoulli,UNW_loss,TB x feed,2,-0.1904,-0.2624,-0.1183,True,2.9259
+Bernoulli,UNW_loss,margin x TB,2,-0.1402,-0.242,-0.0384,True,2.9259
+Bernoulli,UNW_loss,margin x p,2,-0.1389,-0.2511,-0.0267,True,2.9259
+Bernoulli,UNW_loss,tau_s,1,0.127,0.1073,0.1467,True,2.9259
+Bernoulli,UNW_loss,tau_s x p,2,0.0788,0.0583,0.0993,True,2.9259
+Bernoulli,UNW_loss,tau_s x TB,2,-0.0505,-0.0762,-0.0248,True,2.9259
+Bernoulli,UNW_loss,margin x feed,2,0.035,-0.0013,0.0712,False,2.9259
+Bernoulli,UNW_loss,tau_s x feed,2,-0.0267,-0.0346,-0.0188,True,2.9259
+Bernoulli,UNW_loss,tau_s x margin,2,0.0214,0.0123,0.0305,True,2.9259
+Bernoulli,live_F_post,p,1,-6.4779,-7.3541,-5.6017,True,61.3459
+Bernoulli,live_F_post,TB,1,-4.4964,-5.0265,-3.9663,True,61.3459
+Bernoulli,live_F_post,feed,1,-4.092,-4.2451,-3.939,True,61.3459
+Bernoulli,live_F_post,p x TB,2,-3.2402,-4.0073,-2.4731,True,61.3459
+Bernoulli,live_F_post,p x feed,2,0.552,0.403,0.7009,True,61.3459
+Bernoulli,live_F_post,TB x feed,2,0.1297,-0.0177,0.2771,False,61.3459
+Bernoulli,live_F_post,tau_s,1,-0.0,-0.0,0.0,False,61.3459
+Bernoulli,live_F_post,margin,1,0.0,-0.0,0.0,False,61.3459
+Bernoulli,live_F_post,tau_s x margin,2,0.0,-0.0,0.0,False,61.3459
+Bernoulli,live_F_post,tau_s x p,2,-0.0,-0.0,-0.0,True,61.3459
+Bernoulli,live_F_post,tau_s x TB,2,-0.0,-0.0,0.0,False,61.3459
+Bernoulli,live_F_post,tau_s x feed,2,0.0,-0.0,0.0,False,61.3459
+Bernoulli,live_F_post,margin x p,2,-0.0,-0.0,-0.0,True,61.3459
+Bernoulli,live_F_post,margin x TB,2,-0.0,-0.0,0.0,False,61.3459
+Bernoulli,live_F_post,margin x feed,2,0.0,-0.0,0.0,False,61.3459
+EpiPD,AOII,tau_s,1,1.306,1.2888,1.3231,True,1.3549
+EpiPD,AOII,margin,1,0.7733,0.7374,0.8092,True,1.3549
+EpiPD,AOII,p,1,0.4879,0.4029,0.573,True,1.3549
+EpiPD,AOII,TB,1,0.3783,0.3055,0.451,True,1.3549
+EpiPD,AOII,p x TB,2,0.3085,0.2273,0.3898,True,1.3549
+EpiPD,AOII,tau_s x feed,2,0.0951,0.0901,0.1002,True,1.3549
+EpiPD,AOII,tau_s x margin,2,-0.0887,-0.0915,-0.0858,True,1.3549
+EpiPD,AOII,p x feed,2,-0.0526,-0.0645,-0.0407,True,1.3549
+EpiPD,AOII,feed,1,0.0492,0.0372,0.0612,True,1.3549
+EpiPD,AOII,tau_s x p,2,0.0416,0.0213,0.0619,True,1.3549
+EpiPD,AOII,margin x p,2,0.0302,-0.0052,0.0655,False,1.3549
+EpiPD,AOII,TB x feed,2,-0.0265,-0.0401,-0.013,True,1.3549
+EpiPD,AOII,margin x TB,2,0.0246,-0.0109,0.0601,False,1.3549
+EpiPD,AOII,tau_s x TB,2,-0.0129,-0.0277,0.002,False,1.3549
+EpiPD,AOII,margin x feed,2,0.0108,0.0025,0.0191,True,1.3549
+EpiPD,DEL,tau_s,1,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,margin,1,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,p,1,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,TB,1,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,feed,1,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,tau_s x margin,2,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,tau_s x p,2,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,tau_s x TB,2,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,tau_s x feed,2,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,margin x p,2,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,margin x TB,2,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,margin x feed,2,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,p x TB,2,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,p x feed,2,0.0,0.0,0.0,False,0.0
+EpiPD,DEL,TB x feed,2,0.0,0.0,0.0,False,0.0
+EpiPD,NUIS_F,margin,1,5.427,5.319,5.5349,True,16.7578
+EpiPD,NUIS_F,tau_s,1,-5.2697,-5.3266,-5.2128,True,16.7578
+EpiPD,NUIS_F,feed,1,3.0977,3.045,3.1503,True,16.7578
+EpiPD,NUIS_F,TB,1,-1.6155,-2.1219,-1.1092,True,16.7578
+EpiPD,NUIS_F,p,1,-1.5516,-2.1263,-0.9768,True,16.7578
+EpiPD,NUIS_F,p x TB,2,-1.0645,-1.5949,-0.5341,True,16.7578
+EpiPD,NUIS_F,tau_s x margin,2,-0.4455,-0.4547,-0.4363,True,16.7578
+EpiPD,NUIS_F,margin x p,2,-0.3349,-0.4301,-0.2397,True,16.7578
+EpiPD,NUIS_F,tau_s x feed,2,-0.2497,-0.2526,-0.2468,True,16.7578
+EpiPD,NUIS_F,margin x TB,2,-0.2288,-0.332,-0.1257,True,16.7578
+EpiPD,NUIS_F,p x feed,2,-0.1506,-0.2081,-0.0931,True,16.7578
+EpiPD,NUIS_F,tau_s x p,2,0.1342,0.0756,0.1929,True,16.7578
+EpiPD,NUIS_F,tau_s x TB,2,0.1047,0.0566,0.1528,True,16.7578
+EpiPD,NUIS_F,margin x feed,2,-0.0939,-0.1435,-0.0442,True,16.7578
+EpiPD,NUIS_F,TB x feed,2,0.0273,-0.0264,0.081,False,16.7578
+EpiPD,OOFA,margin,1,1.0209,0.9782,1.0635,True,0.6942
+EpiPD,OOFA,TB,1,0.3981,0.3043,0.4919,True,0.6942
+EpiPD,OOFA,p,1,0.3767,0.2821,0.4712,True,0.6942
+EpiPD,OOFA,p x TB,2,0.3434,0.2492,0.4376,True,0.6942
+EpiPD,OOFA,tau_s,1,-0.126,-0.1302,-0.1218,True,0.6942
+EpiPD,OOFA,tau_s x margin,2,-0.116,-0.1192,-0.1128,True,0.6942
+EpiPD,OOFA,margin x p,2,0.07,0.0278,0.1122,True,0.6942
+EpiPD,OOFA,margin x TB,2,0.0442,0.0034,0.085,True,0.6942
+EpiPD,OOFA,tau_s x feed,2,0.0178,0.017,0.0187,True,0.6942
+EpiPD,OOFA,feed,1,-0.0127,-0.0202,-0.0052,True,0.6942
+EpiPD,OOFA,margin x feed,2,-0.0059,-0.0069,-0.005,True,0.6942
+EpiPD,OOFA,TB x feed,2,-0.0055,-0.0133,0.0022,False,0.6942
+EpiPD,OOFA,p x feed,2,-0.0053,-0.0129,0.0024,False,0.6942
+EpiPD,OOFA,tau_s x p,2,-0.0029,-0.0064,0.0006,False,0.6942
+EpiPD,OOFA,tau_s x TB,2,-0.0018,-0.0065,0.0029,False,0.6942
+EpiPD,UNW_all,margin,1,-5.4241,-5.5487,-5.2995,True,8.822
+EpiPD,UNW_all,tau_s,1,5.0544,4.9846,5.1242,True,8.822
+EpiPD,UNW_all,feed,1,-1.2549,-1.3482,-1.1616,True,8.822
+EpiPD,UNW_all,TB,1,0.642,0.3504,0.9336,True,8.822
+EpiPD,UNW_all,p,1,0.5512,0.2348,0.8677,True,8.822
+EpiPD,UNW_all,tau_s x feed,2,0.4923,0.4685,0.5162,True,8.822
+EpiPD,UNW_all,p x TB,2,0.486,0.1786,0.7934,True,8.822
+EpiPD,UNW_all,tau_s x p,2,0.3839,0.2966,0.4712,True,8.822
+EpiPD,UNW_all,tau_s x margin,2,0.3584,0.3456,0.3713,True,8.822
+EpiPD,UNW_all,p x feed,2,-0.3148,-0.4064,-0.2233,True,8.822
+EpiPD,UNW_all,margin x TB,2,0.2823,0.1522,0.4125,True,8.822
+EpiPD,UNW_all,margin x p,2,0.2744,0.1549,0.394,True,8.822
+EpiPD,UNW_all,margin x feed,2,0.1545,0.0847,0.2244,True,8.822
+EpiPD,UNW_all,TB x feed,2,-0.0225,-0.1129,0.0678,False,8.822
+EpiPD,UNW_all,tau_s x TB,2,-0.0036,-0.0637,0.0565,False,8.822
+EpiPD,UNW_loss,p,1,1.4709,1.3016,1.6402,True,1.0282
+EpiPD,UNW_loss,tau_s,1,1.0597,0.9884,1.131,True,1.0282
+EpiPD,UNW_loss,tau_s x p,2,0.7787,0.7082,0.8492,True,1.0282
+EpiPD,UNW_loss,TB,1,0.5106,0.3456,0.6756,True,1.0282
+EpiPD,UNW_loss,p x TB,2,0.3214,0.1536,0.4893,True,1.0282
+EpiPD,UNW_loss,feed,1,-0.2047,-0.2524,-0.157,True,1.0282
+EpiPD,UNW_loss,p x feed,2,-0.1682,-0.216,-0.1203,True,1.0282
+EpiPD,UNW_loss,tau_s x TB,2,0.1518,0.0942,0.2094,True,1.0282
+EpiPD,UNW_loss,margin,1,-0.1378,-0.1881,-0.0874,True,1.0282
+EpiPD,UNW_loss,margin x p,2,-0.1165,-0.1664,-0.0666,True,1.0282
+EpiPD,UNW_loss,tau_s x feed,2,-0.1023,-0.1198,-0.0847,True,1.0282
+EpiPD,UNW_loss,TB x feed,2,-0.0842,-0.1335,-0.0348,True,1.0282
+EpiPD,UNW_loss,margin x feed,2,0.0723,0.0334,0.1112,True,1.0282
+EpiPD,UNW_loss,margin x TB,2,-0.0474,-0.1,0.0052,False,1.0282
+EpiPD,UNW_loss,tau_s x margin,2,0.0119,0.0076,0.0162,True,1.0282
+EpiPD,live_F_post,p,1,-6.4779,-7.3541,-5.6017,True,61.3459
+EpiPD,live_F_post,TB,1,-4.4964,-5.0265,-3.9663,True,61.3459
+EpiPD,live_F_post,feed,1,-4.092,-4.2451,-3.939,True,61.3459
+EpiPD,live_F_post,p x TB,2,-3.2402,-4.0073,-2.4731,True,61.3459
+EpiPD,live_F_post,p x feed,2,0.552,0.403,0.7009,True,61.3459
+EpiPD,live_F_post,TB x feed,2,0.1297,-0.0177,0.2771,False,61.3459
+EpiPD,live_F_post,tau_s,1,-0.0,-0.0,0.0,False,61.3459
+EpiPD,live_F_post,margin,1,0.0,-0.0,0.0,False,61.3459
+EpiPD,live_F_post,tau_s x margin,2,0.0,-0.0,0.0,False,61.3459
+EpiPD,live_F_post,tau_s x p,2,-0.0,-0.0,-0.0,True,61.3459
+EpiPD,live_F_post,tau_s x TB,2,-0.0,-0.0,0.0,False,61.3459
+EpiPD,live_F_post,tau_s x feed,2,0.0,-0.0,0.0,False,61.3459
+EpiPD,live_F_post,margin x p,2,-0.0,-0.0,-0.0,True,61.3459
+EpiPD,live_F_post,margin x TB,2,-0.0,-0.0,0.0,False,61.3459
+EpiPD,live_F_post,margin x feed,2,0.0,-0.0,0.0,False,61.3459
+EpiR1,AOII,tau_s,1,1.3444,1.3261,1.3627,True,1.3339
+EpiR1,AOII,margin,1,0.7892,0.753,0.8253,True,1.3339
+EpiR1,AOII,p,1,0.447,0.3643,0.5297,True,1.3339
+EpiR1,AOII,TB,1,0.3724,0.3006,0.4443,True,1.3339
+EpiR1,AOII,p x TB,2,0.3082,0.2278,0.3886,True,1.3339
+EpiR1,AOII,tau_s x margin,2,-0.1046,-0.1077,-0.1014,True,1.3339
+EpiR1,AOII,tau_s x feed,2,0.0911,0.0861,0.096,True,1.3339
+EpiR1,AOII,tau_s x p,2,0.0798,0.0569,0.1028,True,1.3339
+EpiR1,AOII,feed,1,0.0554,0.0437,0.0671,True,1.3339
+EpiR1,AOII,p x feed,2,-0.0548,-0.0661,-0.0434,True,1.3339
+EpiR1,AOII,margin x p,2,0.0275,-0.008,0.0629,False,1.3339
+EpiR1,AOII,TB x feed,2,-0.0263,-0.0395,-0.013,True,1.3339
+EpiR1,AOII,margin x TB,2,0.0244,-0.0108,0.0596,False,1.3339
+EpiR1,AOII,margin x feed,2,0.0196,0.0114,0.0277,True,1.3339
+EpiR1,AOII,tau_s x TB,2,-0.01,-0.0274,0.0074,False,1.3339
+EpiR1,DEL,tau_s,1,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,margin,1,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,p,1,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,TB,1,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,feed,1,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,tau_s x margin,2,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,tau_s x p,2,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,tau_s x TB,2,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,tau_s x feed,2,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,margin x p,2,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,margin x TB,2,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,margin x feed,2,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,p x TB,2,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,p x feed,2,0.0,0.0,0.0,False,0.0
+EpiR1,DEL,TB x feed,2,0.0,0.0,0.0,False,0.0
+EpiR1,NUIS_F,tau_s,1,-9.2225,-9.2959,-9.1491,True,20.1833
+EpiR1,NUIS_F,margin,1,5.7816,5.6686,5.8945,True,20.1833
+EpiR1,NUIS_F,feed,1,2.8434,2.781,2.9059,True,20.1833
+EpiR1,NUIS_F,TB,1,-1.8828,-2.3981,-1.3675,True,20.1833
+EpiR1,NUIS_F,p,1,-1.7862,-2.3904,-1.1821,True,20.1833
+EpiR1,NUIS_F,p x TB,2,-1.2448,-1.7867,-0.7029,True,20.1833
+EpiR1,NUIS_F,tau_s x feed,2,-0.7788,-0.7887,-0.7689,True,20.1833
+EpiR1,NUIS_F,margin x feed,2,-0.6906,-0.7464,-0.6348,True,20.1833
+EpiR1,NUIS_F,tau_s x margin,2,-0.5758,-0.5882,-0.5634,True,20.1833
+EpiR1,NUIS_F,margin x p,2,-0.3611,-0.4622,-0.2599,True,20.1833
+EpiR1,NUIS_F,tau_s x p,2,0.2612,0.1844,0.3379,True,20.1833
+EpiR1,NUIS_F,margin x TB,2,-0.2518,-0.3623,-0.1413,True,20.1833
+EpiR1,NUIS_F,tau_s x TB,2,0.2216,0.1582,0.2851,True,20.1833
+EpiR1,NUIS_F,p x feed,2,-0.1117,-0.1791,-0.0443,True,20.1833
+EpiR1,NUIS_F,TB x feed,2,0.0732,0.0131,0.1334,True,20.1833
+EpiR1,OOFA,margin,1,1.0423,0.9993,1.0853,True,0.7057
+EpiR1,OOFA,TB,1,0.3968,0.3029,0.4907,True,0.7057
+EpiR1,OOFA,p,1,0.3759,0.281,0.4709,True,0.7057
+EpiR1,OOFA,p x TB,2,0.3428,0.2487,0.4369,True,0.7057
+EpiR1,OOFA,tau_s,1,-0.1489,-0.1537,-0.1442,True,0.7057
+EpiR1,OOFA,tau_s x margin,2,-0.1374,-0.141,-0.1338,True,0.7057
+EpiR1,OOFA,margin x p,2,0.0678,0.0253,0.1102,True,0.7057
+EpiR1,OOFA,margin x TB,2,0.0434,0.0027,0.0841,True,0.7057
+EpiR1,OOFA,tau_s x feed,2,0.0077,0.0069,0.0085,True,0.7057
+EpiR1,OOFA,p x feed,2,-0.0063,-0.014,0.0014,False,0.7057
+EpiR1,OOFA,TB x feed,2,-0.0057,-0.0133,0.002,False,0.7057
+EpiR1,OOFA,margin x feed,2,0.0042,0.0034,0.0051,True,0.7057
+EpiR1,OOFA,feed,1,-0.0025,-0.0101,0.005,False,0.7057
+EpiR1,OOFA,tau_s x p,2,-0.0021,-0.0062,0.0019,False,0.7057
+EpiR1,OOFA,tau_s x TB,2,-0.0005,-0.0059,0.005,False,0.7057
+EpiR1,UNW_all,tau_s,1,6.4682,6.3873,6.5491,True,6.8222
+EpiR1,UNW_all,margin,1,-5.6438,-5.7763,-5.5114,True,6.8222
+EpiR1,UNW_all,p,1,0.8543,0.5555,1.153,True,6.8222
+EpiR1,UNW_all,TB,1,0.7257,0.4541,0.9973,True,6.8222
+EpiR1,UNW_all,margin x feed,2,0.7178,0.6442,0.7914,True,6.8222
+EpiR1,UNW_all,p x TB,2,0.5141,0.2189,0.8094,True,6.8222
+EpiR1,UNW_all,tau_s x feed,2,0.454,0.4308,0.4771,True,6.8222
+EpiR1,UNW_all,feed,1,-0.4455,-0.5394,-0.3515,True,6.8222
+EpiR1,UNW_all,tau_s x p,2,0.4327,0.3297,0.5358,True,6.8222
+EpiR1,UNW_all,p x feed,2,-0.4027,-0.4932,-0.3123,True,6.8222
+EpiR1,UNW_all,tau_s x margin,2,0.3794,0.3657,0.393,True,6.8222
+EpiR1,UNW_all,margin x p,2,0.3292,0.2084,0.45,True,6.8222
+EpiR1,UNW_all,margin x TB,2,0.2848,0.1577,0.4119,True,6.8222
+EpiR1,UNW_all,TB x feed,2,-0.0598,-0.153,0.0333,False,6.8222
+EpiR1,UNW_all,tau_s x TB,2,-0.028,-0.1024,0.0465,False,6.8222
+EpiR1,UNW_loss,tau_s,1,1.324,1.2437,1.4042,True,0.8881
+EpiR1,UNW_loss,p,1,1.2821,1.1282,1.436,True,0.8881
+EpiR1,UNW_loss,tau_s x p,2,0.9549,0.8711,1.0387,True,0.8881
+EpiR1,UNW_loss,TB,1,0.4881,0.3383,0.6379,True,0.8881
+EpiR1,UNW_loss,p x TB,2,0.3223,0.1655,0.479,True,0.8881
+EpiR1,UNW_loss,feed,1,-0.2132,-0.2589,-0.1675,True,0.8881
+EpiR1,UNW_loss,p x feed,2,-0.1745,-0.2193,-0.1298,True,0.8881
+EpiR1,UNW_loss,tau_s x TB,2,0.1601,0.0896,0.2306,True,0.8881
+EpiR1,UNW_loss,margin,1,-0.1424,-0.1939,-0.0909,True,0.8881
+EpiR1,UNW_loss,margin x p,2,-0.1207,-0.1718,-0.0697,True,0.8881
+EpiR1,UNW_loss,tau_s x feed,2,-0.0838,-0.101,-0.0666,True,0.8881
+EpiR1,UNW_loss,TB x feed,2,-0.0825,-0.13,-0.0349,True,0.8881
+EpiR1,UNW_loss,margin x feed,2,0.0761,0.0378,0.1144,True,0.8881
+EpiR1,UNW_loss,margin x TB,2,-0.0457,-0.0997,0.0082,False,0.8881
+EpiR1,UNW_loss,tau_s x margin,2,0.0164,0.0115,0.0213,True,0.8881
+EpiR1,live_F_post,p,1,-6.4779,-7.3541,-5.6017,True,61.3459
+EpiR1,live_F_post,TB,1,-4.4964,-5.0265,-3.9663,True,61.3459
+EpiR1,live_F_post,feed,1,-4.092,-4.2451,-3.939,True,61.3459
+EpiR1,live_F_post,p x TB,2,-3.2402,-4.0073,-2.4731,True,61.3459
+EpiR1,live_F_post,p x feed,2,0.552,0.403,0.7009,True,61.3459
+EpiR1,live_F_post,TB x feed,2,0.1297,-0.0177,0.2771,False,61.3459
+EpiR1,live_F_post,tau_s,1,-0.0,-0.0,0.0,False,61.3459
+EpiR1,live_F_post,margin,1,0.0,-0.0,0.0,False,61.3459
+EpiR1,live_F_post,tau_s x margin,2,0.0,-0.0,0.0,False,61.3459
+EpiR1,live_F_post,tau_s x p,2,-0.0,-0.0,-0.0,True,61.3459
+EpiR1,live_F_post,tau_s x TB,2,-0.0,-0.0,0.0,False,61.3459
+EpiR1,live_F_post,tau_s x feed,2,0.0,-0.0,0.0,False,61.3459
+EpiR1,live_F_post,margin x p,2,-0.0,-0.0,-0.0,True,61.3459
+EpiR1,live_F_post,margin x TB,2,-0.0,-0.0,0.0,False,61.3459
+EpiR1,live_F_post,margin x feed,2,0.0,-0.0,0.0,False,61.3459

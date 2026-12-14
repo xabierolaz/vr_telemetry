@@ -1,0 +1,7 @@
+setting,association,supports_ever_in_true_frustum,supports_discovered,supports_discovered_ids,discovered_excluding_P4_P6,flight_support_passes_in_frustum,passes_with_detection,flights_with_detection,never_detected_in_view_(s_in_frustum)
+C0_authors,reproj3,13,9,P1;P10;P2;P3;P4;P6;T_B1;T_B2;T_B3,7,16,9,3,M_20_1RR:P8(17.4s);M_20_1RR:P5(10.3s);M_20_1RR:P7(9.6s);M_20_1R:P7(0.6s);M_20_1R:P9(1.4s);M_20_1:P4(0.4s);M_20_1:P6(2.7s)
+C0_authors,reproj8,13,9,P1;P10;P2;P3;P4;P6;T_B1;T_B2;T_B3,7,16,9,3,M_20_1RR:P8(17.4s);M_20_1RR:P5(10.3s);M_20_1RR:P7(9.6s);M_20_1R:P7(0.6s);M_20_1R:P9(1.4s);M_20_1:P4(0.4s);M_20_1:P6(2.7s)
+C0_authors,nearestROW,13,9,P1;P2;P3;P4;P6;P9;T_B1;T_B2;T_B3,7,16,9,3,M_20_1RR:P8(17.4s);M_20_1RR:P5(10.3s);M_20_1RR:P7(9.6s);M_20_1R:P7(0.6s);M_20_1R:P10(1.2s);M_20_1:P4(0.4s);M_20_1:P6(2.7s)
+C2_heldout,reproj3,13,9,P1;P10;P2;P3;P4;P6;T_B1;T_B2;T_B3,7,16,9,3,M_20_1RR:P8(17.4s);M_20_1RR:P5(10.9s);M_20_1RR:P7(9.0s);M_20_1R:P7(5.6s);M_20_1R:P4(3.7s);M_20_1R:P6(3.1s);M_20_1R:P9(3.1s)
+C2_heldout,reproj8,13,9,P1;P10;P2;P3;P4;P6;T_B1;T_B2;T_B3,7,16,9,3,M_20_1RR:P8(17.4s);M_20_1RR:P5(10.9s);M_20_1RR:P7(9.0s);M_20_1R:P7(5.6s);M_20_1R:P4(3.7s);M_20_1R:P6(3.1s);M_20_1R:P9(3.1s)
+C2_heldout,nearestROW,13,7,P2;P3;P4;P9;T_B1;T_B2;T_B3,6,16,7,3,M_20_1RR:P1(19.7s);M_20_1RR:P8(17.4s);M_20_1RR:P5(10.9s);M_20_1RR:P7(9.0s);M_20_1RR:P6(6.2s);M_20_1R:P7(5.6s);M_20_1R:P4(3.7s);M_20_1R:P6(3.1s);M_20_1R:P10(1.2s)

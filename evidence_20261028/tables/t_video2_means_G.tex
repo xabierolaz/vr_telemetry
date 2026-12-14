@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering\scriptsize
+\caption{Equal-weight means over the four clips (A1, A2, A3, B1), 500\,kbps target, 50 Monte Carlo rollouts per clip and condition, mean [95\,\% CI] (CI combined from the per-clip CIs of the mean). Headline Ccal ($p=0.058$, $T_B=2.39$\,s) and stress C1 ($p=0.15$, $T_B=1.03$\,s). Definitions as in Table~3. The twin uses the perception chain of Section~X; the rows marked \emph{dense} use the earlier feed (authors' synchronisation, mount and geofence; nearest-support association) and are given for reference only.}
+\label{tab:video-means-G}
+\begin{tabular}{llllll}
+\toprule
+Cond. & Stream & Lossless task (\%) & Task under loss (\%) & Stale display (\%) & Stale without cue (\%) \\
+\midrule
+Ccal & H.264 (GOP 1 s) & 34.2 & 32.7 [31.9, 33.5] & 3.5 [2.3, 4.7] & 3.5 [2.3, 4.7] \\
+Ccal & H.265 (GOP 1 s) & 55.2 & 52.7 [51.7, 53.8] & 4.2 [2.9, 5.6] & 4.2 [2.9, 5.6] \\
+Ccal & H.264 intra-refresh & 28.6 & 27.2 [26.4, 28.0] & 3.7 [2.4, 5.0] & 3.7 [2.4, 5.0] \\
+Ccal & H.264 + RS-FEC & 24.9 & 23.8 [23.2, 24.5] & 3.6 [2.4, 4.9] & 3.6 [2.4, 4.9] \\
+Ccal & Twin contract, dense\_G & 51.7 & 49.3 [47.7, 50.9] & 44.8 [44.3, 45.3] & 0.0 [0.0, 0.0] (design 0) \\
+Ccal & Twin hold-last, dense\_G & -- & -- & 44.8 [44.3, 45.3] & 44.8 [44.3, 45.3] \\
+Ccal & Twin contract, dense (S2 feed, reference) & 81.2 & 77.6 [75.8, 79.5] & 16.2 [15.1, 17.3] & 0 (design) \\
+Ccal & Twin hold-last, dense (S2 feed, reference) & -- & -- & 16.2 [15.1, 17.3] & 16.2 [15.1, 17.3] \\
+\midrule
+C1 & H.264 (GOP 1 s) & 34.2 & 30.4 [29.6, 31.2] & 6.1 [5.0, 7.2] & 6.1 [5.0, 7.2] \\
+C1 & H.265 (GOP 1 s) & 55.2 & 48.5 [47.5, 49.5] & 9.7 [8.3, 11.0] & 9.7 [8.3, 11.0] \\
+C1 & H.264 intra-refresh & 28.6 & 24.2 [23.4, 25.0] & 7.0 [5.9, 8.2] & 7.0 [5.9, 8.2] \\
+C1 & H.264 + RS-FEC & 24.9 & 22.2 [21.6, 22.8] & 6.7 [5.6, 7.8] & 6.7 [5.6, 7.8] \\
+C1 & Twin contract, dense\_G & 51.7 & 45.5 [43.2, 47.9] & 45.9 [45.3, 46.5] & 0.0 [0.0, 0.0] (design 0) \\
+C1 & Twin hold-last, dense\_G & -- & -- & 45.9 [45.3, 46.5] & 45.9 [45.3, 46.5] \\
+C1 & Twin contract, dense (S2 feed, reference) & 81.2 & 73.6 [71.3, 76.0] & 18.3 [17.4, 19.2] & 0 (design) \\
+C1 & Twin hold-last, dense (S2 feed, reference) & -- & -- & 18.3 [17.4, 19.2] & 18.3 [17.4, 19.2] \\
+\bottomrule
+\end{tabular}
+\end{table}

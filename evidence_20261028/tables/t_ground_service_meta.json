@@ -1,0 +1,13 @@
+{
+  "inputs": {
+    "unstripped_uav_pose_20hz_packets.jsonl": "2ff732e815749eba0553295d4bb9ceb2f3cb568ea8aa372d499db82febdc75eb",
+    "unstripped_lean_wire_packets.jsonl": "b9b7004bf8f637404fdf8bff0336cc39806841a068282bebc93d9b1654b2c48a",
+    "ground_calibration.json": "89b1295bb2843b729d5bfbdfa706efec7441414c86f8b6ade92d62cab3ea051d"
+  },
+  "n_pose_packets": {
+    "M_20_1RR": 1350,
+    "M_20_1R": 1262,
+    "M_20_1": 3620,
+    "M_1_LiDAR+RGB": 5785
+  }
+}

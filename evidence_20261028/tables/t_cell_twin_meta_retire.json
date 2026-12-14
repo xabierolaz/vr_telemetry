@@ -1,0 +1,30 @@
+{
+  "script": "s112_cell_twin_retire.py",
+  "agent": "R",
+  "rule": "s85 (unchanged): default_rng(850000 + r), ceil(7/2) = 4 passes per rollout",
+  "n_events": 200,
+  "check_vs_t4": {
+    "Ccal": 0.0,
+    "C0": 0.0
+  },
+  "realised_datagram_loss": {
+    "C0": 0.0,
+    "Ccal": 0.057905427650189634,
+    "Ccell": 0.0018705973023393962,
+    "Ccell_C": 0.00515913551280547
+  },
+  "inputs_sha256": {
+    "T4/tracks_dt0.pkl": "718f5ad090aad41e5222d9e211b0af55950081f13dcaf81258291f4af28ac413",
+    "scripts/s85_twinB_retire.py": "cbff9e7961642108489b92bd326b2069d847838adbd096374941701f86e79c2d",
+    "tables/t_twinB_retire_rule.json": "edd5883d8e7dd09d36dbc1ff13371472917708fa755e06abf1add93810b81ca1"
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "date": "2026-10-28 23:39:37"
+  },
+  "runtime_s": 10.6
+}

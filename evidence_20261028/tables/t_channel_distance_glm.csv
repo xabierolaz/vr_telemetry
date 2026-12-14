@@ -1,0 +1,4 @@
+model,formula,term,coef,se_cluster,odds_ratio,or_ci95_lo,or_ci95_hi,p_value,n_intervals,n_loss_intervals,n_clusters
+distance,loss ~ dist_100m + C(flight),dist_100m,0.941171,0.178594,2.56298,1.80602,3.6372,1.36498e-07,1006,67,38
+rssi,loss ~ rad_rssi + C(flight),rad_rssi,-0.0921952,0.024625,0.911927,0.868958,0.957021,0.000181132,1006,67,38
+distance_pooled_no_flight_FE,loss ~ dist_100m,dist_100m,0.662913,0.135301,1.94044,1.48843,2.5297,9.60509e-07,1006,67,38

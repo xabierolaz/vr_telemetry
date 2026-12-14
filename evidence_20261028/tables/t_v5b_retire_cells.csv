@@ -1,0 +1,17 @@
+policy,cell,n_events,n_shown_at_ret,flag_after_pct_of_shown,placebo_flag_after_pct,unwarned_presence_s_mean,unwarned_in_fov_s_mean,median_ttw_s
+EpiR1,A_in_view_reentry,9,9,100.000,77.778,124.025,2.247,1.010
+EpiR1,B_in_view_rest_of_pass,27,27,88.889,88.889,39.961,0.777,0.942
+EpiR1,C_new_view,36,36,100.000,86.111,109.270,1.731,51.505
+EpiR1,D_no_later_view,128,126,0.000,0.000,40.285,0.000,
+Bernoulli,A_in_view_reentry,9,7,100.000,28.571,6.948,1.123,1.423
+Bernoulli,B_in_view_rest_of_pass,27,25,88.000,84.000,7.323,1.051,1.354
+Bernoulli,C_new_view,36,9,100.000,44.444,4.276,0.201,15.478
+Bernoulli,D_no_later_view,128,117,20.513,20.513,32.051,0.000,0.098
+AoI30,A_in_view_reentry,9,8,100.000,100.000,0.550,0.550,0.893
+AoI30,B_in_view_rest_of_pass,27,26,100.000,100.000,0.655,0.655,0.935
+AoI30,C_new_view,36,16,100.000,100.000,0.000,0.000,0.047
+AoI30,D_no_later_view,128,83,100.000,100.000,0.000,0.000,0.092
+HoldLast,A_in_view_reentry,9,9,0.000,0.000,143.652,20.499,
+HoldLast,B_in_view_rest_of_pass,27,27,0.000,0.000,50.160,10.155,
+HoldLast,C_new_view,36,36,0.000,0.000,141.273,33.299,
+HoldLast,D_no_later_view,128,126,0.000,0.000,40.285,0.000,

@@ -1,0 +1,64 @@
+{
+  "rule": "(fixed in this docstring before any video/twin result for the new clips was computed):\n  * Eligible flights: every flight whose dense real-detector twin feed (S1 detections, A4 + ROW gate,\n    nearest-GT association = S2 'dense' feed) has at least one positive 5 Hz tick. (M_20_1 has none.)\n  * Candidate windows: 20 s of the ORIGINAL flight video, start T0 (video PTS) on a 0.5 s grid,\n    T0 + 20 s + 0.2 s <= video duration, and every frame of the window has a pose row (frame + df_sync).\n    For M_20_1RR the window must not overlap the authors' clip [15, 35) s.\n  * Score = number of 5 Hz twin ticks whose physical time falls inside the window and whose dense feed has\n    >= 1 support (i.e. ticks on which the real detector produced a datagram for a GT support).\n    Tie-break 1: number of ticks in the window with a raw YOLOE-26s-seg candidate. Tie-break 2: earliest T0.\n  * One clip per eligible flight. The authors' clip (M_20_1RR, T0 = 15 s) is kept as clip A1.",
+  "written": "2026-10-28 18:52:12",
+  "clips": [
+    {
+      "clip": "A1",
+      "flight": "M_20_1RR",
+      "t0_video_s": 15.0,
+      "rule": "authors' clip (kept)",
+      "t_phys_start_s": 14.993,
+      "t_phys_end_s": 34.876,
+      "score_pos_dense_ticks": 97,
+      "tie_yoloe_raw_ticks": 89
+    },
+    {
+      "clip": "A2",
+      "flight": "M_20_1RR",
+      "t0_video_s": 35.0,
+      "t_phys_start_s": 34.893,
+      "t_phys_end_s": 54.981,
+      "score_pos_dense_ticks": 8,
+      "tie_yoloe_raw_ticks": 20,
+      "rule": "max dense-positive ticks in 20 s window (pre-registered, s20 docstring)"
+    },
+    {
+      "clip": "A3",
+      "flight": "M_20_1R",
+      "t0_video_s": 32.0,
+      "t_phys_start_s": 32.617,
+      "t_phys_end_s": 52.545,
+      "score_pos_dense_ticks": 4,
+      "tie_yoloe_raw_ticks": 21,
+      "rule": "max dense-positive ticks in 20 s window (pre-registered, s20 docstring)"
+    },
+    {
+      "clip": "B1",
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 268.0,
+      "t_phys_start_s": 269.237,
+      "t_phys_end_s": 289.512,
+      "score_pos_dense_ticks": 87,
+      "tie_yoloe_raw_ticks": 98,
+      "rule": "max dense-positive ticks in 20 s window (pre-registered, s20 docstring)"
+    }
+  ],
+  "scores": {
+    "M_20_1RR": {
+      "n_candidates": 28,
+      "max_score": 8,
+      "tie_yoloe": 20
+    },
+    "M_20_1R": {
+      "n_candidates": 90,
+      "max_score": 4,
+      "tie_yoloe": 21
+    },
+    "M_20_1": "not eligible: no positive dense tick",
+    "M_1_LiDAR+RGB": {
+      "n_candidates": 554,
+      "max_score": 87,
+      "tie_yoloe": 98
+    }
+  }
+}

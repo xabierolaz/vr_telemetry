@@ -1,0 +1,35 @@
+{
+  "script": "s88_twinB_window.py",
+  "agent": "T4",
+  "output": "D:\\UPNA\\papers\\vrih_pipeline_b\\local_data\\evidence_20261028\\V\\twin_rollouts_B.jsonl",
+  "n_rollouts": 2604,
+  "conditions": {
+    "Ccal": [
+      0.0579,
+      2.3919
+    ],
+    "C1": [
+      0.15,
+      1.0286
+    ],
+    "Lossless": [
+      0.0,
+      0.0
+    ],
+    "Trace_shift": [
+      -2.0,
+      0.0
+    ],
+    "M_20_1": [
+      0.2463,
+      3.9614
+    ]
+  },
+  "seed_rule": "s20.seed_of(clip, p, T_B, mc) (as s22/s23/s26)",
+  "inputs_sha256": {
+    "T4/tracks_dt0.pkl": "718f5ad090aad41e5222d9e211b0af55950081f13dcaf81258291f4af28ac413",
+    "V/twin_rollouts_B.jsonl": "7ed703ecab318a05b78be088c8a2309fa07a372298c911e0fdd99d27fb122459",
+    "tables/t_video2_all_G.csv": "6fbff6a27b28b10aae543a444c5c8feb6ba8c593693fc33046f1e64a1b198455"
+  },
+  "runtime_tables_s": 0.3
+}

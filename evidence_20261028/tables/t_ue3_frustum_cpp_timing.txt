@@ -1,0 +1,1 @@
+cases=45317 reps=20 rounds=7 visible_checksum=1329600 ns_per_call_median=105.81 min=95.05 max=111.88

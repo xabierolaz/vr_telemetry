@@ -1,0 +1,358 @@
+{
+  "script": "s31_twin2_main.py",
+  "conditions": [
+    {
+      "label": "C0",
+      "p_loss": 0.0,
+      "T_B_s": 1.0,
+      "seed": null
+    },
+    {
+      "label": "C1",
+      "p_loss": 0.15,
+      "T_B_s": 1.0286302074404252,
+      "seed": 93030
+    },
+    {
+      "label": "C2",
+      "p_loss": 0.15,
+      "T_B_s": 3.0858906223212754,
+      "seed": 95087
+    },
+    {
+      "label": "C3",
+      "p_loss": 0.3,
+      "T_B_s": 3.0858906223212754,
+      "seed": 110087
+    },
+    {
+      "label": "Ccal",
+      "p_loss": 0.057905427650189634,
+      "T_B_s": 2.3919127990828937,
+      "seed": 85093
+    },
+    {
+      "label": "Cstress",
+      "p_loss": 0.2463453625980673,
+      "T_B_s": 3.961379719127874,
+      "seed": 105562
+    },
+    {
+      "label": "Ctrace",
+      "p_loss": 0.09557267520184773,
+      "T_B_s": NaN,
+      "seed": 64100
+    },
+    {
+      "label": "Ctrace_shift",
+      "p_loss": 0.09431626250038444,
+      "T_B_s": NaN,
+      "seed": 64200
+    }
+  ],
+  "calibrated": {
+    "label": "Ccal",
+    "p": 0.057905427650189634,
+    "TB": 2.3919127990828937,
+    "name": "trace-calibrated (pooled airborne SMM)",
+    "p_ci95": [
+      0.02943903899298727,
+      0.10333544653474608
+    ],
+    "T_B_ci95": [
+      1.1222604190613894,
+      4.308869380063769
+    ],
+    "source": "tables/t_channel_calibration.json sha256=a468855fd60744dc4bd614ef98f74756ae8a95b59924222eab0c9991664f65ab",
+    "stress": {
+      "label": "Cstress",
+      "p": 0.2463453625980673,
+      "TB": 3.961379719127874,
+      "p_ci95": [
+        0.10671444548019438,
+        0.4396169595640981
+      ],
+      "T_B_ci95": [
+        1.2718084322096077,
+        9.588251011525161
+      ],
+      "name": "measured stress: M_20_1 trajectory window (SMM)"
+    }
+  },
+  "cfg": {
+    "tau_s": 1.0,
+    "margin": 4.0,
+    "k_int": 3,
+    "feed": "dense",
+    "sync": "synced",
+    "alpha": 0.05,
+    "gamma_warn": 0.5,
+    "gamma_drop": 0.05,
+    "lam_surv": 0.0016666666666666668,
+    "ret_s": 600.0,
+    "pd_mode": "lofo"
+  },
+  "P_D_params": {
+    "_all": [
+      0.883157338699851,
+      -0.7439018339773015
+    ],
+    "M_20_1RR": [
+      0.8524371975129367,
+      -0.5125410974029233
+    ],
+    "M_20_1R": [
+      0.8885500173260561,
+      -0.7565525283068169
+    ],
+    "M_20_1": [
+      0.883157338699851,
+      -0.7439018339773015
+    ],
+    "M_1_LiDAR+RGB": [
+      0.9875095764181815,
+      -1.2020283586088576
+    ]
+  },
+  "P_D_global_filters": 0.5266075388026608,
+  "denominators": {
+    "C0": {
+      "n_F": 1176,
+      "n_O": 4328,
+      "n_U": 5504,
+      "n_Fpost_mean": 902.0
+    },
+    "C1": {
+      "n_F": 1176,
+      "n_O": 4328,
+      "n_U": 5504,
+      "n_Fpost_mean": 889.64
+    },
+    "C2": {
+      "n_F": 1176,
+      "n_O": 4328,
+      "n_U": 5504,
+      "n_Fpost_mean": 883.16
+    },
+    "C3": {
+      "n_F": 1176,
+      "n_O": 4328,
+      "n_U": 5504,
+      "n_Fpost_mean": 841.54
+    },
+    "Ccal": {
+      "n_F": 1176,
+      "n_O": 4328,
+      "n_U": 5504,
+      "n_Fpost_mean": 897.72
+    },
+    "Cstress": {
+      "n_F": 1176,
+      "n_O": 4328,
+      "n_U": 5504,
+      "n_Fpost_mean": 838.42
+    },
+    "Ctrace": {
+      "n_F": 1176,
+      "n_O": 4328,
+      "n_U": 5504,
+      "n_Fpost_mean": 902.0
+    },
+    "Ctrace_shift": {
+      "n_F": 1176,
+      "n_O": 4328,
+      "n_U": 5504,
+      "n_Fpost_mean": 894.2
+    }
+  },
+  "s2_consistency": [
+    {
+      "condition": "C0",
+      "policy": "EpiR1",
+      "s2_live_in_fov": 68.18,
+      "s31_live_pooled": 68.18,
+      "s2_warn_in_fov": 31.82,
+      "s31_warn_pooled": 31.82,
+      "match": "True"
+    },
+    {
+      "condition": "C0",
+      "policy": "EpiR2",
+      "s2_live_in_fov": 68.18,
+      "s31_live_pooled": 68.18,
+      "s2_warn_in_fov": 31.82,
+      "s31_warn_pooled": 31.82,
+      "match": "True"
+    },
+    {
+      "condition": "C0",
+      "policy": "HoldLast",
+      "s2_live_in_fov": 68.18,
+      "s31_live_pooled": 68.18,
+      "s2_warn_in_fov": 0.0,
+      "s31_warn_pooled": 0.0,
+      "match": "True"
+    },
+    {
+      "condition": "C0",
+      "policy": "Bernoulli",
+      "s2_live_in_fov": 68.18,
+      "s31_live_pooled": 68.18,
+      "s2_warn_in_fov": 5.1,
+      "s31_warn_pooled": 5.1,
+      "match": "True"
+    },
+    {
+      "condition": "C1",
+      "policy": "EpiR1",
+      "s2_live_in_fov": 62.79,
+      "s31_live_pooled": 62.79,
+      "s2_warn_in_fov": 36.44,
+      "s31_warn_pooled": 36.44,
+      "match": "True"
+    },
+    {
+      "condition": "C1",
+      "policy": "EpiR2",
+      "s2_live_in_fov": 62.95,
+      "s31_live_pooled": 62.95,
+      "s2_warn_in_fov": 36.28,
+      "s31_warn_pooled": 36.28,
+      "match": "True"
+    },
+    {
+      "condition": "C1",
+      "policy": "HoldLast",
+      "s2_live_in_fov": 62.79,
+      "s31_live_pooled": 62.79,
+      "s2_warn_in_fov": 0.0,
+      "s31_warn_pooled": 0.0,
+      "match": "True"
+    },
+    {
+      "condition": "C1",
+      "policy": "Bernoulli",
+      "s2_live_in_fov": 62.79,
+      "s31_live_pooled": 62.79,
+      "s2_warn_in_fov": 5.29,
+      "s31_warn_pooled": 5.29,
+      "match": "True"
+    },
+    {
+      "condition": "C2",
+      "policy": "EpiR1",
+      "s2_live_in_fov": 61.14,
+      "s31_live_pooled": 61.14,
+      "s2_warn_in_fov": 37.52,
+      "s31_warn_pooled": 37.52,
+      "match": "True"
+    },
+    {
+      "condition": "C2",
+      "policy": "EpiR2",
+      "s2_live_in_fov": 61.3,
+      "s31_live_pooled": 61.3,
+      "s2_warn_in_fov": 37.37,
+      "s31_warn_pooled": 37.37,
+      "match": "True"
+    },
+    {
+      "condition": "C2",
+      "policy": "HoldLast",
+      "s2_live_in_fov": 61.14,
+      "s31_live_pooled": 61.14,
+      "s2_warn_in_fov": 0.0,
+      "s31_warn_pooled": 0.0,
+      "match": "True"
+    },
+    {
+      "condition": "C2",
+      "policy": "Bernoulli",
+      "s2_live_in_fov": 61.14,
+      "s31_live_pooled": 61.14,
+      "s2_warn_in_fov": 5.71,
+      "s31_warn_pooled": 5.71,
+      "match": "True"
+    },
+    {
+      "condition": "C3",
+      "policy": "EpiR1",
+      "s2_live_in_fov": 55.85,
+      "s31_live_pooled": 55.85,
+      "s2_warn_in_fov": 40.97,
+      "s31_warn_pooled": 40.97,
+      "match": "True"
+    },
+    {
+      "condition": "C3",
+      "policy": "EpiR2",
+      "s2_live_in_fov": 55.78,
+      "s31_live_pooled": 55.78,
+      "s2_warn_in_fov": 41.01,
+      "s31_warn_pooled": 41.01,
+      "match": "True"
+    },
+    {
+      "condition": "C3",
+      "policy": "HoldLast",
+      "s2_live_in_fov": 55.85,
+      "s31_live_pooled": 55.85,
+      "s2_warn_in_fov": 0.0,
+      "s31_warn_pooled": 0.0,
+      "match": "True"
+    },
+    {
+      "condition": "C3",
+      "policy": "Bernoulli",
+      "s2_live_in_fov": 55.85,
+      "s31_live_pooled": 55.85,
+      "s2_warn_in_fov": 6.27,
+      "s31_warn_pooled": 6.27,
+      "match": "True"
+    }
+  ],
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "date": "2026-10-28 19:42:26"
+  },
+  "inputs_sha256": {
+    "reproducibility\\multiflight_detections_lofo.jsonl": "f9d642d06a7f430507c64175b07644df0929677a5aca9eea70b4fd55ba224cfd",
+    "reproducibility\\flights\\corridor_ground_truth.csv": "8ad8fd2eccec2a3c99aeb041f4bfa6b59cc76745928342bbf789fd8520795951",
+    "local_data\\evidence_20261028\\dense_candidates_5hz.json": "78f2436059d0c04bdf3725a08f5c821a56b6f105275e2ed398cf3279f24a2dea",
+    "local_data\\evidence_20261028\\dense_detections_geolocated.csv": "07e1cea7a70d75a57352c7705fc904df2b199bed562c53ce1aeacfccdaa7565e",
+    "reproducibility\\flights\\trajectory_m20_1rr.csv": "7e376d6af4b4cb6a2d65e0d637a5c5489772d38d421c82f0dcbc83f3b3950feb",
+    "reproducibility\\flights\\trajectory_m20_1r.csv": "bbbe26d338504a024ede0aa7e2ce0023b84e513287b30505a8aa3bfc7e81a287",
+    "reproducibility\\flights\\trajectory_m20_1.csv": "d6ae281df8aff4e517730fb0f6a8203fc58a8dd0bd530f2700bdd0d6043b7900",
+    "reproducibility\\flights\\trajectory_m1_lidar_rgb.csv": "b24b30969c13342adf16f41120c58ada3bf16337fbaabdda2352f3a72fa6867b",
+    "evidence_20261028\\scripts\\common.py": "ba6d84a43dd4628960c097fbc82e6e1e87648bde6b37f5aa91f4cee86f944db5",
+    "evidence_20261028\\scripts\\s2_twin_recalc.py": "1f66ced249a2083a093ff9d7f2379ca9111c5231640231e63738df57174a10e0"
+  },
+  "runtime_s": 35.2,
+  "metric_doc": {
+    "live_F_post": "% of post-discovery in-FoV support-ticks with a detection delivered within tau_ref (policy-free; Sec. 1b def. (i))",
+    "live_F_all": "% of ALL in-FoV support-ticks (never-detected supports count as unconfirmed; Sec. 1b def. (ii))",
+    "warn_F_post": "% of post-discovery in-FoV support-ticks displayed with a warning (comparable to S2 'warn_in_fov')",
+    "FF": "false freshness: in-FoV, displayed LIVE although nothing delivered within tau_ref (% of all in-FoV support-ticks)",
+    "UNW_all": "stale in-FoV support-ticks displayed WITHOUT warning (LIVE, OOF-retained or pending; incl. FF) (% of all in-FoV)",
+    "UNW_loss": "subset of UNW_all in which the lossless counterfactual is fresh: the link withheld a confirmation and the display does not say so",
+    "WARN_F": "in-FoV support-ticks displayed with a warning (% of all in-FoV)",
+    "NUIS_F": "nuisance warnings: in-FoV warning that the same policy also raises on a perfect link (detector-caused) (% of all in-FoV)",
+    "JUST_F": "loss-justified warnings: in-FoV warning absent in the lossless counterfactual (% of all in-FoV)",
+    "OOFA": "out-of-FoV alarm: support outside the true frustum displayed with an in-frustum warning (% of out-of-FoV support-ticks)",
+    "DEL": "deletion of a real support after discovery (% of all support-ticks within 215 m)",
+    "DEL_F": "deletion while inside the true frustum (% of in-FoV support-ticks)",
+    "DEL_O": "deletion while outside the true frustum (% of out-of-FoV support-ticks)",
+    "UNDISC": "support-ticks of supports not (yet) discovered (% of all support-ticks within 215 m; detector/link, not policy)",
+    "AOII": "AoII-type share of support-ticks in an unambiguously incorrect presentation: FF or UNW_loss or OOF alarm or deletion",
+    "ep_n": "stale in-FoV episodes (onset = first tick with delivered age > tau_ref while the support is in the true FoV)",
+    "ep_warned_pct": "% of episodes in which the policy raised a warning before the episode ended",
+    "TTW_mean_s": "mean time from episode onset to the first warning (warned episodes)",
+    "ep_loss_n": "episodes whose onset is loss-caused (lossless counterfactual still fresh at onset)",
+    "ep_loss_warned_pct": "% of loss-caused episodes warned before they ended",
+    "TTW_loss_mean_s": "mean time to warning in loss-caused episodes (warned episodes)"
+  }
+}

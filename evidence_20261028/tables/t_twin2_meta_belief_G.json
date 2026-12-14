@@ -1,0 +1,64 @@
+{
+  "script": "s78_twinG_timeline.py",
+  "agent": "T3",
+  "feed": "dense_G (s73)",
+  "lambda_base": {
+    "LIVE": 0.08,
+    "OOF": 0.017,
+    "IFU": 0.37
+  },
+  "kappa": 0.1,
+  "r_max": 4.5,
+  "v_ifu": 0.55,
+  "calibration": {
+    "label": "Ccal",
+    "p": 0.057905427650189634,
+    "TB": 2.3919127990828937,
+    "name": "trace-calibrated (pooled airborne SMM)",
+    "p_ci95": [
+      0.02943903899298727,
+      0.10333544653474608
+    ],
+    "T_B_ci95": [
+      1.1222604190613894,
+      4.308869380063769
+    ],
+    "source": "tables/t_channel_calibration.json sha256=a468855fd60744dc4bd614ef98f74756ae8a95b59924222eab0c9991664f65ab",
+    "stress": {
+      "label": "Cstress",
+      "p": 0.2463453625980673,
+      "TB": 3.961379719127874,
+      "p_ci95": [
+        0.10671444548019438,
+        0.4396169595640981
+      ],
+      "T_B_ci95": [
+        1.2718084322096077,
+        9.588251011525161
+      ],
+      "name": "measured stress: M_20_1 trajectory window (SMM)"
+    }
+  },
+  "seed_Ccal": 85093,
+  "selected": {
+    "r": 0,
+    "fi": 3,
+    "fid": "M_1_LiDAR+RGB",
+    "j": 0,
+    "pid": "T_B1",
+    "ka": 886,
+    "kb": 990,
+    "rule": "main (a)+(b) within 40 s"
+  },
+  "t_a_s": 183.544181,
+  "t_b_s": 205.006107,
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "date": "2026-10-28 20:21:15"
+  },
+  "runtime_s": 30.4
+}

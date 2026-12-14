@@ -1,0 +1,8 @@
+flight_id,support,A_in_view_reentry,B_in_view_rest_of_pass,C_new_view,D_no_later_view
+M_1_LiDAR+RGB,T_B1,5,2,5,13
+M_1_LiDAR+RGB,T_B2,2,5,28,0
+M_1_LiDAR+RGB,T_B3,2,2,3,24
+M_20_1R,P9,0,0,0,31
+M_20_1RR,P2,0,17,0,9
+M_20_1RR,P3,0,1,0,25
+M_20_1RR,P4,0,0,0,26

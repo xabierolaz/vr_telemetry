@@ -1,0 +1,38 @@
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Video vs.\ twin under one shared channel realisation per rollout (physical-time Gilbert--Elliott, $p=0.0579$, $T_B=2.39$\,s, 500\,kbps target), 50 Monte Carlo rollouts per clip, mean [95\,\% CI]. Task: video = YOLOE-26s-seg hit (IoU$\ge$0.25) on the displayed picture, counted only if the picture is $\le\tau_s=1$\,s old; twin = an in-frustum support shown LIVE. Stale display: video = displayed picture older than $\tau_s$; twin = no in-frustum support confirmed in the last $\tau_s$. Stale without cue: share of instants showing stale information with no staleness indication. Headline condition Ccal (pooled airborne fit): $(p,T_B)$ calibrated by agent C (s62, simulated method of moments) on outages of the C2 MAVLink uplink observed at $\approx$1\,s resolution (\texttt{t\_channel\_calibration.json}); not a per-packet trace of the video link. Twin feed: onboard detections with the perception chain of Section~X (ground-truth-free synchronisation, flight-held-out mount, no geofence, reprojection identity, $\tau=3^\circ$); its 5\,Hz datagrams and 20\,Hz pose packets are placed on the same physical clock as the video frames.}
+\label{tab:video-degradation-G}
+\begin{tabular}{llrlllll}
+\toprule
+Clip & Stream & Lossless task (\%) & Task under loss (\%) & Frozen (\%) & PSNR-Y$<$30\,dB (\%) & Stale display (\%) & Stale without cue (\%) \\
+\midrule
+A1 & H.264 (GOP 1 s) & 54.5 & 51.7 [50.2, 53.3] & 6.5 [3.5, 9.5] & 7.7 [4.4, 11.0] & 3.9 [1.5, 6.2] & 3.9 [1.5, 6.2] \\
+A1 & H.265 (GOP 1 s) & 75.0 & 70.2 [67.9, 72.6] & 7.7 [4.4, 11.1] & 7.8 [4.4, 11.2] & 4.9 [2.3, 7.6] & 4.9 [2.3, 7.6] \\
+A1 & H.264 intra-refresh & 37.5 & 34.9 [33.2, 36.6] & 6.9 [3.8, 10.0] & 9.1 [5.4, 12.9] & 4.3 [1.9, 6.8] & 4.3 [1.9, 6.8] \\
+A1 & H.264 + RS-FEC & 30.4 & 28.6 [27.4, 29.7] & 6.5 [3.5, 9.5] & 7.8 [4.4, 11.2] & 4.1 [1.7, 6.5] & 4.1 [1.7, 6.5] \\
+A1 & Twin, contract (R=1, real detector, dense_G) & 53.6 & 51.1 [49.4, 52.7] & -- & -- & 32.7 [31.2, 34.2] & 0.0 [0.0, 0.0] (design 0) \\
+A1 & Twin, hold-last (same feed) & -- & -- & -- & -- & 32.7 [31.2, 34.2] & 32.7 [31.2, 34.2]  \\
+\midrule
+A2 & H.264 (GOP 1 s) & 3.3 & 3.3 [3.1, 3.4] & 6.4 [3.1, 9.7] & 7.3 [3.7, 10.9] & 4.2 [1.7, 6.7] & 4.2 [1.7, 6.7] \\
+A2 & H.265 (GOP 1 s) & 36.7 & 36.2 [35.7, 36.7] & 7.3 [3.7, 10.9] & 7.3 [3.7, 11.0] & 4.9 [2.0, 7.8] & 4.9 [2.0, 7.8] \\
+A2 & H.264 intra-refresh & 10.0 & 9.8 [9.4, 10.2] & 6.6 [3.1, 10.0] & 8.4 [4.3, 12.4] & 4.3 [1.7, 7.0] & 4.3 [1.7, 7.0] \\
+A2 & H.264 + RS-FEC & 3.3 & 3.3 [3.1, 3.4] & 6.4 [3.1, 9.6] & 7.3 [3.7, 10.9] & 4.3 [1.8, 6.9] & 4.3 [1.8, 6.9] \\
+A2 & Twin, contract (R=1, real detector, dense_G) & 33.3 & 32.8 [31.7, 33.9] & -- & -- & 81.8 [81.1, 82.5] & 0.0 [0.0, 0.0] (design 0) \\
+A2 & Twin, hold-last (same feed) & -- & -- & -- & -- & 81.8 [81.1, 82.5] & 81.8 [81.1, 82.5]  \\
+\midrule
+A3 & H.264 (GOP 1 s) & 0.0 & 0.0 [0.0, 0.0] & 4.6 [2.2, 7.0] & 5.5 [2.7, 8.3] & 2.7 [1.0, 4.4] & 2.7 [1.0, 4.4] \\
+A3 & H.265 (GOP 1 s) & 14.3 & 13.4 [12.5, 14.4] & 5.5 [2.7, 8.3] & 5.5 [2.8, 8.3] & 3.3 [1.3, 5.4] & 3.3 [1.3, 5.4] \\
+A3 & H.264 intra-refresh & 0.0 & 0.0 [0.0, 0.0] & 4.7 [2.3, 7.1] & 6.9 [3.5, 10.3] & 2.7 [1.0, 4.5] & 2.7 [1.0, 4.5] \\
+A3 & H.264 + RS-FEC & 0.0 & 0.0 [0.0, 0.0] & 4.6 [2.2, 7.0] & 5.5 [2.7, 8.2] & 2.8 [1.0, 4.6] & 2.8 [1.0, 4.6] \\
+A3 & Twin, contract (R=1, real detector, dense_G) & 85.7 & 80.6 [74.7, 86.4] & -- & -- & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] (design 0) \\
+A3 & Twin, hold-last (same feed) & -- & -- & -- & -- & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0]  \\
+\midrule
+B1 & H.264 (GOP 1 s) & 79.0 & 75.9 [72.9, 78.8] & 5.2 [1.6, 8.8] & 5.8 [1.9, 9.7] & 3.1 [0.2, 6.1] & 3.1 [0.2, 6.1] \\
+B1 & H.265 (GOP 1 s) & 94.7 & 90.9 [87.6, 94.3] & 6.1 [2.1, 10.0] & 6.0 [2.1, 10.0] & 3.8 [0.5, 7.1] & 3.8 [0.5, 7.1] \\
+B1 & H.264 intra-refresh & 66.8 & 64.1 [61.5, 66.7] & 5.5 [1.8, 9.3] & 6.3 [2.2, 10.5] & 3.4 [0.4, 6.5] & 3.4 [0.4, 6.5] \\
+B1 & H.264 + RS-FEC & 65.8 & 63.5 [61.3, 65.7] & 5.2 [1.6, 8.8] & 5.8 [1.9, 9.6] & 3.3 [0.3, 6.2] & 3.3 [0.3, 6.2] \\
+B1 & Twin, contract (R=1, real detector, dense_G) & 34.2 & 32.8 [31.8, 33.9] & -- & -- & 64.5 [63.4, 65.7] & 0.0 [0.0, 0.0] (design 0) \\
+B1 & Twin, hold-last (same feed) & -- & -- & -- & -- & 64.5 [63.4, 65.7] & 64.5 [63.4, 65.7]  \\
+\bottomrule
+\end{tabular}
+\end{table*}

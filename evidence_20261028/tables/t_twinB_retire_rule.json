@@ -1,0 +1,2072 @@
+{
+  "rule": "(fixed here before the script was first run; not tuned afterwards)\n  * Units: the DISCOVERED passes, i.e. (flight, surveyed support) pairs with at least one blind track assigned to the\n    support by the fixed lossless scoring of s83 (Hungarian track or duplicate). Discovery time t_disc = time of the first\n    on-board detection of any of those tracks (channel-independent). Flight window end t_end = last tick of the flight.\n  * Eligible units: t_end - 10 s >= t_disc + 5 s (so that the retirement leaves >= 5 s before and >= 10 s after).\n  * Rollout r (r = 0..49) uses its own generator numpy.random.default_rng(850000 + r):\n      1. k = ceil(n_eligible / 2) units are drawn uniformly without replacement (rng.choice on the eligible list ordered\n         by flight order and corridor support order), then sorted in that same order;\n      2. for each drawn unit, in that order, t_ret = rng.uniform(t_disc + 5, t_end - 10).\n    The same retirements are used for every policy and every link condition (common random numbers).\n  * From t_ret on (ticks with t >= t_ret) the detector no longer sees the support: every detection of the tracks\n    assigned to it (Hungarian track and duplicates) is removed from the stream sent by the aircraft, and the ground\n    truth is 'absent'. Nothing else changes (the other detections, the tracks' online positions up to t_ret, the clock).\n  * Channel: the s84 realisations (same seeds and clock) for C0 (50 lossless rollouts), Ccal and Ctrace_shift; each\n    rollout also gets its lossless counterfactual with the same retirements (for UNW_loss / NUIS).",
+  "seed_rollout_r": "850000 + r",
+  "units": [
+    {
+      "fi": 0,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.523583,
+      "t_end": 69.170241,
+      "eligible": true
+    },
+    {
+      "fi": 0,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369038,
+      "t_end": 69.170241,
+      "eligible": true
+    },
+    {
+      "fi": 0,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265101,
+      "t_end": 69.170241,
+      "eligible": true
+    },
+    {
+      "fi": 1,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.3229,
+      "t_end": 65.181888,
+      "eligible": true
+    },
+    {
+      "fi": 3,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544181,
+      "t_end": 297.457481,
+      "eligible": true
+    },
+    {
+      "fi": 3,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.48329,
+      "t_end": 297.457481,
+      "eligible": true
+    },
+    {
+      "fi": 3,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.628932,
+      "t_end": 297.457481,
+      "eligible": true
+    }
+  ],
+  "k_per_rollout": 4,
+  "events": [
+    {
+      "r": 0,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 53.372
+    },
+    {
+      "r": 0,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 53.929
+    },
+    {
+      "r": 0,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 264.96
+    },
+    {
+      "r": 0,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 97.061
+    },
+    {
+      "r": 1,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 39.315
+    },
+    {
+      "r": 1,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 47.967
+    },
+    {
+      "r": 1,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 158.393
+    },
+    {
+      "r": 1,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 188.159
+    },
+    {
+      "r": 2,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 30.187
+    },
+    {
+      "r": 2,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 43.769
+    },
+    {
+      "r": 2,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 49.908
+    },
+    {
+      "r": 2,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 242.889
+    },
+    {
+      "r": 3,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 28.508
+    },
+    {
+      "r": 3,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 27.715
+    },
+    {
+      "r": 3,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 45.138
+    },
+    {
+      "r": 3,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 92.165
+    },
+    {
+      "r": 4,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 27.62
+    },
+    {
+      "r": 4,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 45.775
+    },
+    {
+      "r": 4,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 216.301
+    },
+    {
+      "r": 4,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 281.825
+    },
+    {
+      "r": 5,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 25.979
+    },
+    {
+      "r": 5,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 47.54
+    },
+    {
+      "r": 5,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 173.271
+    },
+    {
+      "r": 5,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 168.799
+    },
+    {
+      "r": 6,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 53.059
+    },
+    {
+      "r": 6,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 262.027
+    },
+    {
+      "r": 6,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 180.63
+    },
+    {
+      "r": 6,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 278.577
+    },
+    {
+      "r": 7,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 33.292
+    },
+    {
+      "r": 7,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 38.845
+    },
+    {
+      "r": 7,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 167.268
+    },
+    {
+      "r": 7,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 265.929
+    },
+    {
+      "r": 8,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 38.783
+    },
+    {
+      "r": 8,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 50.276
+    },
+    {
+      "r": 8,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 78.938
+    },
+    {
+      "r": 8,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 241.937
+    },
+    {
+      "r": 9,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 26.886
+    },
+    {
+      "r": 9,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 42.9
+    },
+    {
+      "r": 9,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 24.217
+    },
+    {
+      "r": 9,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 101.735
+    },
+    {
+      "r": 10,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 48.509
+    },
+    {
+      "r": 10,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 11.458
+    },
+    {
+      "r": 10,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 192.233
+    },
+    {
+      "r": 10,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 198.091
+    },
+    {
+      "r": 11,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 48.853
+    },
+    {
+      "r": 11,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 49.563
+    },
+    {
+      "r": 11,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 189.292
+    },
+    {
+      "r": 11,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 115.684
+    },
+    {
+      "r": 12,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 43.229
+    },
+    {
+      "r": 12,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 34.443
+    },
+    {
+      "r": 12,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 50.734
+    },
+    {
+      "r": 12,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 91.487
+    },
+    {
+      "r": 13,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 52.837
+    },
+    {
+      "r": 13,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 52.54
+    },
+    {
+      "r": 13,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 32.755
+    },
+    {
+      "r": 13,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 54.959
+    },
+    {
+      "r": 14,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 58.624
+    },
+    {
+      "r": 14,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 51.821
+    },
+    {
+      "r": 14,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 47.635
+    },
+    {
+      "r": 14,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 214.399
+    },
+    {
+      "r": 15,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 36.353
+    },
+    {
+      "r": 15,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 57.556
+    },
+    {
+      "r": 15,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 236.309
+    },
+    {
+      "r": 15,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 169.381
+    },
+    {
+      "r": 16,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 41.229
+    },
+    {
+      "r": 16,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 25.579
+    },
+    {
+      "r": 16,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 107.083
+    },
+    {
+      "r": 16,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 86.234
+    },
+    {
+      "r": 17,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 29.961
+    },
+    {
+      "r": 17,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 27.803
+    },
+    {
+      "r": 17,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 55.02
+    },
+    {
+      "r": 17,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 150.16
+    },
+    {
+      "r": 18,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 32.237
+    },
+    {
+      "r": 18,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 53.771
+    },
+    {
+      "r": 18,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 235.036
+    },
+    {
+      "r": 18,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 267.022
+    },
+    {
+      "r": 19,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 54.227
+    },
+    {
+      "r": 19,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 202.689
+    },
+    {
+      "r": 19,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 154.034
+    },
+    {
+      "r": 19,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 219.505
+    },
+    {
+      "r": 20,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 22.454
+    },
+    {
+      "r": 20,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 30.536
+    },
+    {
+      "r": 20,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 48.842
+    },
+    {
+      "r": 20,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 275.466
+    },
+    {
+      "r": 21,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 25.2
+    },
+    {
+      "r": 21,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 48.387
+    },
+    {
+      "r": 21,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 242.133
+    },
+    {
+      "r": 21,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 174.632
+    },
+    {
+      "r": 22,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 43.696
+    },
+    {
+      "r": 22,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 31.453
+    },
+    {
+      "r": 22,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 254.123
+    },
+    {
+      "r": 22,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 276.234
+    },
+    {
+      "r": 23,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 11.278
+    },
+    {
+      "r": 23,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 53.523
+    },
+    {
+      "r": 23,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 168.848
+    },
+    {
+      "r": 23,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 71.533
+    },
+    {
+      "r": 24,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 20.943
+    },
+    {
+      "r": 24,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 28.587
+    },
+    {
+      "r": 24,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 46.3
+    },
+    {
+      "r": 24,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 165.347
+    },
+    {
+      "r": 25,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 58.128
+    },
+    {
+      "r": 25,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 26.196
+    },
+    {
+      "r": 25,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 284.306
+    },
+    {
+      "r": 25,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 273.388
+    },
+    {
+      "r": 26,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 44.981
+    },
+    {
+      "r": 26,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 49.764
+    },
+    {
+      "r": 26,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 203.494
+    },
+    {
+      "r": 26,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 54.368
+    },
+    {
+      "r": 27,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 53.933
+    },
+    {
+      "r": 27,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 50.502
+    },
+    {
+      "r": 27,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 227.885
+    },
+    {
+      "r": 27,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 167.506
+    },
+    {
+      "r": 28,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 28.219
+    },
+    {
+      "r": 28,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 41.295
+    },
+    {
+      "r": 28,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 164.512
+    },
+    {
+      "r": 28,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 168.617
+    },
+    {
+      "r": 29,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 24.564
+    },
+    {
+      "r": 29,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 47.073
+    },
+    {
+      "r": 29,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 235.162
+    },
+    {
+      "r": 29,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 202.28
+    },
+    {
+      "r": 30,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 30.741
+    },
+    {
+      "r": 30,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 52.812
+    },
+    {
+      "r": 30,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 51.333
+    },
+    {
+      "r": 30,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 141.482
+    },
+    {
+      "r": 31,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 36.982
+    },
+    {
+      "r": 31,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 58.361
+    },
+    {
+      "r": 31,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 284.693
+    },
+    {
+      "r": 31,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 185.537
+    },
+    {
+      "r": 32,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 27.405
+    },
+    {
+      "r": 32,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 21.761
+    },
+    {
+      "r": 32,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 276.447
+    },
+    {
+      "r": 32,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 222.926
+    },
+    {
+      "r": 33,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 45.682
+    },
+    {
+      "r": 33,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 260.733
+    },
+    {
+      "r": 33,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 274.758
+    },
+    {
+      "r": 33,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 166.935
+    },
+    {
+      "r": 34,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 24.896
+    },
+    {
+      "r": 34,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 35.823
+    },
+    {
+      "r": 34,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 50.361
+    },
+    {
+      "r": 34,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 81.966
+    },
+    {
+      "r": 35,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 40.915
+    },
+    {
+      "r": 35,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 48.31
+    },
+    {
+      "r": 35,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 227.691
+    },
+    {
+      "r": 35,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 264.999
+    },
+    {
+      "r": 36,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 38.915
+    },
+    {
+      "r": 36,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 20.493
+    },
+    {
+      "r": 36,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 280.097
+    },
+    {
+      "r": 36,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 75.643
+    },
+    {
+      "r": 37,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 25.709
+    },
+    {
+      "r": 37,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 215.225
+    },
+    {
+      "r": 37,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 64.845
+    },
+    {
+      "r": 37,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 251.772
+    },
+    {
+      "r": 38,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 36.777
+    },
+    {
+      "r": 38,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 35.103
+    },
+    {
+      "r": 38,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 53.138
+    },
+    {
+      "r": 38,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 197.166
+    },
+    {
+      "r": 39,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 47.461
+    },
+    {
+      "r": 39,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 40.214
+    },
+    {
+      "r": 39,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 15.061
+    },
+    {
+      "r": 39,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 49.732
+    },
+    {
+      "r": 40,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 31.094
+    },
+    {
+      "r": 40,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 36.014
+    },
+    {
+      "r": 40,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 197.859
+    },
+    {
+      "r": 40,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 134.296
+    },
+    {
+      "r": 41,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 40.09
+    },
+    {
+      "r": 41,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 25.61
+    },
+    {
+      "r": 41,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 58.23
+    },
+    {
+      "r": 41,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 213.46
+    },
+    {
+      "r": 42,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 28.943
+    },
+    {
+      "r": 42,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 32.902
+    },
+    {
+      "r": 42,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 51.289
+    },
+    {
+      "r": 42,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 44.573
+    },
+    {
+      "r": 43,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 49.731
+    },
+    {
+      "r": 43,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 32.511
+    },
+    {
+      "r": 43,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 268.024
+    },
+    {
+      "r": 43,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 213.874
+    },
+    {
+      "r": 44,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 50.376
+    },
+    {
+      "r": 44,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 52.548
+    },
+    {
+      "r": 44,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 125.775
+    },
+    {
+      "r": 44,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 286.721
+    },
+    {
+      "r": 45,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 33.437
+    },
+    {
+      "r": 45,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 13.824
+    },
+    {
+      "r": 45,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 54.976
+    },
+    {
+      "r": 45,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 215.943
+    },
+    {
+      "r": 46,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 46.488
+    },
+    {
+      "r": 46,
+      "fid": "M_20_1RR",
+      "k": 3,
+      "pid": "P3",
+      "t_disc": 13.369,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 30.379
+    },
+    {
+      "r": 46,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 112.353
+    },
+    {
+      "r": 46,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 286.768
+    },
+    {
+      "r": 47,
+      "fid": "M_20_1RR",
+      "k": 6,
+      "pid": "P4",
+      "t_disc": 1.265,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 51.904
+    },
+    {
+      "r": 47,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 254.603
+    },
+    {
+      "r": 47,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 118.661
+    },
+    {
+      "r": 47,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 231.578
+    },
+    {
+      "r": 48,
+      "fid": "M_20_1RR",
+      "k": 1,
+      "pid": "P2",
+      "t_disc": 19.524,
+      "t_end": 69.17,
+      "eligible": true,
+      "t_ret": 28.383
+    },
+    {
+      "r": 48,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 46.972
+    },
+    {
+      "r": 48,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 270.46
+    },
+    {
+      "r": 48,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 253.42
+    },
+    {
+      "r": 49,
+      "fid": "M_20_1R",
+      "k": 9,
+      "pid": "P9",
+      "t_disc": 39.323,
+      "t_end": 65.182,
+      "eligible": true,
+      "t_ret": 50.058
+    },
+    {
+      "r": 49,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 0,
+      "pid": "T_B1",
+      "t_disc": 183.544,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 270.032
+    },
+    {
+      "r": 49,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 1,
+      "pid": "T_B2",
+      "t_disc": 6.483,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 160.297
+    },
+    {
+      "r": 49,
+      "fid": "M_1_LiDAR+RGB",
+      "k": 2,
+      "pid": "T_B3",
+      "t_disc": 43.629,
+      "t_end": 297.457,
+      "eligible": true,
+      "t_ret": 53.625
+    }
+  ]
+}

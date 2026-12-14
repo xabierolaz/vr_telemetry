@@ -1,0 +1,5 @@
+source,p_loss,T_B_s,statistic,n_emp,ks_D_vs_allpool,ks_p_asym_vs_allpool,ad_stat_vs_allpool,ad_p_asym_capped_vs_allpool,n_ref,ks_D,ks_p_asym,ks_p_mc,ad_stat,ad_p_asym_capped,ad_p_mc,mc_reps
+"C2 uplink (agent C, s63 pooled params)",0.0579054,2.39191,lost_time,20,0.258379,0.115031,2.71348,0.0252336,790,0.240506,0.177889,0.204348,2.33655,0.0356435,0.0195652,460
+"C2 uplink (agent C, s63 pooled params)",0.0579054,2.39191,span,20,0.18022,0.479741,-0.0339775,0.25,790,0.186709,0.451313,0.452174,0.161493,0.25,0.276087,460
+"C2 uplink (agent C, s63 pooled params)",0.0579054,2.39191,good_run,11,0.434129,0.0214443,2.49455,0.0308198,269,0.401487,0.0477091,0.263617,1.77454,0.060229,0.0653595,459
+"C2 uplink (agent C, s63 pooled params)",0.0579054,2.39191,loss_frac_interval,1006,0.00619085,1,-0.779251,0.25,40240,0.0069334,1,0.756522,-0.541648,0.25,0.71087,460

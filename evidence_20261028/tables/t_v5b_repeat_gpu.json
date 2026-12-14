@@ -1,0 +1,9 @@
+{
+ "pictures_compared": 1339,
+ "pictures_same_model_set": 1338,
+ "pictures_box_diff_gt_1px": 0,
+ "max_box_diff_px": 0.52154541015625,
+ "max_conf_diff": 0.025969326496124268,
+ "twin_rows_identical": true,
+ "v4_check6_twin_ticks": "1548 ticks of 16 clips, 0 set discrepancies, max diff 0.09 px or conf (t_v4_matched_checks.json)"
+}

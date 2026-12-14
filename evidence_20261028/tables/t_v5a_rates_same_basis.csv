@@ -1,0 +1,58 @@
+arm,pose,headers,pose_kbps,other_kbps_mission,other_kbps_active,total_mission,total_active,payload_kbps,pkts_per_s
+gemelo,JSON (registrado),sin cabeceras,34.332,4.55,23.011,38.881,57.343,,
+gemelo,JSON (registrado),IPv4/UDP 28 B,38.679,4.771,24.131,43.45,62.81,,
+gemelo,JSON (registrado),IPv4/UDP/RTP 40 B,40.542,4.866,24.611,45.408,65.153,,
+gemelo,binario mínimo (24 B),sin cabeceras,3.726,4.55,23.011,8.276,26.737,,
+gemelo,binario mínimo (24 B),IPv4/UDP 28 B,8.073,4.771,24.131,12.844,32.204,,
+gemelo,binario mínimo (24 B),IPv4/UDP/RTP 40 B,9.936,4.866,24.611,14.802,34.547,,
+gemelo,binario completo (44 B),sin cabeceras,6.831,4.55,23.011,11.381,29.842,,
+gemelo,binario completo (44 B),IPv4/UDP 28 B,11.178,4.771,24.131,15.95,35.309,,
+gemelo,binario completo (44 B),IPv4/UDP/RTP 40 B,13.042,4.866,24.611,17.908,37.652,,
+vídeo h264_1000,"sin pose (datagramas 19,4 Hz)",sin cabeceras,0.0,1043.736,1043.736,1043.736,1043.736,1043.736,173.158
+vídeo h264_1000,"sin pose (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,0.0,1099.147,1099.147,1099.147,1099.147,1043.736,173.158
+vídeo h264_1000,"JSON (registrado) (datagramas 19,4 Hz)",sin cabeceras,34.332,1043.736,1043.736,1078.068,1078.068,1043.736,173.158
+vídeo h264_1000,"JSON (registrado) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,38.679,1099.147,1099.147,1137.826,1137.826,1043.736,173.158
+vídeo h264_1000,"JSON (registrado) (SEI en banda, 30 Hz)",RTP 40 B/paquete,53.071,1099.147,1099.147,1152.218,1152.218,1043.736,173.158
+vídeo h264_1000,"binario mínimo (24 B) (datagramas 19,4 Hz)",sin cabeceras,3.726,1043.736,1043.736,1047.463,1047.463,1043.736,173.158
+vídeo h264_1000,"binario mínimo (24 B) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,8.073,1099.147,1099.147,1107.22,1107.22,1043.736,173.158
+vídeo h264_1000,"binario mínimo (24 B) (SEI en banda, 30 Hz)",RTP 40 B/paquete,5.76,1099.147,1099.147,1104.907,1104.907,1043.736,173.158
+vídeo h264_250,"sin pose (datagramas 19,4 Hz)",sin cabeceras,0.0,259.818,259.818,259.818,259.818,259.818,124.504
+vídeo h264_250,"sin pose (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,0.0,299.659,299.659,299.659,299.659,259.818,124.504
+vídeo h264_250,"JSON (registrado) (datagramas 19,4 Hz)",sin cabeceras,34.332,259.818,259.818,294.149,294.149,259.818,124.504
+vídeo h264_250,"JSON (registrado) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,38.679,299.659,299.659,338.338,338.338,259.818,124.504
+vídeo h264_250,"JSON (registrado) (SEI en banda, 30 Hz)",RTP 40 B/paquete,53.071,299.659,299.659,352.73,352.73,259.818,124.504
+vídeo h264_250,"binario mínimo (24 B) (datagramas 19,4 Hz)",sin cabeceras,3.726,259.818,259.818,263.544,263.544,259.818,124.504
+vídeo h264_250,"binario mínimo (24 B) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,8.073,299.659,299.659,307.732,307.732,259.818,124.504
+vídeo h264_250,"binario mínimo (24 B) (SEI en banda, 30 Hz)",RTP 40 B/paquete,5.76,299.659,299.659,305.419,305.419,259.818,124.504
+vídeo h264_500,"sin pose (datagramas 19,4 Hz)",sin cabeceras,0.0,521.348,521.348,521.348,521.348,521.348,136.179
+vídeo h264_500,"sin pose (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,0.0,564.925,564.925,564.925,564.925,521.348,136.179
+vídeo h264_500,"JSON (registrado) (datagramas 19,4 Hz)",sin cabeceras,34.332,521.348,521.348,555.68,555.68,521.348,136.179
+vídeo h264_500,"JSON (registrado) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,38.679,564.925,564.925,603.604,603.604,521.348,136.179
+vídeo h264_500,"JSON (registrado) (SEI en banda, 30 Hz)",RTP 40 B/paquete,53.071,564.925,564.925,617.997,617.997,521.348,136.179
+vídeo h264_500,"binario mínimo (24 B) (datagramas 19,4 Hz)",sin cabeceras,3.726,521.348,521.348,525.074,525.074,521.348,136.179
+vídeo h264_500,"binario mínimo (24 B) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,8.073,564.925,564.925,572.999,572.999,521.348,136.179
+vídeo h264_500,"binario mínimo (24 B) (SEI en banda, 30 Hz)",RTP 40 B/paquete,5.76,564.925,564.925,570.685,570.685,521.348,136.179
+vídeo h265_1000,"sin pose (datagramas 19,4 Hz)",sin cabeceras,0.0,1042.877,1042.877,1042.877,1042.877,1042.877,178.275
+vídeo h265_1000,"sin pose (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,0.0,1099.925,1099.925,1099.925,1099.925,1042.877,178.275
+vídeo h265_1000,"JSON (registrado) (datagramas 19,4 Hz)",sin cabeceras,34.332,1042.877,1042.877,1077.209,1077.209,1042.877,178.275
+vídeo h265_1000,"JSON (registrado) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,38.679,1099.925,1099.925,1138.604,1138.604,1042.877,178.275
+vídeo h265_1000,"JSON (registrado) (SEI en banda, 30 Hz)",RTP 40 B/paquete,53.071,1099.925,1099.925,1152.997,1152.997,1042.877,178.275
+vídeo h265_1000,"binario mínimo (24 B) (datagramas 19,4 Hz)",sin cabeceras,3.726,1042.877,1042.877,1046.604,1046.604,1042.877,178.275
+vídeo h265_1000,"binario mínimo (24 B) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,8.073,1099.925,1099.925,1107.999,1107.999,1042.877,178.275
+vídeo h265_1000,"binario mínimo (24 B) (SEI en banda, 30 Hz)",RTP 40 B/paquete,5.76,1099.925,1099.925,1105.685,1105.685,1042.877,178.275
+vídeo h265_250,"sin pose (datagramas 19,4 Hz)",sin cabeceras,0.0,276.612,276.612,276.612,276.612,276.612,130.062
+vídeo h265_250,"sin pose (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,0.0,318.232,318.232,318.232,318.232,276.612,130.062
+vídeo h265_250,"JSON (registrado) (datagramas 19,4 Hz)",sin cabeceras,34.332,276.612,276.612,310.944,310.944,276.612,130.062
+vídeo h265_250,"JSON (registrado) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,38.679,318.232,318.232,356.911,356.911,276.612,130.062
+vídeo h265_250,"JSON (registrado) (SEI en banda, 30 Hz)",RTP 40 B/paquete,53.071,318.232,318.232,371.304,371.304,276.612,130.062
+vídeo h265_250,"binario mínimo (24 B) (datagramas 19,4 Hz)",sin cabeceras,3.726,276.612,276.612,280.339,280.339,276.612,130.062
+vídeo h265_250,"binario mínimo (24 B) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,8.073,318.232,318.232,326.306,326.306,276.612,130.062
+vídeo h265_250,"binario mínimo (24 B) (SEI en banda, 30 Hz)",RTP 40 B/paquete,5.76,318.232,318.232,323.992,323.992,276.612,130.062
+vídeo h265_500,"sin pose (datagramas 19,4 Hz)",sin cabeceras,0.0,531.916,531.916,531.916,531.916,531.916,143.983
+vídeo h265_500,"sin pose (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,0.0,577.99,577.99,577.99,577.99,531.916,143.983
+vídeo h265_500,"JSON (registrado) (datagramas 19,4 Hz)",sin cabeceras,34.332,531.916,531.916,566.248,566.248,531.916,143.983
+vídeo h265_500,"JSON (registrado) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,38.679,577.99,577.99,616.669,616.669,531.916,143.983
+vídeo h265_500,"JSON (registrado) (SEI en banda, 30 Hz)",RTP 40 B/paquete,53.071,577.99,577.99,631.062,631.062,531.916,143.983
+vídeo h265_500,"binario mínimo (24 B) (datagramas 19,4 Hz)",sin cabeceras,3.726,531.916,531.916,535.642,535.642,531.916,143.983
+vídeo h265_500,"binario mínimo (24 B) (datagramas 19,4 Hz)",RTP 40 B/paquete; pose IPv4/UDP 28 B,8.073,577.99,577.99,586.064,586.064,531.916,143.983
+vídeo h265_500,"binario mínimo (24 B) (SEI en banda, 30 Hz)",RTP 40 B/paquete,5.76,577.99,577.99,583.75,583.75,531.916,143.983

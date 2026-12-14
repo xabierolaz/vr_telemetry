@@ -1,0 +1,109 @@
+{
+ "n_runs_lhs": 192,
+ "factors": [
+  "dtA",
+  "dtB",
+  "hB",
+  "dz",
+  "dref",
+  "dgs",
+  "fov",
+  "pitch",
+  "rid",
+  "rsc",
+  "gwarn"
+ ],
+ "ranges": {
+  "dtA": [
+   0.0,
+   1.0
+  ],
+  "dtB": [
+   -62.0,
+   70.0
+  ],
+  "hB": [
+   26.0,
+   45.0
+  ],
+  "dz": [
+   -5.0,
+   5.0
+  ],
+  "dref": [
+   0.0,
+   4.0
+  ],
+  "dgs": [
+   0.0,
+   8.0
+  ],
+  "fov": [
+   73.14999999999999,
+   80.85000000000001
+  ],
+  "pitch": [
+   -2.0,
+   2.0
+  ],
+  "rid": [
+   25.0,
+   75.0
+  ],
+  "rsc": [
+   25.0,
+   75.0
+  ],
+  "gwarn": [
+   0.5,
+   0.95
+  ]
+ },
+ "units": {
+  "dtA": "position in the bootstrap CI (0-1)",
+  "dtB": "rows (absolute offset)",
+  "hB": "m",
+  "dz": "m",
+  "dref": "deg",
+  "dgs": "deg",
+  "fov": "deg",
+  "pitch": "deg",
+  "rid": "m",
+  "rsc": "m",
+  "gwarn": "-"
+ },
+ "seed_chosen": 155159,
+ "max_abs_corr_main_effects": 0.03238425959128142,
+ "max_abs_corr_main_plus_2FI_columns": 0.16631593077329215,
+ "candidates": 20,
+ "corridor_A_sync_CI_rows": {
+  "M_20_1RR": [
+   37.0,
+   43.0,
+   38
+  ],
+  "M_20_1R": [
+   30.0,
+   32.0,
+   31
+  ],
+  "M_20_1": [
+   36.95,
+   49.1,
+   40
+  ]
+ },
+ "nominal": {
+  "dtA": null,
+  "dtB": 35.0,
+  "hB": 26.0,
+  "dz": 0.0,
+  "dref": null,
+  "dgs": 4.0,
+  "fov": 77.0,
+  "pitch": 0.0,
+  "rid": 35.0,
+  "rsc": 35.0,
+  "gwarn": 0.5
+ }
+}

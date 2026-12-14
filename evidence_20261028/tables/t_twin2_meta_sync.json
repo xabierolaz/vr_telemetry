@@ -1,0 +1,34 @@
+{
+  "script": "s34_twin2_sync.py",
+  "frustum_disagreement": {
+    "M_20_1RR": {
+      "df_sync_frames": 0,
+      "support_ticks_within_215m": 2180,
+      "frustum_disagreement_pct": 0.0
+    },
+    "M_20_1R": {
+      "df_sync_frames": 30,
+      "support_ticks_within_215m": 1143,
+      "frustum_disagreement_pct": 1.4
+    },
+    "M_20_1": {
+      "df_sync_frames": 0,
+      "support_ticks_within_215m": 746,
+      "frustum_disagreement_pct": 0.0
+    },
+    "M_1_LiDAR+RGB": {
+      "df_sync_frames": 90,
+      "support_ticks_within_215m": 1435,
+      "frustum_disagreement_pct": 8.43
+    }
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "date": "2026-10-28 19:13:03"
+  },
+  "runtime_s": 17.3
+}

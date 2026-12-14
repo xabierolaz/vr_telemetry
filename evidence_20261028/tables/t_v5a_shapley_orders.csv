@@ -1,0 +1,73 @@
+clipset,video,order,factor,removed
+neutral,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",margen,-4.2178
+neutral,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",detector,0.3933
+neutral,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",tasa,0.2787
+neutral,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",identidad,22.2177
+neutral,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",memoria,10.3081
+neutral,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",historia,7.1325
+neutral,h264_500,orden inverso,historia,6.5255
+neutral,h264_500,orden inverso,memoria,9.1504
+neutral,h264_500,orden inverso,identidad,14.8004
+neutral,h264_500,orden inverso,tasa,-1.7762
+neutral,h264_500,orden inverso,detector,7.4921
+neutral,h264_500,orden inverso,margen,-0.0798
+neutral,h264_500,memoria e identidad primero,memoria,9.1504
+neutral,h264_500,memoria e identidad primero,identidad,14.8004
+neutral,h264_500,memoria e identidad primero,historia,6.5255
+neutral,h264_500,memoria e identidad primero,margen,-0.936
+neutral,h264_500,memoria e identidad primero,detector,8.8328
+neutral,h264_500,memoria e identidad primero,tasa,-2.2608
+neutral,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",margen,-3.6165
+neutral,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",detector,1.693
+neutral,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",tasa,0.0294
+neutral,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",identidad,21.0894
+neutral,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",memoria,6.0231
+neutral,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",historia,7.1325
+neutral,h265_500,orden inverso,historia,6.5255
+neutral,h265_500,orden inverso,memoria,8.5283
+neutral,h265_500,orden inverso,identidad,16.6787
+neutral,h265_500,orden inverso,tasa,-0.9656
+neutral,h265_500,orden inverso,detector,1.8821
+neutral,h265_500,orden inverso,margen,-0.2981
+neutral,h265_500,memoria e identidad primero,memoria,8.5283
+neutral,h265_500,memoria e identidad primero,identidad,16.6787
+neutral,h265_500,memoria e identidad primero,historia,6.5255
+neutral,h265_500,memoria e identidad primero,margen,-0.3144
+neutral,h265_500,memoria e identidad primero,detector,1.9117
+neutral,h265_500,memoria e identidad primero,tasa,-0.979
+old,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",margen,-2.0476
+old,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",detector,7.1592
+old,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",tasa,0.5338
+old,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",identidad,25.5899
+old,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",memoria,5.37
+old,h264_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",historia,0.4719
+old,h264_500,orden inverso,historia,0.4411
+old,h264_500,orden inverso,memoria,8.8116
+old,h264_500,orden inverso,identidad,20.1606
+old,h264_500,orden inverso,tasa,-18.97
+old,h264_500,orden inverso,detector,26.137
+old,h264_500,orden inverso,margen,0.4969
+old,h264_500,memoria e identidad primero,memoria,8.8116
+old,h264_500,memoria e identidad primero,identidad,20.1606
+old,h264_500,memoria e identidad primero,historia,0.4411
+old,h264_500,memoria e identidad primero,margen,-0.1001
+old,h264_500,memoria e identidad primero,detector,8.3551
+old,h264_500,memoria e identidad primero,tasa,-0.5911
+old,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",margen,-1.8313
+old,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",detector,4.4811
+old,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",tasa,-0.1329
+old,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",identidad,29.0538
+old,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",memoria,3.6151
+old,h265_500,"orden V4 (margen, detector, tasa, identidad, memoria; gemelo: margen, historia)",historia,0.4719
+old,h265_500,orden inverso,historia,0.4411
+old,h265_500,orden inverso,memoria,5.0942
+old,h265_500,orden inverso,identidad,25.1499
+old,h265_500,orden inverso,tasa,-2.9465
+old,h265_500,orden inverso,detector,7.9058
+old,h265_500,orden inverso,margen,0.0133
+old,h265_500,memoria e identidad primero,memoria,5.0942
+old,h265_500,memoria e identidad primero,identidad,25.1499
+old,h265_500,memoria e identidad primero,historia,0.4411
+old,h265_500,memoria e identidad primero,margen,-0.2255
+old,h265_500,memoria e identidad primero,detector,5.622
+old,h265_500,memoria e identidad primero,tasa,-0.4238

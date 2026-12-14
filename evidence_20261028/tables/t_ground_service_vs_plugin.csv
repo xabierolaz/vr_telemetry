@@ -1,0 +1,17 @@
+scenario,flight_id,render_ticks_x_entities,n_entities,ground_LIVE_pct,ground_OOF_pct,ground_IFU_pct,plugin_LIVE_pct,plugin_OOF_pct,plugin_IFU_pct,plugin_3s_despawn_GONE_pct,state_mismatch_ground_vs_plugin_pct,fov_at_arrival_agrees_with_expected_visible,max_abs_belief_eq5_minus_piecewise,note
+authors_wire_lossless,M_20_1RR,533,2,24.02,75.98,0.0,24.02,0.0,75.98,72.23,75.98,141/141,0.0,
+authors_wire_lossless,M_20_1R,131,1,6.87,93.13,0.0,6.87,0.0,93.13,85.5,93.13,11/17,0.0,
+authors_wire_lossless,M_20_1,,,,,,,,,,,,,no obstacle packets on the wire for this flight
+authors_wire_lossless,M_1_LiDAR+RGB,1914,3,5.75,81.82,12.43,5.75,0.0,94.25,91.64,81.82,101/101,0.591,
+authors_wire_GE_p15_TB1.03s_seed4242,M_20_1RR,533,2,22.33,75.98,1.69,22.33,0.0,77.67,72.23,75.98,116/116,0.0,
+authors_wire_GE_p15_TB1.03s_seed4242,M_20_1R,131,1,6.87,93.13,0.0,6.87,0.0,93.13,85.5,93.13,11/17,0.0,
+authors_wire_GE_p15_TB1.03s_seed4242,M_20_1,,,,,,,,,,,,,no obstacle packets on the wire for this flight
+authors_wire_GE_p15_TB1.03s_seed4242,M_1_LiDAR+RGB,1914,3,5.49,82.03,12.49,5.49,0.0,94.51,91.9,82.03,92/92,0.591,
+dense_detector_wire_lossless,M_20_1RR,1463,5,11.69,79.9,8.41,11.69,0.0,88.31,84.21,79.9,129/130,0.651,
+dense_detector_wire_lossless,M_20_1R,130,1,6.15,93.85,0.0,6.15,0.0,93.85,86.15,93.85,4/4,0.0,
+dense_detector_wire_lossless,M_20_1,,,,,,,,,,,,,no obstacle packets on the wire for this flight
+dense_detector_wire_lossless,M_1_LiDAR+RGB,3344,3,14.77,80.35,4.87,14.77,0.0,85.23,81.31,80.35,351/352,0.677,
+dense_detector_wire_GE_p15_TB1.03s_seed4242,M_20_1RR,1463,5,10.8,79.49,9.71,10.8,0.0,89.2,85.03,79.49,106/107,0.699,
+dense_detector_wire_GE_p15_TB1.03s_seed4242,M_20_1R,130,1,6.15,93.85,0.0,6.15,0.0,93.85,86.15,93.85,4/4,0.0,
+dense_detector_wire_GE_p15_TB1.03s_seed4242,M_20_1,,,,,,,,,,,,,no obstacle packets on the wire for this flight
+dense_detector_wire_GE_p15_TB1.03s_seed4242,M_1_LiDAR+RGB,3344,3,13.88,80.35,5.77,13.88,0.0,86.12,81.49,80.35,297/298,0.677,

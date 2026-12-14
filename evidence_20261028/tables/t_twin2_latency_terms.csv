@@ -1,0 +1,10 @@
+term,n,mean_ms,median_ms,p95_ms,min_ms,max_ms,source
+"t_inf YOLOE-26s-seg, authors' 200 timings (imgsz 640, 720p clip)",200,47.6325,46.9903,51.7479,42.0286,141.6496,cached_video_results_v4.json; hardware not recorded; not onboard
+"t_inf YOLOE-26s-seg, CPU this machine, imgsz 640",34,2331.4467,2392.8642,3262.9787,288.7996,3362.5099,"INVALID - CPU busy with other processes (load {'before_any': 100.0, 'before_imgsz640': 100.0, 'after_imgsz640': 100.0, 'before_imgsz1280': 100.0, 'after_imgsz1280': 100.0}), AMD Ryzen 9 9950X 16-Core Processor, 4 threads"
+"t_inf YOLOE-26s-seg, CPU this machine, imgsz 1280 (S1 detector setting)",34,2618.7613,2613.3281,4384.0135,818.374,5617.3547,"INVALID - CPU busy with other processes (load {'before_any': 100.0, 'before_imgsz640': 100.0, 'after_imgsz640': 100.0, 'before_imgsz1280': 100.0, 'after_imgsz1280': 100.0}), AMD Ryzen 9 9950X 16-Core Processor, 4 threads"
+t_ser json.dumps obstacle datagram,259,0.0101,0.0088,0.0172,0.0063,0.0242,"measured, this machine, Python json"
+t_ser json.dumps 20 Hz pose packet (every 10th),1202,0.0064,0.0057,0.011,0.0042,0.0165,"measured, this machine"
+t_tx,,,12.0,,,,"assumption: Lognormal(ln 12 ms, 0.30)"
+t_poll,,50.0,,,,,"assumption: Uniform(0, 100 ms)"
+"t_ue proxy update, N=10",,0.2774,,,,,"t_ue58_frame_time_measured.csv (UE 5.8 editor, this machine)"
+t_frame (variant),,,21.774,,,,"median FrameTime N=10, same CSV; variant adds U(0,FT)+FT"

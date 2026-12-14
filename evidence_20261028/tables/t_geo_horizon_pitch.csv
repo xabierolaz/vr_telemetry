@@ -1,0 +1,5 @@
+flight_id,n_frames_with_horizon,mount_yaw_used,mount_pitch_horizon,boot95_lo,boot95_hi,median_abs_resid_px,mount_pitch_authors,skyline_note
+M_20_1RR,65,24.0,-32.90000000000069,-33.35000000000066,-32.7000000000007,18.73213000306839,-31.0,distant skyline: biased downward by ~0.3-1 deg
+M_20_1R,90,22.0,-34.05000000000062,-34.176250000000614,-31.700000000000756,16.149491128657104,-31.5,distant skyline: biased downward by ~0.3-1 deg
+M_20_1,502,22.0,-33.05000000000068,-34.550000000000594,-32.950000000000685,20.749552522939496,-31.0,distant skyline: biased downward by ~0.3-1 deg
+M_1_LiDAR+RGB,290,35.0,-36.300000000000495,-36.450000000000486,-33.52375000000065,39.76350986169996,-32.5,near ridge skyline (Bardenas/wind farm): estimate biased downward by several deg

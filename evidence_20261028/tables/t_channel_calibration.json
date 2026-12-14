@@ -1,0 +1,420 @@
+{
+ "airborne": {
+  "m20_1rr": {
+   "observed": {
+    "p_obs": 0.043942879465760636,
+    "ep_rate_per_100s": 1.3300283372536412,
+    "mean_lost_time_s": 3.303905505990777,
+    "n_episodes": 2,
+    "T_obs_s": 150.37273597717285
+   },
+   "naive_moments": {
+    "p": 0.043942879465760636,
+    "T_B_s": 3.303905505990777,
+    "note": "p = lost/expected probe packets; T_B = mean lost-time per detected episode (assumes one burst per episode)"
+   },
+   "weights_sd_obs": {
+    "p_obs": 0.03825139382096534,
+    "ep_rate_per_100s": 1.149795996003397,
+    "mean_lost_time_s": 0.3979986989113124
+   },
+   "smm": {
+    "p_loss": 0.04930032881042316,
+    "T_B_s": 3.961379719127874,
+    "L_B_equiv_packets_0p2057s": 19.258044332172457,
+    "J": 0.0246342118748564,
+    "p_ci95": [
+     0.0,
+     0.13804298572499674
+    ],
+    "T_B_ci95": [
+     2.713442515785134,
+     5.545157609140296
+    ],
+    "boot_reps": 1000,
+    "boot_reps_without_episodes": 122,
+    "grid_edge_hit": false
+   }
+  },
+  "m20_1r": {
+   "observed": {
+    "p_obs": 0.018022762713411827,
+    "ep_rate_per_100s": 1.9182814380734663,
+    "mean_lost_time_s": 0.9395265134563426,
+    "n_episodes": 3,
+    "T_obs_s": 156.38998222351074
+   },
+   "naive_moments": {
+    "p": 0.018022762713411827,
+    "T_B_s": 0.9395265134563426,
+    "note": "p = lost/expected probe packets; T_B = mean lost-time per detected episode (assumes one burst per episode)"
+   },
+   "weights_sd_obs": {
+    "p_obs": 0.01440377724447419,
+    "ep_rate_per_100s": 1.1659064342180216,
+    "mean_lost_time_s": 0.3241042717851039
+   },
+   "smm": {
+    "p_loss": 0.018777296786779172,
+    "T_B_s": 0.8017264750638864,
+    "L_B_equiv_packets_0p2057s": 3.8975521393480137,
+    "J": 0.014204011747239457,
+    "p_ci95": [
+     0.0,
+     0.05091241609167045
+    ],
+    "T_B_ci95": [
+     0.12089183890377878,
+     1.327783771976837
+    ],
+    "boot_reps": 1000,
+    "boot_reps_without_episodes": 39,
+    "grid_edge_hit": false
+   }
+  },
+  "m20_1": {
+   "observed": {
+    "p_obs": 0.12905144013563502,
+    "ep_rate_per_100s": 3.153118751263789,
+    "mean_lost_time_s": 4.092818898238781,
+    "n_episodes": 11,
+    "T_obs_s": 348.86094903945923
+   },
+   "naive_moments": {
+    "p": 0.12905144013563502,
+    "T_B_s": 4.092818898238781,
+    "note": "p = lost/expected probe packets; T_B = mean lost-time per detected episode (assumes one burst per episode)"
+   },
+   "weights_sd_obs": {
+    "p_obs": 0.05571074258057831,
+    "ep_rate_per_100s": 1.1948546029847653,
+    "mean_lost_time_s": 1.3249605844091679
+   },
+   "smm": {
+    "p_loss": 0.13367200201147628,
+    "T_B_s": 3.961379719127874,
+    "L_B_equiv_packets_0p2057s": 19.258044332172457,
+    "J": 0.0029559634287908113,
+    "p_ci95": [
+     0.040612763664648006,
+     0.2544006887068586
+    ],
+    "T_B_ci95": [
+     1.273118792638093,
+     8.452089986011924
+    ],
+    "boot_reps": 1000,
+    "boot_reps_without_episodes": 0,
+    "grid_edge_hit": false
+   }
+  },
+  "m1_lidar_rgb": {
+   "observed": {
+    "p_obs": 0.004429558423959933,
+    "ep_rate_per_100s": 1.1335176590251224,
+    "mean_lost_time_s": 0.3907798337936402,
+    "n_episodes": 4,
+    "T_obs_s": 352.8837833404541
+   },
+   "naive_moments": {
+    "p": 0.004429558423959933,
+    "T_B_s": 0.3907798337936402,
+    "note": "p = lost/expected probe packets; T_B = mean lost-time per detected episode (assumes one burst per episode)"
+   },
+   "weights_sd_obs": {
+    "p_obs": 0.0027728559005406237,
+    "ep_rate_per_100s": 0.7051448740614151,
+    "mean_lost_time_s": 0.030666180587246242
+   },
+   "smm": {
+    "p_loss": 0.0042739955071657235,
+    "T_B_s": 36.77419174000816,
+    "L_B_equiv_packets_0p2057s": 178.7758470588632,
+    "J": 2.750463742842233,
+    "p_ci95": [
+     0.0,
+     0.006288119107609204
+    ],
+    "T_B_ci95": [
+     0.11114249159124337,
+     36.77419174000816
+    ],
+    "boot_reps": 1000,
+    "boot_reps_without_episodes": 52,
+    "grid_edge_hit": false
+   }
+  },
+  "pooled": {
+   "observed": {
+    "p_obs": 0.055538030716487545,
+    "ep_rate_per_100s": 1.9831286311753091,
+    "mean_lost_time_s": 2.800525888407587
+   },
+   "naive_moments": {
+    "p": 0.055538030716487545,
+    "T_B_s": 2.800525888407587,
+    "note": "p = lost/expected probe packets; T_B = mean lost-time per detected episode (assumes one burst per episode)"
+   },
+   "weights_sd_obs": {
+    "p_obs": 0.01971981351356611,
+    "ep_rate_per_100s": 0.5470370060670511,
+    "mean_lost_time_s": 0.7090356801228274
+   },
+   "smm": {
+    "p_loss": 0.057905427650189634,
+    "T_B_s": 2.3919127990828937,
+    "L_B_equiv_packets_0p2057s": 11.628161395638763,
+    "J": 0.002883265030249082,
+    "p_ci95": [
+     0.02943903899298727,
+     0.10333544653474608
+    ],
+    "T_B_ci95": [
+     1.1222604190613894,
+     4.308869380063769
+    ],
+    "boot_reps": 1000,
+    "boot_reps_without_episodes": 0,
+    "grid_edge_hit": false
+   }
+  }
+ },
+ "trajectory": {
+  "m20_1rr": {
+   "observed": {
+    "p_obs": 0.10139282368446731,
+    "ep_rate_per_100s": 3.068877832632249,
+    "mean_lost_time_s": 3.303905505990777,
+    "n_episodes": 2,
+    "T_obs_s": 65.17040133476257
+   },
+   "naive_moments": {
+    "p": 0.10139282368446731,
+    "T_B_s": 3.303905505990777,
+    "note": "p = lost/expected probe packets; T_B = mean lost-time per detected episode (assumes one burst per episode)"
+   },
+   "weights_sd_obs": {
+    "p_obs": 0.04240536743459791,
+    "ep_rate_per_100s": 1.2506346109429702,
+    "mean_lost_time_s": 0.2851231248704695
+   },
+   "smm": {
+    "p_loss": 0.11752895820626241,
+    "T_B_s": 3.6419134336547008,
+    "L_B_equiv_packets_0p2057s": 17.704975370222172,
+    "J": 0.06058544568283293,
+    "p_ci95": [
+     0.08249584587247341,
+     0.2465467457507869
+    ],
+    "T_B_ci95": [
+     2.601729839223779,
+     4.308869380063769
+    ],
+    "boot_reps": 1000,
+    "boot_reps_without_episodes": 0,
+    "grid_edge_hit": false
+   }
+  },
+  "m20_1r": {
+   "observed": {
+    "p_obs": 0.043253772488631916,
+    "ep_rate_per_100s": 4.603784126273283,
+    "mean_lost_time_s": 0.9395265134563426,
+    "n_episodes": 3,
+    "T_obs_s": 65.1637852191925
+   },
+   "naive_moments": {
+    "p": 0.043253772488631916,
+    "T_B_s": 0.9395265134563426,
+    "note": "p = lost/expected probe packets; T_B = mean lost-time per detected episode (assumes one burst per episode)"
+   },
+   "weights_sd_obs": {
+    "p_obs": 0.02098514963929467,
+    "ep_rate_per_100s": 1.1581920407413664,
+    "mean_lost_time_s": 0.20340892178950698
+   },
+   "smm": {
+    "p_loss": 0.04622767302799116,
+    "T_B_s": 0.8017264750638864,
+    "L_B_equiv_packets_0p2057s": 3.8975521393480137,
+    "J": 0.014083705540108184,
+    "p_ci95": [
+     0.018182733738117945,
+     0.10671444548019438
+    ],
+    "T_B_ci95": [
+     0.31793681431507037,
+     1.0317554958196349
+    ],
+    "boot_reps": 1000,
+    "boot_reps_without_episodes": 0,
+    "grid_edge_hit": false
+   }
+  },
+  "m20_1": {
+   "observed": {
+    "p_obs": 0.2456616057860414,
+    "ep_rate_per_100s": 5.604121563928393,
+    "mean_lost_time_s": 4.3835880964337415,
+    "n_episodes": 10,
+    "T_obs_s": 178.4400978088379
+   },
+   "naive_moments": {
+    "p": 0.2456616057860414,
+    "T_B_s": 4.3835880964337415,
+    "note": "p = lost/expected probe packets; T_B = mean lost-time per detected episode (assumes one burst per episode)"
+   },
+   "weights_sd_obs": {
+    "p_obs": 0.0839597954665025,
+    "ep_rate_per_100s": 1.7070930049357094,
+    "mean_lost_time_s": 1.4785689158662092
+   },
+   "smm": {
+    "p_loss": 0.2463453625980673,
+    "T_B_s": 3.961379719127874,
+    "L_B_equiv_packets_0p2057s": 19.258044332172457,
+    "J": 0.005455054978174294,
+    "p_ci95": [
+     0.10671444548019438,
+     0.4396169595640981
+    ],
+    "T_B_ci95": [
+     1.2718084322096077,
+     9.588251011525161
+    ],
+    "boot_reps": 1000,
+    "boot_reps_without_episodes": 0,
+    "grid_edge_hit": false
+   }
+  },
+  "m1_lidar_rgb": {
+   "observed": {
+    "p_obs": 0.005509443890342044,
+    "ep_rate_per_100s": 1.4098588038326019,
+    "mean_lost_time_s": 0.3907798337936402,
+    "n_episodes": 4,
+    "T_obs_s": 283.7163543701172
+   },
+   "naive_moments": {
+    "p": 0.005509443890342044,
+    "T_B_s": 0.3907798337936402,
+    "note": "p = lost/expected probe packets; T_B = mean lost-time per detected episode (assumes one burst per episode)"
+   },
+   "weights_sd_obs": {
+    "p_obs": 0.003383202440197012,
+    "ep_rate_per_100s": 0.8574262965535436,
+    "mean_lost_time_s": 0.031379046861683
+   },
+   "smm": {
+    "p_loss": 0.003304021990951783,
+    "T_B_s": 27.398964079944534,
+    "L_B_equiv_packets_0p2057s": 133.1986586288018,
+    "J": 2.808198705538475,
+    "p_ci95": [
+     0.0,
+     0.003638853772230994
+    ],
+    "T_B_ci95": [
+     0.0643458540980213,
+     27.398964079944534
+    ],
+    "boot_reps": 1000,
+    "boot_reps_without_episodes": 35,
+    "grid_edge_hit": false
+   }
+  },
+  "pooled": {
+   "observed": {
+    "p_obs": 0.09253376723235855,
+    "ep_rate_per_100s": 3.206801721058928,
+    "mean_lost_time_s": 2.8855468869401344
+   },
+   "naive_moments": {
+    "p": 0.09253376723235855,
+    "T_B_s": 2.8855468869401344,
+    "note": "p = lost/expected probe packets; T_B = mean lost-time per detected episode (assumes one burst per episode)"
+   },
+   "weights_sd_obs": {
+    "p_obs": 0.026631780747856153,
+    "ep_rate_per_100s": 0.6881598790141429,
+    "mean_lost_time_s": 0.6471845607390407
+   },
+   "smm": {
+    "p_loss": 0.09689503802254057,
+    "T_B_s": 2.4946163837743143,
+    "L_B_equiv_packets_0p2057s": 12.127449605125495,
+    "J": 0.005069280348834669,
+    "p_ci95": [
+     0.0637736021172313,
+     0.16743941311181115
+    ],
+    "T_B_ci95": [
+     1.1222604190613894,
+     4.131472833573484
+    ],
+    "boot_reps": 1000,
+    "boot_reps_without_episodes": 0,
+    "grid_edge_hit": false
+   }
+  }
+ },
+ "meta": {
+  "generated_by": "s62_channel_calibrate.py",
+  "method": "simulated method of moments on the 1-s observation operator (see docstring)",
+  "moments": [
+   "p_obs",
+   "ep_rate_per_100s",
+   "mean_lost_time_s"
+  ],
+  "P_GRID": [
+   0.003,
+   0.5,
+   28
+  ],
+  "TB_GRID": [
+   0.05,
+   40.0,
+   28
+  ],
+  "R_REP": 64,
+  "bootstrap": {
+   "type": "moving block, per flight",
+   "block_intervals": 30,
+   "B": 1000,
+   "seed": 62062
+  },
+  "seeds": {
+   "grid": "20261028+grid_index",
+   "paper_conditions": "62100+condition_index"
+  },
+  "versions": {
+   "python": "3.12.6",
+   "numpy": "2.5.2",
+   "pandas": "3.1.0",
+   "scipy": "1.18.1"
+  },
+  "link": "GCS->UAV uplink of the Mission Planner C2 session (ArduPilot MAVLink chan 1 = SERIAL1/TELEM1, MAVLink2 @115200), probe = GCS messages counted by the autopilot (rxp); not the cellular video link, not the downlink",
+  "inputs_sha256": {
+   "series_m20_1rr.csv": "05f32b26ffb3c6ef1a5200a63a503e0c5fe7fae2b81e7587cf9479353b383035",
+   "series_m20_1r.csv": "73c8155043ef8a2315c7a151ffc4ceb202a1c9ac479c56d04bd4b9b9f8f61bf2",
+   "series_m20_1.csv": "61660a6ce1412a916cddf17b9cc0e3a08bf3126cf892b8803a4d3c396a147b49",
+   "series_m1_lidar_rgb.csv": "1ac12fd3759740e4a0abb29d080ea242bca3c7c490f5b01cfe6f63071960e5be"
+  },
+  "proposed_condition": {
+   "name": "trace-calibrated (pooled airborne SMM)",
+   "p_loss": 0.057905427650189634,
+   "T_B_s": 2.3919127990828937,
+   "L_B_equiv": 11.628161395638763,
+   "p_ci95": [
+    0.02943903899298727,
+    0.10333544653474608
+   ],
+   "T_B_ci95": [
+    1.1222604190613894,
+    4.308869380063769
+   ],
+   "plus": "trace-driven replay of link_trace_<flight>.csv (s64) as a non-parametric condition"
+  }
+ }
+}

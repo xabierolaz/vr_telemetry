@@ -1,0 +1,45 @@
+{
+ "truth_grid": {
+  "p": [
+   0.02,
+   0.058,
+   0.1,
+   0.2
+  ],
+  "T_B_s": [
+   0.5,
+   1.0,
+   2.39,
+   5.0
+  ]
+ },
+ "R_synthetic": 100,
+ "B_boot": 300,
+ "scope": "airborne, pooled over 4 flights",
+ "observed_real_moments": {
+  "p_obs": 0.055538030716487545,
+  "ep_rate_per_100s": 1.9831286311753091,
+  "mean_lost_time_s": 2.800525888407587
+ },
+ "calibrated_real": {
+  "p_loss": 0.057905427650189634,
+  "T_B_s": 2.3919127990828937,
+  "L_B_equiv_packets_0p2057s": 11.628161395638763,
+  "J": 0.002883265030249082,
+  "p_ci95": [
+   0.02943903899298727,
+   0.10333544653474608
+  ],
+  "T_B_ci95": [
+   1.1222604190613894,
+   4.308869380063769
+  ],
+  "boot_reps": 1000,
+  "boot_reps_without_episodes": 0,
+  "grid_edge_hit": false
+ },
+ "surface": "C/smm_surface_airborne.npz (s62 cache)",
+ "surface_sha256": "82d57ae1c4571e07f979f2c80d12ff064690f5be68e12d053bab452318b9aa58",
+ "generator": "common.TimeGE",
+ "runtime_s": 244.2
+}

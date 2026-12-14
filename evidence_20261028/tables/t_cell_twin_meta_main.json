@@ -1,0 +1,318 @@
+{
+  "script": "s111_cell_twin_main.py",
+  "agent": "R",
+  "conditions": [
+    "C0",
+    "Ccal",
+    "Ctrace_shift",
+    "Ccell",
+    "Ccell_C"
+  ],
+  "cell_channel": "s99.CellTraceChannel.from_realization(flight, r, 0.0, source) via s110.twin_masks",
+  "realised_obstacle_datagram_loss": {
+    "Ccell": 0.0018705973023393962,
+    "Ccell_C": 0.00515913551280547
+  },
+  "calibration_Ccal": {
+    "label": "Ccal",
+    "p": 0.057905427650189634,
+    "TB": 2.3919127990828937,
+    "name": "trace-calibrated (pooled airborne SMM)",
+    "p_ci95": [
+      0.02943903899298727,
+      0.10333544653474608
+    ],
+    "T_B_ci95": [
+      1.1222604190613894,
+      4.308869380063769
+    ],
+    "source": "tables/t_channel_calibration.json sha256=a468855fd60744dc4bd614ef98f74756ae8a95b59924222eab0c9991664f65ab",
+    "stress": {
+      "label": "Cstress",
+      "p": 0.2463453625980673,
+      "TB": 3.961379719127874,
+      "p_ci95": [
+        0.10671444548019438,
+        0.4396169595640981
+      ],
+      "T_B_ci95": [
+        1.2718084322096077,
+        9.588251011525161
+      ],
+      "name": "measured stress: M_20_1 trajectory window (SMM)"
+    }
+  },
+  "cfg": {
+    "tau_s": 1.0,
+    "margin": 4.0,
+    "k_int": 3,
+    "feed": "dense",
+    "sync": "synced",
+    "alpha": 0.05,
+    "gamma_warn": 0.5,
+    "gamma_drop": 0.05,
+    "lam_surv": 0.0016666666666666668,
+    "ret_s": 600.0,
+    "pd_mode": "lofo"
+  },
+  "check_vs_t4": {
+    "C0": {
+      "n_compared": 195,
+      "max_abs_diff": 0.0
+    },
+    "Ccal": {
+      "n_compared": 222,
+      "max_abs_diff": 0.0
+    },
+    "Ctrace_shift": {
+      "n_compared": 222,
+      "max_abs_diff": 0.0
+    }
+  },
+  "display_classes_means": {
+    "C0": {
+      "EpiR1": {
+        "assigned": {
+          "proxy_s_215": 455.6508112074405,
+          "share_of_displayed_215": 26.9161496515497
+        },
+        "duplicate": {
+          "proxy_s_215": 146.51764208297618,
+          "share_of_displayed_215": 8.655072445601705
+        },
+        "phantom": {
+          "proxy_s_215": 1090.6844142489283,
+          "share_of_displayed_215": 64.4287779028486
+        }
+      },
+      "HoldLast": {
+        "assigned": {
+          "proxy_s_215": 455.6508112074405,
+          "share_of_displayed_215": 26.9161496515497
+        },
+        "duplicate": {
+          "proxy_s_215": 146.51764208297618,
+          "share_of_displayed_215": 8.655072445601705
+        },
+        "phantom": {
+          "proxy_s_215": 1090.6844142489283,
+          "share_of_displayed_215": 64.4287779028486
+        }
+      },
+      "Bernoulli": {
+        "assigned": {
+          "proxy_s_215": 360.69446116595236,
+          "share_of_displayed_215": 65.0117368860908
+        },
+        "duplicate": {
+          "proxy_s_215": 4.7463880000000245,
+          "share_of_displayed_215": 0.8554911733821428
+        },
+        "phantom": {
+          "proxy_s_215": 189.37352504148802,
+          "share_of_displayed_215": 34.13277194052706
+        }
+      }
+    },
+    "Ccal": {
+      "EpiR1": {
+        "assigned": {
+          "proxy_s_215": 453.5028208641215,
+          "share_of_displayed_215": 27.259313131886866
+        },
+        "duplicate": {
+          "proxy_s_215": 146.03062146297617,
+          "share_of_displayed_215": 8.778074376936651
+        },
+        "phantom": {
+          "proxy_s_215": 1065.2265416422902,
+          "share_of_displayed_215": 63.962612491176486
+        }
+      },
+      "HoldLast": {
+        "assigned": {
+          "proxy_s_215": 453.5028208641215,
+          "share_of_displayed_215": 27.259313131886866
+        },
+        "duplicate": {
+          "proxy_s_215": 146.03062146297617,
+          "share_of_displayed_215": 8.778074376936651
+        },
+        "phantom": {
+          "proxy_s_215": 1065.2265416422902,
+          "share_of_displayed_215": 63.962612491176486
+        }
+      },
+      "Bernoulli": {
+        "assigned": {
+          "proxy_s_215": 364.5380833851226,
+          "share_of_displayed_215": 65.1761310101085
+        },
+        "duplicate": {
+          "proxy_s_215": 4.762833284148829,
+          "share_of_displayed_215": 0.8516366376369975
+        },
+        "phantom": {
+          "proxy_s_215": 190.5261229606583,
+          "share_of_displayed_215": 33.972232352254494
+        }
+      }
+    },
+    "Ctrace_shift": {
+      "EpiR1": {
+        "assigned": {
+          "proxy_s_215": 454.3086529257811,
+          "share_of_displayed_215": 28.47255526214089
+        },
+        "duplicate": {
+          "proxy_s_215": 146.50526020297616,
+          "share_of_displayed_215": 9.181499328843714
+        },
+        "phantom": {
+          "proxy_s_215": 998.3702832823759,
+          "share_of_displayed_215": 62.3459454090154
+        }
+      },
+      "HoldLast": {
+        "assigned": {
+          "proxy_s_215": 454.3086529257811,
+          "share_of_displayed_215": 28.47255526214089
+        },
+        "duplicate": {
+          "proxy_s_215": 146.50526020297616,
+          "share_of_displayed_215": 9.181499328843714
+        },
+        "phantom": {
+          "proxy_s_215": 998.3702832823759,
+          "share_of_displayed_215": 62.3459454090154
+        }
+      },
+      "Bernoulli": {
+        "assigned": {
+          "proxy_s_215": 364.5053989917607,
+          "share_of_displayed_215": 67.3024646715631
+        },
+        "duplicate": {
+          "proxy_s_215": 4.663842120000021,
+          "share_of_displayed_215": 0.8604706233884558
+        },
+        "phantom": {
+          "proxy_s_215": 174.56761047733923,
+          "share_of_displayed_215": 31.83706470504845
+        }
+      }
+    },
+    "Ccell": {
+      "EpiR1": {
+        "assigned": {
+          "proxy_s_215": 455.6425707474406,
+          "share_of_displayed_215": 26.91618648154235
+        },
+        "duplicate": {
+          "proxy_s_215": 146.51764208297615,
+          "share_of_displayed_215": 8.655240834861159
+        },
+        "phantom": {
+          "proxy_s_215": 1090.6597393489283,
+          "share_of_displayed_215": 64.42857268359649
+        }
+      },
+      "HoldLast": {
+        "assigned": {
+          "proxy_s_215": 455.6425707474406,
+          "share_of_displayed_215": 26.91618648154235
+        },
+        "duplicate": {
+          "proxy_s_215": 146.51764208297615,
+          "share_of_displayed_215": 8.655240834861159
+        },
+        "phantom": {
+          "proxy_s_215": 1090.6597393489283,
+          "share_of_displayed_215": 64.42857268359649
+        }
+      },
+      "Bernoulli": {
+        "assigned": {
+          "proxy_s_215": 360.67383882595243,
+          "share_of_displayed_215": 65.01623715566657
+        },
+        "duplicate": {
+          "proxy_s_215": 4.7463880000000245,
+          "share_of_displayed_215": 0.8555993444555792
+        },
+        "phantom": {
+          "proxy_s_215": 189.32409762148802,
+          "share_of_displayed_215": 34.12816349987784
+        }
+      }
+    },
+    "Ccell_C": {
+      "EpiR1": {
+        "assigned": {
+          "proxy_s_215": 455.6509466274406,
+          "share_of_displayed_215": 26.94991479780595
+        },
+        "duplicate": {
+          "proxy_s_215": 146.47636916297614,
+          "share_of_displayed_215": 8.663488679410115
+        },
+        "phantom": {
+          "proxy_s_215": 1088.6610848289283,
+          "share_of_displayed_215": 64.38659652278393
+        }
+      },
+      "HoldLast": {
+        "assigned": {
+          "proxy_s_215": 455.6509466274406,
+          "share_of_displayed_215": 26.94991479780595
+        },
+        "duplicate": {
+          "proxy_s_215": 146.47636916297614,
+          "share_of_displayed_215": 8.663488679410115
+        },
+        "phantom": {
+          "proxy_s_215": 1088.6610848289283,
+          "share_of_displayed_215": 64.38659652278393
+        }
+      },
+      "Bernoulli": {
+        "assigned": {
+          "proxy_s_215": 360.6161780259524,
+          "share_of_displayed_215": 65.17427260992959
+        },
+        "duplicate": {
+          "proxy_s_215": 4.705115060000025,
+          "share_of_displayed_215": 0.8503644232339448
+        },
+        "phantom": {
+          "proxy_s_215": 188.10960636148803,
+          "share_of_displayed_215": 33.97536296683647
+        }
+      }
+    }
+  },
+  "seeds": {
+    "Ccell": "s99.seed_of(flight, r, 'pooled') = 99000 + 1000*i_flight + r",
+    "Ccell_C": "s99.seed_of(flight, r, 'C') = 129000 + 1000*i_flight + r",
+    "Ccal/C0/Ctrace_shift": "as s84",
+    "cluster_bootstrap": 84084,
+    "pooled_warned_bootstrap": 36036
+  },
+  "inputs_sha256": {
+    "T4/tracks_dt0.pkl": "718f5ad090aad41e5222d9e211b0af55950081f13dcaf81258291f4af28ac413",
+    "C2/cell_realizations_index.csv": "2fcfba741d6fb907680a12ebf2c05ce73cda398208c58df90ab06c0dd9155318",
+    "C2/cell_realizations_bursts.csv.gz": "db1dda635400055c8a8d835eacff2c3a4eb78a0ad0291f95855c6dc6079c07e7",
+    "scripts/s83_twinB_core.py": "436506f26823975f5e175f2b70e1fcf6de79c4cabdf5128ea36968cc94b8e3c8",
+    "scripts/s84_twinB_main.py": "2ea98e32e8328f9818574c7c56f3c2c10ea8f19c810879fefba5963b3100eafd",
+    "scripts/s99_cell_trace_channel.py": "039d80e1b326ebf2147a1acb1cf554810212866f55d772631f6a0c417a35d5e2"
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "date": "2026-10-28 23:39:59"
+  },
+  "runtime_s": 34.9
+}

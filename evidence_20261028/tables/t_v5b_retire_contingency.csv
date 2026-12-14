@@ -1,0 +1,4 @@
+G_s,in_view_and_new_view (re-entry),in_view_no_new_view (rest of current pass only),not_in_view_new_view,not_in_view_later_view_merged_into_current_visit,not_in_view_no_later_view,in_view_at_ret,new_view,later_view_s85,total
+0.0,9,27,36,0,128,36,45,72,200
+2.0,9,27,36,0,128,36,45,72,200
+10.0,9,27,34,2,128,36,43,72,200

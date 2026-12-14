@@ -1,0 +1,36 @@
+{
+ "script": "s35_twin2_latency.py",
+ "seed": 35035,
+ "k_int": 3,
+ "inference_meta": {
+  "device": "cpu",
+  "torch_threads": 4,
+  "cpu": "AMD Ryzen 9 9950X 16-Core Processor",
+  "torch": "2.11.0+cu128",
+  "ultralytics": "8.4.86",
+  "n_frames": 34,
+  "frame_source": "M_20_1RR video, pose rows 0,120,240,... (frame = row - df_sync), rotated to portrait, full 2160x3840",
+  "gpu_snapshot_before": "NVIDIA GeForce RTX 5090, 18 %, 28194 MiB | compute apps: 32 processes (names and paths removed)",
+  "gpu_snapshot_after": "NVIDIA GeForce RTX 5090, 4 %, 30869 MiB | compute apps: 32 processes (names and paths removed)",
+  "note": "GPU not used: other compute processes were active on the RTX 5090 at measurement time.",
+  "cpu_load_pct": {
+   "before_any": 100.0,
+   "before_imgsz640": 100.0,
+   "after_imgsz640": 100.0,
+   "before_imgsz1280": 100.0,
+   "after_imgsz1280": 100.0
+  },
+  "load_limit_pct": 50.0,
+  "valid": false,
+  "date": "2026-10-28 19:34:18"
+ },
+ "versions": {
+  "python": "3.12.6",
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "date": "2026-10-28 19:34:21"
+ },
+ "runtime_s": 247.5
+}

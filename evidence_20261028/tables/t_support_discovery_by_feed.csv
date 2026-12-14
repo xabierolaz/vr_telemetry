@@ -1,0 +1,17 @@
+flight_id,support,s_in_true_frustum,ticks_hit_sparse,first_hit_s_sparse,delay_first_in_fov_to_first_hit_s_sparse,ticks_hit_dense,first_hit_s_dense,delay_first_in_fov_to_first_hit_s_dense,ticks_hit_dense_g,first_hit_s_dense_g,delay_first_in_fov_to_first_hit_s_dense_g
+M_20_1RR,P1,19.7,5,18.9,-2.5,4,18.9,-2.5,4,18.9,-2.5
+M_20_1RR,P2,25.7,82,19.1,5.3,83,19.1,5.3,79,19.1,5.3
+M_20_1RR,P8,17.5,0,,,0,,,0,,
+M_20_1RR,P3,8.8,30,12.7,0.2,30,12.7,0.2,25,12.7,0.2
+M_20_1RR,P5,10.3,0,,,0,,,0,,
+M_20_1RR,P7,9.7,0,,,0,,,0,,
+M_20_1RR,P4,8.2,0,,,10,0.6,0.6,10,0.6,0.6
+M_20_1RR,P6,7.0,0,,,3,1.4,1.4,3,1.4,1.4
+M_20_1R,P7,0.6,0,,,0,,,0,,
+M_20_1R,P10,1.2,0,,,0,,,0,,
+M_20_1R,P9,1.4,5,38.7,-0.2,4,39.3,0.4,4,39.3,0.4
+M_20_1,P4,0.4,0,,,0,,,0,,
+M_20_1,P6,2.7,0,,,0,,,0,,
+M_1_LiDAR+RGB,T_B1,33.1,30,187.8,7.4,92,173.3,-7.0,83,184.5,4.1
+M_1_LiDAR+RGB,T_B2,60.7,17,269.7,263.3,169,7.4,1.0,133,8.7,2.3
+M_1_LiDAR+RGB,T_B3,34.8,38,50.8,9.9,91,45.8,5.0,88,45.8,5.0

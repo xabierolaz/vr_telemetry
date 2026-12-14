@@ -1,0 +1,12 @@
+{
+  "validation_rollouts": 1616,
+  "validation_mismatches": 0,
+  "mismatch_examples": [],
+  "pairs_per_clip": {
+    "A1": 553,
+    "A2": 92,
+    "A3": 89,
+    "B1": 200
+  },
+  "twin_blind": "ok (recomputed from T4/tracks_dt0.pkl with s83/s88 functions; identity is blind, tau n/a)"
+}

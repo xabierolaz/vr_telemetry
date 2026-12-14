@@ -1,0 +1,10 @@
+variant,factor_changed,live_ticks,denominator_ticks,live_pct,unconfirmed_pct,M_20_1RR_live/den,M_20_1R_live/den,M_20_1_live/den,M_1_LiDAR+RGB_live/den
+"A5 r9 / S2 'sparse': authors' 619-frame detections, no sync, nearest GT",reference (Agent 5),237,630,37.62,62.38,124/237,7/7,0/0,106/386
+"authors' detections, df_sync applied",sync,237,607,39.04,60.96,124/237,6/6,0/0,107/364
+"our re-run of the same 619 frames, df_sync, nearest GT",detection set (re-run),238,722,32.96,67.04,124/237,5/5,0/0,109/480
+"our re-run of the 619 frames, df_sync, assoc. err <= r95",association,233,722,32.27,67.73,119/237,5/5,0/0,109/480
+"authors' detections, denominator = ticks with a processed frame in the last 1 s",denominator (sampling),237,359,66.02,33.98,124/237,7/7,0/0,106/115
+"S2 'dense': detectors on every 5 Hz tick, df_sync, nearest GT",detection set (every tick),615,902,68.18,31.82,158/301,5/5,0/0,452/596
+"S2 'dense_g': every tick, assoc. err <= r95",association,556,876,63.47,36.53,153/301,5/5,0/0,398/570
+"every tick, denominator incl. never-detected GT supports",denominator (undiscovered),615,1176,52.3,47.7,158/520,5/16,0/15,452/625
+"authors' detections, denominator incl. never-detected GT supports",denominator (undiscovered),237,1176,20.15,79.85,124/520,7/16,0/15,106/625

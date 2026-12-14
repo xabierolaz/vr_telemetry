@@ -1,0 +1,21 @@
+cond,p,T_B,tau_c,quantity,value
+Ccal,0.0579,2.3919,2.2534,"vídeo: 30 cuadros en (t−1, t] en Bad (imagen > 1 s)",3.8658
+Ccal,0.0579,2.3919,2.2534,"Bad durante todo (t−1, t] (límite continuo, p·e^(−τ/T_B))",3.8116
+Ccal,0.0579,2.3919,2.2534,"gemelo: 1 tick(s) con detección en (t−1, t], separados 0,206 s, todos en Bad",5.79
+Ccal,0.0579,2.3919,2.2534,"gemelo: 2 tick(s) con detección en (t−1, t], separados 0,206 s, todos en Bad",5.3135
+Ccal,0.0579,2.3919,2.2534,"gemelo: 3 tick(s) con detección en (t−1, t], separados 0,206 s, todos en Bad",4.8761
+Ccal,0.0579,2.3919,2.2534,"gemelo: 4 tick(s) con detección en (t−1, t], separados 0,206 s, todos en Bad",4.4748
+Ccal,0.0579,2.3919,2.2534,"gemelo: 5 tick(s) con detección en (t−1, t], separados 0,206 s, todos en Bad",4.1065
+Ccal i.i.d.,0.0579,0.0,0.0,vídeo: 30 cuadros perdidos,0.0
+Ccal i.i.d.,0.0579,0.0,0.0,gemelo: 1 tick perdido,5.79
+Ccal i.i.d.,0.0579,0.0,0.0,gemelo: 5 ticks perdidos,0.0001
+C1,0.15,1.0286,0.8743,"vídeo: 30 cuadros en (t−1, t] en Bad (imagen > 1 s)",5.8766
+C1,0.15,1.0286,0.8743,"Bad durante todo (t−1, t] (límite continuo, p·e^(−τ/T_B))",5.6738
+C1,0.15,1.0286,0.8743,"gemelo: 1 tick(s) con detección en (t−1, t], separados 0,206 s, todos en Bad",15.0
+C1,0.15,1.0286,0.8743,"gemelo: 2 tick(s) con detección en (t−1, t], separados 0,206 s, todos en Bad",12.3236
+C1,0.15,1.0286,0.8743,"gemelo: 3 tick(s) con detección en (t−1, t], separados 0,206 s, todos en Bad",10.1247
+C1,0.15,1.0286,0.8743,"gemelo: 4 tick(s) con detección en (t−1, t], separados 0,206 s, todos en Bad",8.3182
+C1,0.15,1.0286,0.8743,"gemelo: 5 tick(s) con detección en (t−1, t], separados 0,206 s, todos en Bad",6.834
+C1 i.i.d.,0.15,0.0,0.0,vídeo: 30 cuadros perdidos,0.0
+C1 i.i.d.,0.15,0.0,0.0,gemelo: 1 tick perdido,15.0
+C1 i.i.d.,0.15,0.0,0.0,gemelo: 5 ticks perdidos,0.0076

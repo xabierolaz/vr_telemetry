@@ -1,0 +1,385 @@
+{
+  "1_rollout_copy_vs_s95b_s113": {
+    "rollouts_compared": 1608,
+    "mismatches": 0,
+    "examples": []
+  },
+  "2_v3_bridge_vs_s95c": {
+    "rollouts_compared": 1640,
+    "mismatches": 8,
+    "not_found": 1600,
+    "examples": [
+      [
+        "A1",
+        "h265",
+        "Ccal",
+        "18",
+        "3.0",
+        34,
+        38,
+        553
+      ],
+      [
+        "A1",
+        "h265",
+        "Ccal",
+        "18",
+        "8.0",
+        75,
+        79,
+        553
+      ],
+      [
+        "A1",
+        "h265",
+        "Ccal",
+        "34",
+        "3.0",
+        67,
+        57,
+        553
+      ],
+      [
+        "A1",
+        "h265_mem1s",
+        "Ccal",
+        "34",
+        "3.0",
+        86,
+        78,
+        553
+      ],
+      [
+        "A1",
+        "h265",
+        "Ccal",
+        "34",
+        "8.0",
+        111,
+        101,
+        553
+      ],
+      [
+        "A1",
+        "h265_mem1s",
+        "Ccal",
+        "34",
+        "8.0",
+        169,
+        161,
+        553
+      ],
+      [
+        "A2",
+        "h265",
+        "Ccal",
+        "37",
+        "8.0",
+        9,
+        17,
+        92
+      ],
+      [
+        "B1",
+        "h265",
+        "Ccal",
+        "23",
+        "3.0",
+        14,
+        24,
+        200
+      ]
+    ]
+  },
+  "3_t4_bridge_vs_s95c": {
+    "rollouts_compared": 404,
+    "mismatches": 0,
+    "examples": [],
+    "s95c_msg": "ok (recomputed from T4/tracks_dt0.pkl with s83/s88 functions; identity is blind, tau n/a)"
+  },
+  "4_twin_primaries_vs_T3": {
+    "primaries_compared": 611,
+    "position_diff_gt_5cm": 0,
+    "max_pos_diff_m": 0.0067,
+    "detector_mismatch": 0,
+    "identity_tau3_mismatch": 0,
+    "in_T3_not_mine": 0,
+    "mine_not_in_T3": 0,
+    "T3_primary_rows": 611
+  },
+  "5_frustum_vs_s95b": {
+    "A1": {
+      "equal": true,
+      "pids_equal": true,
+      "pairs_delta4": 553,
+      "pairs_delta0": 541
+    },
+    "A2": {
+      "equal": true,
+      "pids_equal": true,
+      "pairs_delta4": 92,
+      "pairs_delta0": 83
+    },
+    "A3": {
+      "equal": true,
+      "pids_equal": true,
+      "pairs_delta4": 89,
+      "pairs_delta0": 49
+    },
+    "B1": {
+      "equal": true,
+      "pids_equal": true,
+      "pairs_delta4": 200,
+      "pairs_delta0": 200
+    }
+  },
+  "6_detector": {
+    "N01_m20_1rr_000": {
+      "ticks_checked": 98,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0108,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 2,
+        "150": 0,
+        "300": 1,
+        "450": 2,
+        "597": 0
+      }
+    },
+    "N02_m20_1rr_020": {
+      "ticks_checked": 97,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 2,
+        "150": 0,
+        "300": 0,
+        "450": 1,
+        "597": 1
+      }
+    },
+    "N03_m20_1r_020": {
+      "ticks_checked": 96,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 1,
+        "150": 0,
+        "300": 0,
+        "450": 0,
+        "597": 1
+      }
+    },
+    "N04_m20_1r_040": {
+      "ticks_checked": 97,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 0,
+        "150": 2,
+        "300": 0,
+        "450": 0,
+        "597": 1
+      }
+    },
+    "N05_m1_000": {
+      "ticks_checked": 98,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 3,
+        "150": 1,
+        "300": -1,
+        "450": 1,
+        "597": 1
+      }
+    },
+    "N06_m1_040": {
+      "ticks_checked": 99,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0889,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 0,
+        "150": 0,
+        "300": 1,
+        "450": 1,
+        "597": 1
+      }
+    },
+    "N07_m1_080": {
+      "ticks_checked": 98,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 0,
+        "150": 1,
+        "300": 0,
+        "450": 0,
+        "597": 1
+      }
+    },
+    "N08_m1_120": {
+      "ticks_checked": 97,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0186,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 3,
+        "150": 2,
+        "300": 1,
+        "450": 2,
+        "597": 1
+      }
+    },
+    "N09_m1_140": {
+      "ticks_checked": 94,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0068,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 1,
+        "150": 1,
+        "300": 0,
+        "450": 0,
+        "597": 0
+      }
+    },
+    "N10_m1_180": {
+      "ticks_checked": 93,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 0,
+        "150": 0,
+        "300": 1,
+        "450": 0,
+        "597": 0
+      }
+    },
+    "N11_m1_200": {
+      "ticks_checked": 93,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 0,
+        "150": 0,
+        "300": 0,
+        "450": 0,
+        "597": 0
+      }
+    },
+    "N12_m1_260": {
+      "ticks_checked": 98,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0363,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 2,
+        "150": 1,
+        "300": 1,
+        "450": 2,
+        "597": 0
+      }
+    },
+    "A1": {
+      "ticks_checked": 97,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 2,
+        "150": 2,
+        "300": 0,
+        "450": 0,
+        "597": 0
+      },
+      "src_f_equals_s20": true,
+      "v3_vs_s21_clean_h264": {
+        "frames_box_count_differs": 0,
+        "max_abs_px_diff": 0.0
+      },
+      "v3_vs_s21_clean_h265": {
+        "frames_box_count_differs": 0,
+        "max_abs_px_diff": 0.0
+      }
+    },
+    "A2": {
+      "ticks_checked": 98,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 1,
+        "150": 0,
+        "300": 0,
+        "450": 1,
+        "597": 1
+      },
+      "src_f_equals_s20": true,
+      "v3_vs_s21_clean_h264": {
+        "frames_box_count_differs": 0,
+        "max_abs_px_diff": 0.0
+      },
+      "v3_vs_s21_clean_h265": {
+        "frames_box_count_differs": 0,
+        "max_abs_px_diff": 0.0
+      }
+    },
+    "A3": {
+      "ticks_checked": 97,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 1,
+        "150": 0,
+        "300": 0,
+        "450": 2,
+        "597": 0
+      },
+      "src_f_equals_s20": true,
+      "v3_vs_s21_clean_h264": {
+        "frames_box_count_differs": 0,
+        "max_abs_px_diff": 0.0
+      },
+      "v3_vs_s21_clean_h265": {
+        "frames_box_count_differs": 0,
+        "max_abs_px_diff": 0.0
+      }
+    },
+    "B1": {
+      "ticks_checked": 98,
+      "detector_set_mismatch": 0,
+      "max_abs_diff": 0.0132,
+      "ffmpeg_minus_src_f_best_offset_frames": {
+        "0": 1,
+        "150": 1,
+        "300": 1,
+        "450": 0,
+        "597": 0
+      },
+      "src_f_equals_s20": true,
+      "v3_vs_s21_clean_h264": {
+        "frames_box_count_differs": 0,
+        "max_abs_px_diff": 0.0
+      },
+      "v3_vs_s21_clean_h265": {
+        "frames_box_count_differs": 0,
+        "max_abs_px_diff": 0.0
+      }
+    }
+  },
+  "7_8": {
+    "lossless_rollouts_with_freeze_or_stale": 0,
+    "crn_corr_twin_vs_video_loss_Ccal": 0.9991,
+    "crn_n_Ccal": 800,
+    "mean_loss_twin_datagram_Ccal": 0.0537,
+    "mean_loss_video_packet_Ccal": 0.0537,
+    "crn_corr_twin_vs_video_loss_Ctrace_shift": 0.998,
+    "crn_n_Ctrace_shift": 800,
+    "mean_loss_twin_datagram_Ctrace_shift": 0.0361,
+    "mean_loss_video_packet_Ctrace_shift": 0.0362,
+    "crn_corr_twin_vs_video_loss_Ccell": 0.8239,
+    "crn_n_Ccell": 800,
+    "mean_loss_twin_datagram_Ccell": 0.002,
+    "mean_loss_video_packet_Ccell": 0.0019,
+    "crn_corr_twin_vs_video_loss_C1": 0.9962,
+    "crn_n_C1": 800,
+    "mean_loss_twin_datagram_C1": 0.1515,
+    "mean_loss_video_packet_C1": 0.1508
+  }
+}

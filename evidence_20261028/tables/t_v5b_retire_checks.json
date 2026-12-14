@@ -1,0 +1,8 @@
+{
+ "n_events": 200,
+ "t_ret_max_abs_diff_s": 0.0004976200651896079,
+ "in_view_at_ret_equal": true,
+ "observable_equal": true,
+ "new_view_G0_equal": true,
+ "new_view_G2_equal": true
+}

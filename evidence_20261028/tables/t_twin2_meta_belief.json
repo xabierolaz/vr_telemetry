@@ -1,0 +1,30 @@
+{
+  "script": "s33_twin2_belief.py",
+  "lambda_base": {
+    "LIVE": 0.08,
+    "OOF": 0.017,
+    "IFU": 0.37
+  },
+  "kappa": 0.1,
+  "r_max": 4.5,
+  "v_ifu": 0.55,
+  "seed_p015_TB103": 93030,
+  "selected": {
+    "r": 0,
+    "fi": 3,
+    "fid": "M_1_LiDAR+RGB",
+    "j": 0,
+    "pid": "T_B1",
+    "ka": 899,
+    "kb": 874
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "date": "2026-10-28 19:12:12"
+  },
+  "runtime_s": 28.5
+}

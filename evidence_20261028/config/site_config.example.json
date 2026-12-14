@@ -1,0 +1,251 @@
+{
+  "schema": "vrih_pipeline_b/site_config/1",
+  "synthetic": true,
+  "description": "PUBLIC SYNTHETIC EXAMPLE. A made-up site in the open North Atlantic (no infrastructure there): two corridors (8 distribution poles, 3 lattice towers) and three synthetic flights, consistent with examples/synthetic_demo. It lets every module that imports common.py load without the private local_data/site_config.json. Nothing computed with it is a result of the paper.",
+  "site_name": "synthetic example site (open sea, 45.0 N 30.0 W)",
+  "paths": {
+    "local": "examples/synthetic_demo/work/local",
+    "heavy": "examples/synthetic_demo/work/heavy",
+    "flights": "examples/synthetic_demo/work/flights"
+  },
+  "flight_order": [
+    "SYN_A1",
+    "SYN_A2",
+    "SYN_B1"
+  ],
+  "flights": {
+    "SYN_A1": {
+      "corridor": "A",
+      "traj": "examples/synthetic_demo/work/flights/trajectory_syn_a1.csv",
+      "terrain_msl": 120.0,
+      "h_top_m": 10.5,
+      "mount": [
+        24.0,
+        -31.0,
+        0.0
+      ],
+      "df_sync": 36,
+      "video": "examples/synthetic_demo/work/local/SYN_A1_VIDEO/video_syn_a1.mp4",
+      "lofo": "examples/synthetic_demo/work/flights/no_detector_weights.pt"
+    },
+    "SYN_A2": {
+      "corridor": "A",
+      "traj": "examples/synthetic_demo/work/flights/trajectory_syn_a2.csv",
+      "terrain_msl": 120.0,
+      "h_top_m": 10.5,
+      "mount": [
+        22.0,
+        -31.5,
+        0.0
+      ],
+      "df_sync": 34,
+      "video": "examples/synthetic_demo/work/local/SYN_A2_VIDEO/video_syn_a2.mp4",
+      "lofo": "examples/synthetic_demo/work/flights/no_detector_weights.pt"
+    },
+    "SYN_B1": {
+      "corridor": "B",
+      "traj": "examples/synthetic_demo/work/flights/trajectory_syn_b1.csv",
+      "terrain_msl": 180.0,
+      "h_top_m": 26.0,
+      "mount": [
+        35.0,
+        -32.5,
+        0.0
+      ],
+      "df_sync": 35,
+      "video": "examples/synthetic_demo/work/local/SYN_B1_VIDEO/video_syn_b1.mp4",
+      "lofo": "examples/synthetic_demo/work/flights/no_detector_weights.pt"
+    }
+  },
+  "corridor_gate": {
+    "A": {
+      "lat0": 45.002081,
+      "lon0": -29.999481,
+      "lat1": 44.997963,
+      "lon1": -30.000482,
+      "half_width_m": 36.0
+    },
+    "B": {
+      "lat0": 44.985611,
+      "lon0": -30.005406,
+      "lat1": 44.985584,
+      "lon1": -29.994594,
+      "half_width_m": 36.0
+    }
+  },
+  "supports": [
+    {
+      "id": "S_A1",
+      "corridor": "A",
+      "lat": 45.002037,
+      "lon": -29.999492,
+      "terrain_msl": 120.0,
+      "h_top_m": 10.5,
+      "type": "mv_distribution_pole",
+      "notes": "synthetic distribution pole"
+    },
+    {
+      "id": "S_A2",
+      "corridor": "A",
+      "lat": 45.001461,
+      "lon": -29.999604,
+      "terrain_msl": 120.0,
+      "h_top_m": 10.5,
+      "type": "mv_distribution_pole",
+      "notes": "synthetic distribution pole"
+    },
+    {
+      "id": "S_A3",
+      "corridor": "A",
+      "lat": 45.000886,
+      "lon": -29.999798,
+      "terrain_msl": 120.0,
+      "h_top_m": 10.5,
+      "type": "mv_distribution_pole",
+      "notes": "synthetic distribution pole"
+    },
+    {
+      "id": "S_A4",
+      "corridor": "A",
+      "lat": 45.00031,
+      "lon": -29.999885,
+      "terrain_msl": 120.0,
+      "h_top_m": 10.5,
+      "type": "mv_distribution_pole",
+      "notes": "synthetic distribution pole"
+    },
+    {
+      "id": "S_A5",
+      "corridor": "A",
+      "lat": 44.999734,
+      "lon": -30.000092,
+      "terrain_msl": 120.0,
+      "h_top_m": 10.5,
+      "type": "mv_distribution_pole",
+      "notes": "synthetic distribution pole"
+    },
+    {
+      "id": "S_A6",
+      "corridor": "A",
+      "lat": 44.999159,
+      "lon": -30.000197,
+      "terrain_msl": 120.0,
+      "h_top_m": 10.5,
+      "type": "mv_distribution_pole",
+      "notes": "synthetic distribution pole"
+    },
+    {
+      "id": "S_A7",
+      "corridor": "A",
+      "lat": 44.998583,
+      "lon": -30.000392,
+      "terrain_msl": 120.0,
+      "h_top_m": 10.5,
+      "type": "mv_distribution_pole",
+      "notes": "synthetic distribution pole"
+    },
+    {
+      "id": "S_A8",
+      "corridor": "A",
+      "lat": 44.998007,
+      "lon": -30.000471,
+      "terrain_msl": 120.0,
+      "h_top_m": 10.5,
+      "type": "mv_distribution_pole",
+      "notes": "synthetic distribution pole"
+    },
+    {
+      "id": "S_B1",
+      "corridor": "B",
+      "lat": 44.985611,
+      "lon": -30.005342,
+      "terrain_msl": 180.0,
+      "h_top_m": 26.0,
+      "type": "hv_lattice_tower",
+      "notes": "synthetic lattice tower"
+    },
+    {
+      "id": "S_B2",
+      "corridor": "B",
+      "lat": 44.985647,
+      "lon": -30.0,
+      "terrain_msl": 180.0,
+      "h_top_m": 26.0,
+      "type": "hv_lattice_tower",
+      "notes": "synthetic lattice tower"
+    },
+    {
+      "id": "S_B3",
+      "corridor": "B",
+      "lat": 44.985584,
+      "lon": -29.994658,
+      "terrain_msl": 180.0,
+      "h_top_m": 26.0,
+      "type": "hv_lattice_tower",
+      "notes": "synthetic lattice tower"
+    }
+  ],
+  "osm_bbox_swne": {
+    "A": [
+      44.994,
+      -30.008,
+      45.006,
+      -29.992
+    ],
+    "B": [
+      44.9796,
+      -30.012,
+      44.9916,
+      -29.988
+    ],
+    "A_wide": [
+      44.97,
+      -30.04,
+      45.03,
+      -29.96
+    ],
+    "A_sanity": [
+      44.994,
+      -30.008,
+      45.006,
+      -29.992
+    ]
+  },
+  "s40_self_test": {
+    "pose": {
+      "lat": 45.001,
+      "lon": -30.0,
+      "alt_msl": 167.1,
+      "yaw": 160.0,
+      "pitch": -3.0,
+      "roll": 2.0
+    },
+    "terrain_msl": 120.0
+  },
+  "s51_frustum_grid": {
+    "centre_default": [
+      45.0,
+      -30.0
+    ],
+    "centre_by_flight": {
+      "SYN_B1": [
+        44.985611,
+        -30.0
+      ]
+    },
+    "boundary_point": [
+      45.0005,
+      -30.0
+    ]
+  },
+  "notes": {
+    "s44_skyline_corridor_B": "synthetic site: no skyline note",
+    "s44_skyline_other": "synthetic site: no skyline note",
+    "rmf_corridor_A": "Corridor A: 8 synthetic distribution poles",
+    "rmf_corridor_B": "Corridor B: 3 synthetic lattice towers"
+  },
+  "lofo_training_videos": {
+    "m20_1r": "examples/synthetic_demo/work/local/SYN_A2_VIDEO/video_syn_a2.mp4",
+    "m1_b": "examples/synthetic_demo/work/local/SYN_B1_VIDEO/video_syn_b1.mp4"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "script": "s72_wire_bitrate_G.py",
+  "agent": "T3",
+  "template": "s70_wire_bitrate.py (unmodified)",
+  "mission_s": 619.06,
+  "durations_s": {
+    "M_20_1RR": 69.2,
+    "M_20_1R": 65.22,
+    "M_20_1": 186.22,
+    "M_1_LiDAR+RGB": 298.42
+  },
+  "pose_rate_hz": 19.407,
+  "pose_size_B_mean": 221.13,
+  "obstacle_size_B_mean": 575.27,
+  "n_datagrams": {
+    "dense_feed_s70": 486,
+    "dense_G_feed": 612,
+    "dense_G_all_boxes": 748,
+    "dense_G_assoc_only": 224
+  },
+  "dense_G_per_flight": {
+    "M_20_1RR": 146,
+    "M_20_1R": 6,
+    "M_20_1": 53,
+    "M_1_LiDAR+RGB": 407
+  },
+  "dense_G_twin_clock_s73": 611,
+  "note": "dense_G_feed = one datagram per tick with >= 1 horizon/range-gated box, no geofence (G primary chain)",
+  "header_B": 40,
+  "inputs": {
+    "reproducibility\\degradation_benchmark\\unstripped_uav_pose_20hz_packets.jsonl": "2ff732e815749eba0553295d4bb9ceb2f3cb568ea8aa372d499db82febdc75eb",
+    "reproducibility\\degradation_benchmark\\unstripped_lean_wire_packets.jsonl": "b9b7004bf8f637404fdf8bff0336cc39806841a068282bebc93d9b1654b2c48a",
+    "local_data\\evidence_20261028\\dense_detections_geolocated.csv": "07e1cea7a70d75a57352c7705fc904df2b199bed562c53ce1aeacfccdaa7565e",
+    "local_data\\evidence_20261028\\G\\geo_obs.csv": "51de2b634a4831f94e10122eaf77e1c92c7e64389692582ac73f6b380a5bc4a8",
+    "local_data\\evidence_20261028\\T3\\dense_G_detections.csv": "d2792b1adbde56cf2a716da1f793f1eded83bb2a5ac4447f19fb54b3ff62cc5d"
+  }
+}

@@ -1,0 +1,38 @@
+\begin{table*}[t]
+\centering\scriptsize
+\caption{Video vs.\ twin under one shared channel realisation per rollout (replay of the measured C2-uplink outage trace aligned with the window, 500\,kbps target), 50 Monte Carlo rollouts per clip, mean [95\,\% CI]. Task: video = YOLOE-26s-seg hit (IoU$\ge$0.25) on the displayed picture, counted only if the picture is $\le\tau_s=1$\,s old; twin = an in-frustum support shown LIVE. Stale display: video = displayed picture older than $\tau_s$; twin = no in-frustum support confirmed in the last $\tau_s$. Stale without cue: share of instants showing stale information with no staleness indication. Trace replay: agent C's \texttt{TraceChannel} (s64) on the outage trace of the C2 MAVLink uplink of the same flight ($\approx$1\,s resolution, unobservable intervals loss-free); not a per-packet trace of the video link.}
+\label{tab:video-degradation-trace-aligned}
+\begin{tabular}{llrlllll}
+\toprule
+Clip & Stream & Lossless task (\%) & Task under loss (\%) & Frozen (\%) & PSNR-Y$<$30\,dB (\%) & Stale display (\%) & Stale without cue (\%) \\
+\midrule
+A1 & H.264 (GOP 1 s) & 54.5 & 53.6 [53.6, 53.6] & 7.2 [7.2, 7.2] & 10.3 [10.3, 10.3] & 0.5 [0.5, 0.5] & 0.5 [0.5, 0.5] \\
+A1 & H.265 (GOP 1 s) & 75.0 & 63.4 [63.4, 63.4] & 10.5 [10.5, 10.5] & 10.5 [10.5, 10.5] & 1.0 [1.0, 1.0] & 1.0 [1.0, 1.0] \\
+A1 & H.264 intra-refresh & 37.5 & 26.8 [26.8, 26.8] & 10.0 [10.0, 10.0] & 11.0 [11.0, 11.0] & 0.5 [0.5, 0.5] & 0.5 [0.5, 0.5] \\
+A1 & H.264 + RS-FEC & 30.4 & 25.9 [25.9, 25.9] & 7.3 [7.3, 7.3] & 10.8 [10.8, 10.8] & 1.3 [1.3, 1.3] & 1.3 [1.3, 1.3] \\
+A1 & Twin, contract (R=1, real detector) & 100.0 & 98.2 [98.2, 98.2] & -- & -- & 1.0 [1.0, 1.0] & 0.0 [0.0, 0.0] (design 0) \\
+A1 & Twin, hold-last (same feed) & -- & -- & -- & -- & 1.0 [1.0, 1.0] & 1.0 [1.0, 1.0]  \\
+\midrule
+A2 & H.264 (GOP 1 s) & 3.3 & 0.0 [0.0, 0.0] & 24.8 [24.8, 24.8] & 33.0 [33.0, 33.0] & 6.5 [6.5, 6.5] & 6.5 [6.5, 6.5] \\
+A2 & H.265 (GOP 1 s) & 36.7 & 33.3 [33.3, 33.3] & 35.8 [35.8, 35.8] & 36.2 [36.2, 36.2] & 11.8 [11.8, 11.8] & 11.8 [11.8, 11.8] \\
+A2 & H.264 intra-refresh & 10.0 & 0.0 [0.0, 0.0] & 26.0 [26.0, 26.0] & 45.5 [45.5, 45.5] & 12.7 [12.7, 12.7] & 12.7 [12.7, 12.7] \\
+A2 & H.264 + RS-FEC & 3.3 & 6.7 [6.7, 6.7] & 24.8 [24.8, 24.8] & 32.8 [32.8, 32.8] & 7.0 [7.0, 7.0] & 7.0 [7.0, 7.0] \\
+A2 & Twin, contract (R=1, real detector) & 40.0 & 40.0 [40.0, 40.0] & -- & -- & 67.2 [67.2, 67.2] & 0.0 [0.0, 0.0] (design 0) \\
+A2 & Twin, hold-last (same feed) & -- & -- & -- & -- & 67.2 [67.2, 67.2] & 67.2 [67.2, 67.2]  \\
+\midrule
+A3 & H.264 (GOP 1 s) & 0.0 & 0.0 [0.0, 0.0] & 2.7 [2.6, 2.7] & 4.0 [3.7, 4.3] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] \\
+A3 & H.265 (GOP 1 s) & 14.3 & 14.3 [14.3, 14.3] & 4.8 [4.6, 4.9] & 4.8 [4.7, 5.0] & 0.1 [0.1, 0.2] & 0.1 [0.1, 0.2] \\
+A3 & H.264 intra-refresh & 0.0 & 0.0 [0.0, 0.0] & 3.3 [3.0, 3.6] & 8.9 [8.7, 9.0] & 0.0 [0.0, 0.1] & 0.0 [0.0, 0.1] \\
+A3 & H.264 + RS-FEC & 0.0 & 0.0 [0.0, 0.0] & 2.8 [2.7, 2.8] & 3.9 [3.8, 4.1] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] \\
+A3 & Twin, contract (R=1, real detector) & 85.7 & 85.7 [85.7, 85.7] & -- & -- & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] (design 0) \\
+A3 & Twin, hold-last (same feed) & -- & -- & -- & -- & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0]  \\
+\midrule
+B1 & H.264 (GOP 1 s) & 79.0 & 78.9 [78.9, 78.9] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] \\
+B1 & H.265 (GOP 1 s) & 94.7 & 94.7 [94.7, 94.7] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] \\
+B1 & H.264 intra-refresh & 66.8 & 66.8 [66.8, 66.8] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] \\
+B1 & H.264 + RS-FEC & 65.8 & 65.8 [65.8, 65.8] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] \\
+B1 & Twin, contract (R=1, real detector) & 99.0 & 99.0 [99.0, 99.0] & -- & -- & 1.5 [1.5, 1.5] & 0.0 [0.0, 0.0] (design 0) \\
+B1 & Twin, hold-last (same feed) & -- & -- & -- & -- & 1.5 [1.5, 1.5] & 1.5 [1.5, 1.5]  \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,85 @@
+frameset,variant,config,geom,gate,assoc,n_frames,n_assoc,n_unassoc,median,median_ci95_pass,mean,p95,n_eff_passes,flights,unassoc_nearest_err_median,corridor
+dense5hz,"Paper reproduction: authors' mount & dt, A4 authors' rule, hard-coded ROW, nearest GT",C0_authors,A4_authors,row_authors,nearest,486,486,0,12.67,"[11.08, 15.12]",15.24,27.57,9,3,,
+dense5hz,"Paper reproduction: authors' mount & dt, A4 authors' rule, hard-coded ROW, nearest GT [corridor A]",C0_authors,A4_authors,row_authors,nearest,134,134,0,16.01,"[12.78, 18.22]",16.92,27.52,6,2,,A
+dense5hz,"Paper reproduction: authors' mount & dt, A4 authors' rule, hard-coded ROW, nearest GT [corridor B]",C0_authors,A4_authors,row_authors,nearest,352,352,0,11.18,"[9.88, 11.62]",14.6,27.49,3,1,,B
+dense5hz,Authors' setting without geofence (nearest GT),C0_authors,A4_authors,none,nearest,593,593,0,14.73,"[12.24, 24.06]",60.14,524.68,10,4,,
+dense5hz,Authors' setting without geofence (nearest GT) [corridor A],C0_authors,A4_authors,none,nearest,197,197,0,19.6,"[14.67, 523.85]",141.78,573.84,7,3,,A
+dense5hz,Authors' setting without geofence (nearest GT) [corridor B],C0_authors,A4_authors,none,nearest,396,396,0,12.13,"[10.73, 15.12]",19.52,75.54,3,1,,B
+dense5hz,"Authors' setting without geofence, identity by reprojection",C0_authors,A4_authors,none,reproj3,593,220,373,14.77,"[12.14, 21.91]",17.44,53.8,9,3,16.55,
+dense5hz,"Authors' setting without geofence, identity by reprojection [corridor A]",C0_authors,A4_authors,none,reproj3,197,64,133,17.7,"[14.14, 52.21]",27.08,62.17,6,2,29.75,A
+dense5hz,"Authors' setting without geofence, identity by reprojection [corridor B]",C0_authors,A4_authors,none,reproj3,396,156,240,10.87,"[3.17, 12.78]",13.49,26.23,3,1,12.21,B
+dense5hz,"Authors' mount, single GT-free dt (F-32)",C1_authors_dtGF,A4_authors,none,reproj3,602,224,378,12.18,"[10.55, 21.86]",17.3,50.76,9,3,17.6,
+dense5hz,"Authors' mount, single GT-free dt (F-32) [corridor A]",C1_authors_dtGF,A4_authors,none,reproj3,199,64,135,12.06,"[10.16, 49.61]",23.0,56.52,6,2,33.14,A
+dense5hz,"Authors' mount, single GT-free dt (F-32) [corridor B]",C1_authors_dtGF,A4_authors,none,reproj3,403,160,243,12.52,"[8.27, 20.96]",15.02,26.15,3,1,13.11,B
+dense5hz,"A1' inverted legacy mount (155, -37), z=0 centre ray",C4_inverted,A3,none,reproj3,428,176,252,173.85,"[134.28, 304.05]",203.34,348.84,8,2,147.86,
+dense5hz,"A1' inverted legacy mount (155, -37), z=0 centre ray [corridor A]",C4_inverted,A3,none,reproj3,187,61,126,170.42,"[137.66, 320.90]",221.84,361.5,5,1,248.5,A
+dense5hz,"A1' inverted legacy mount (155, -37), z=0 centre ray [corridor B]",C4_inverted,A3,none,reproj3,241,115,126,178.44,"[107.46, 300.72]",193.53,335.61,3,1,146.85,B
+dense5hz,"A1'' nominal forward mount (0, -30), z=0 centre ray",C3_nominal,A3,none,reproj3,478,189,289,58.87,"[33.21, 76.04]",65.48,140.99,9,3,112.05,
+dense5hz,"A1'' nominal forward mount (0, -30), z=0 centre ray [corridor A]",C3_nominal,A3,none,reproj3,185,64,121,38.66,"[29.34, 71.39]",48.45,79.76,6,2,116.08,A
+dense5hz,"A1'' nominal forward mount (0, -30), z=0 centre ray [corridor B]",C3_nominal,A3,none,reproj3,293,125,168,65.5,"[42.38, 109.82]",74.19,146.89,3,1,109.95,B
+dense5hz,"Held-out mount, A3 z=0 centre ray",C2_heldout,A3,none,reproj3,606,224,382,19.87,"[5.50, 35.68]",21.45,50.08,9,3,38.36,
+dense5hz,"Held-out mount, A3 z=0 centre ray [corridor A]",C2_heldout,A3,none,reproj3,203,64,139,6.94,"[4.19, 36.92]",16.27,44.7,6,2,32.23,A
+dense5hz,"Held-out mount, A3 z=0 centre ray [corridor B]",C2_heldout,A3,none,reproj3,403,160,243,23.04,"[9.03, 33.50]",23.51,51.98,3,1,38.4,B
+dense5hz,"Held-out mount, A4 authors' rule (YOLOE full / LOFO h/H)",C2_heldout,A4_authors,none,reproj3,609,224,385,19.25,"[14.74, 26.97]",23.48,60.47,9,3,29.22,
+dense5hz,"Held-out mount, A4 authors' rule (YOLOE full / LOFO h/H) [corridor A]",C2_heldout,A4_authors,none,reproj3,203,64,139,15.47,"[14.46, 59.54]",27.99,64.22,6,2,31.35,A
+dense5hz,"Held-out mount, A4 authors' rule (YOLOE full / LOFO h/H) [corridor B]",C2_heldout,A4_authors,none,reproj3,406,160,246,21.16,"[10.81, 26.35]",21.68,32.21,3,1,28.47,B
+dense5hz,"Held-out mount, A4 h/H rule for both detectors",C2_heldout,A4_hfrac,none,reproj3,608,223,385,19.61,"[16.50, 27.89]",25.9,69.35,9,3,28.89,
+dense5hz,"Held-out mount, A4 h/H rule for both detectors [corridor A]",C2_heldout,A4_hfrac,none,reproj3,203,64,139,17.09,"[15.20, 66.40]",31.05,69.92,6,2,25.61,A
+dense5hz,"Held-out mount, A4 h/H rule for both detectors [corridor B]",C2_heldout,A4_hfrac,none,reproj3,405,159,246,22.09,"[10.81, 26.46]",23.83,52.04,3,1,29.05,B
+dense5hz,"PRIMARY: held-out mount, A4 base-contact for both, no geofence, reprojection tau=3 deg",C2_heldout,A4_full,none,reproj3,612,224,388,19.25,"[14.72, 26.92]",23.08,59.53,9,3,30.25,
+dense5hz,"PRIMARY: held-out mount, A4 base-contact for both, no geofence, reprojection tau=3 deg [corridor A]",C2_heldout,A4_full,none,reproj3,205,64,141,15.39,"[14.32, 59.54]",27.97,64.22,6,2,55.77,A
+dense5hz,"PRIMARY: held-out mount, A4 base-contact for both, no geofence, reprojection tau=3 deg [corridor B]",C2_heldout,A4_full,none,reproj3,407,160,247,20.76,"[10.81, 26.17]",21.13,31.98,3,1,29.7,B
+dense5hz,"  same, association tau=5 deg",C2_heldout,A4_full,none,reproj5,612,311,301,19.62,"[14.90, 29.48]",24.64,60.77,9,3,34.05,
+dense5hz,"  same, association tau=5 deg [corridor A]",C2_heldout,A4_full,none,reproj5,205,100,105,15.97,"[14.49, 59.45]",30.78,64.77,6,2,148.06,A
+dense5hz,"  same, association tau=5 deg [corridor B]",C2_heldout,A4_full,none,reproj5,407,211,196,21.52,"[14.10, 26.77]",21.73,33.42,3,1,30.87,B
+dense5hz,"  same, association tau=8 deg",C2_heldout,A4_full,none,reproj8,612,479,133,23.56,"[16.23, 34.24]",26.83,58.98,9,3,120.31,
+dense5hz,"  same, association tau=8 deg [corridor A]",C2_heldout,A4_full,none,reproj8,205,133,72,16.55,"[14.62, 55.25]",32.75,64.4,6,2,522.15,A
+dense5hz,"  same, association tau=8 deg [corridor B]",C2_heldout,A4_full,none,reproj8,407,346,61,24.32,"[19.61, 29.48]",24.56,38.87,3,1,59.48,B
+dense5hz,"  same, OSM power-line ROW gate (corridor B only)",C2_heldout,A4_full,osm,reproj3,605,224,381,19.25,"[14.72, 26.92]",23.08,59.53,9,3,29.7,
+dense5hz,"  same, OSM power-line ROW gate (corridor B only) [corridor A]",C2_heldout,A4_full,osm,reproj3,205,64,141,15.39,"[14.32, 59.54]",27.97,64.22,6,2,55.77,A
+dense5hz,"  same, OSM power-line ROW gate (corridor B only) [corridor B]",C2_heldout,A4_full,osm,reproj3,400,160,240,20.76,"[10.81, 26.17]",21.13,31.98,3,1,29.25,B
+dense5hz,"In-sample box-fitted mount (aliased), A4 base-contact",C5_insample_box,A4_full,none,reproj3,580,222,358,13.23,"[7.18, 21.38]",15.75,31.99,9,3,14.93,
+dense5hz,"In-sample box-fitted mount (aliased), A4 base-contact [corridor A]",C5_insample_box,A4_full,none,reproj3,179,64,115,8.68,"[4.28, 27.55]",16.23,52.15,6,2,122.33,A
+dense5hz,"In-sample box-fitted mount (aliased), A4 base-contact [corridor B]",C5_insample_box,A4_full,none,reproj3,401,158,243,13.71,"[8.68, 20.64]",15.55,26.44,3,1,12.52,B
+authors619,"Paper reproduction: authors' mount & dt, A4 authors' rule, hard-coded ROW, nearest GT",C0_authors,A4_authors,row_authors,nearest,258,258,0,13.32,"[8.48, 17.68]",14.56,26.98,7,3,,
+authors619,"Paper reproduction: authors' mount & dt, A4 authors' rule, hard-coded ROW, nearest GT [corridor A]",C0_authors,A4_authors,row_authors,nearest,157,157,0,17.11,"[15.89, 22.35]",17.76,28.45,4,2,,A
+authors619,"Paper reproduction: authors' mount & dt, A4 authors' rule, hard-coded ROW, nearest GT [corridor B]",C0_authors,A4_authors,row_authors,nearest,101,101,0,9.18,"[7.06, 10.69]",9.57,17.62,3,1,,B
+authors619,Authors' setting without geofence (nearest GT),C0_authors,A4_authors,none,nearest,315,315,0,15.75,"[10.32, 24.93]",50.1,430.56,8,4,,
+authors619,Authors' setting without geofence (nearest GT) [corridor A],C0_authors,A4_authors,none,nearest,197,197,0,18.86,"[16.37, 83.58]",68.03,524.17,5,3,,A
+authors619,Authors' setting without geofence (nearest GT) [corridor B],C0_authors,A4_authors,none,nearest,118,118,0,10.06,"[7.06, 13.62]",20.17,92.44,3,1,,B
+authors619,"Authors' setting without geofence, identity by reprojection",C0_authors,A4_authors,none,reproj3,315,101,214,14.73,"[9.26, 51.21]",22.48,60.9,6,3,18.9,
+authors619,"Authors' setting without geofence, identity by reprojection [corridor A]",C0_authors,A4_authors,none,reproj3,197,63,134,17.91,"[15.38, 55.67]",30.45,61.37,4,2,23.02,A
+authors619,"Authors' setting without geofence, identity by reprojection [corridor B]",C0_authors,A4_authors,none,reproj3,118,38,80,9.04,"[5.18, 11.03]",9.26,16.57,2,1,10.15,B
+authors619,"Authors' mount, single GT-free dt (F-32)",C1_authors_dtGF,A4_authors,none,reproj3,316,101,215,11.34,"[7.87, 49.09]",19.87,55.19,6,3,19.35,
+authors619,"Authors' mount, single GT-free dt (F-32) [corridor A]",C1_authors_dtGF,A4_authors,none,reproj3,198,63,135,12.25,"[11.07, 51.39]",26.55,55.68,4,2,23.52,A
+authors619,"Authors' mount, single GT-free dt (F-32) [corridor B]",C1_authors_dtGF,A4_authors,none,reproj3,118,38,80,7.83,"[6.61, 12.44]",8.79,13.95,2,1,11.75,B
+authors619,"A1' inverted legacy mount (155, -37), z=0 centre ray",C4_inverted,A3,none,reproj3,205,71,134,170.25,"[136.19, 338.86]",224.39,361.87,5,2,69.51,
+authors619,"A1' inverted legacy mount (155, -37), z=0 centre ray [corridor A]",C4_inverted,A3,none,reproj3,158,58,100,157.06,"[130.62, 347.66]",201.13,361.77,3,1,43.68,A
+authors619,"A1' inverted legacy mount (155, -37), z=0 centre ray [corridor B]",C4_inverted,A3,none,reproj3,47,13,34,327.41,"[310.10, 357.34]",328.18,360.07,2,1,102.35,B
+authors619,"A1'' nominal forward mount (0, -30), z=0 centre ray",C3_nominal,A3,none,reproj3,259,80,179,63.34,"[30.04, 97.21]",62.71,163.11,6,3,110.16,
+authors619,"A1'' nominal forward mount (0, -30), z=0 centre ray [corridor A]",C3_nominal,A3,none,reproj3,186,63,123,33.72,"[29.00, 73.26]",47.14,101.22,4,2,89.27,A
+authors619,"A1'' nominal forward mount (0, -30), z=0 centre ray [corridor B]",C3_nominal,A3,none,reproj3,73,17,56,104.38,"[95.75, 173.43]",120.42,184.52,2,1,136.41,B
+authors619,"Held-out mount, A3 z=0 centre ray",C2_heldout,A3,none,reproj3,316,101,215,31.89,"[4.32, 38.63]",24.37,45.21,6,3,30.67,
+authors619,"Held-out mount, A3 z=0 centre ray [corridor A]",C2_heldout,A3,none,reproj3,198,63,135,5.71,"[3.86, 39.17]",16.36,44.05,4,2,25.1,A
+authors619,"Held-out mount, A3 z=0 centre ray [corridor B]",C2_heldout,A3,none,reproj3,118,38,80,36.3,"[33.77, 39.78]",37.65,49.76,2,1,38.57,B
+authors619,"Held-out mount, A4 authors' rule (YOLOE full / LOFO h/H)",C2_heldout,A4_authors,none,reproj3,316,101,215,20.69,"[14.46, 59.62]",28.0,63.07,6,3,27.16,
+authors619,"Held-out mount, A4 authors' rule (YOLOE full / LOFO h/H) [corridor A]",C2_heldout,A4_authors,none,reproj3,198,63,135,15.28,"[14.29, 61.04]",31.84,63.7,4,2,21.44,A
+authors619,"Held-out mount, A4 authors' rule (YOLOE full / LOFO h/H) [corridor B]",C2_heldout,A4_authors,none,reproj3,118,38,80,21.7,"[21.34, 22.82]",21.64,24.25,2,1,28.76,B
+authors619,"Held-out mount, A4 h/H rule for both detectors",C2_heldout,A4_hfrac,none,reproj3,316,101,215,20.69,"[16.64, 65.93]",30.05,68.61,6,3,26.31,
+authors619,"Held-out mount, A4 h/H rule for both detectors [corridor A]",C2_heldout,A4_hfrac,none,reproj3,198,63,135,17.02,"[16.51, 67.18]",35.12,68.78,4,2,19.86,A
+authors619,"Held-out mount, A4 h/H rule for both detectors [corridor B]",C2_heldout,A4_hfrac,none,reproj3,118,38,80,21.7,"[21.34, 22.82]",21.64,24.25,2,1,28.99,B
+authors619,"PRIMARY: held-out mount, A4 base-contact for both, no geofence, reprojection tau=3 deg",C2_heldout,A4_full,none,reproj3,317,101,216,20.69,"[14.46, 59.62]",27.94,63.07,6,3,27.24,
+authors619,"PRIMARY: held-out mount, A4 base-contact for both, no geofence, reprojection tau=3 deg [corridor A]",C2_heldout,A4_full,none,reproj3,199,63,136,15.16,"[14.29, 61.04]",31.75,63.7,4,2,22.69,A
+authors619,"PRIMARY: held-out mount, A4 base-contact for both, no geofence, reprojection tau=3 deg [corridor B]",C2_heldout,A4_full,none,reproj3,118,38,80,21.7,"[21.34, 22.82]",21.64,24.25,2,1,29.18,B
+authors619,"  same, association tau=5 deg",C2_heldout,A4_full,none,reproj5,317,162,155,21.91,"[14.58, 57.07]",31.22,63.98,6,3,34.16,
+authors619,"  same, association tau=5 deg [corridor A]",C2_heldout,A4_full,none,reproj5,199,113,86,16.61,"[14.22, 60.09]",34.94,64.28,4,2,34.37,A
+authors619,"  same, association tau=5 deg [corridor B]",C2_heldout,A4_full,none,reproj5,118,49,69,22.34,"[21.34, 24.32]",22.63,26.98,2,1,34.16,B
+authors619,"  same, association tau=8 deg",C2_heldout,A4_full,none,reproj8,317,247,70,26.31,"[15.20, 52.79]",32.58,63.19,7,3,92.26,
+authors619,"  same, association tau=8 deg [corridor A]",C2_heldout,A4_full,none,reproj8,199,154,45,43.89,"[14.35, 55.00]",36.24,64.07,4,2,93.22,A
+authors619,"  same, association tau=8 deg [corridor B]",C2_heldout,A4_full,none,reproj8,118,93,25,24.82,"[21.33, 36.24]",26.53,38.18,3,1,92.11,B
+authors619,"  same, OSM power-line ROW gate (corridor B only)",C2_heldout,A4_full,osm,reproj3,315,101,214,20.69,"[14.46, 59.62]",27.94,63.07,6,3,27.2,
+authors619,"  same, OSM power-line ROW gate (corridor B only) [corridor A]",C2_heldout,A4_full,osm,reproj3,199,63,136,15.16,"[14.29, 61.04]",31.75,63.7,4,2,22.69,A
+authors619,"  same, OSM power-line ROW gate (corridor B only) [corridor B]",C2_heldout,A4_full,osm,reproj3,116,38,78,21.7,"[21.34, 22.82]",21.64,24.25,2,1,28.76,B
+authors619,"In-sample box-fitted mount (aliased), A4 base-contact",C5_insample_box,A4_full,none,reproj3,280,101,179,9.21,"[4.62, 17.72]",13.29,35.93,6,3,10.54,
+authors619,"In-sample box-fitted mount (aliased), A4 base-contact [corridor A]",C5_insample_box,A4_full,none,reproj3,162,63,99,7.09,"[3.91, 28.41]",14.8,62.02,4,2,10.57,A
+authors619,"In-sample box-fitted mount (aliased), A4 base-contact [corridor B]",C5_insample_box,A4_full,none,reproj3,118,38,80,10.27,"[9.54, 12.25]",10.79,14.26,2,1,10.35,B

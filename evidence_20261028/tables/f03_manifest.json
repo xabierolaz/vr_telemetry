@@ -1,0 +1,62 @@
+{
+  "input": "D:\\UPNA\\papers\\vrih_pipeline_b\\reproducibility\\multiflight_geolocation_errors.csv",
+  "sha256": "7467cf70fa2f1432749a9eb59e29bd1d306ad20176840816acf5c410971077f8",
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0",
+  "pandas": "3.1.0",
+  "numpy": "2.5.4",
+  "a3a4_mixed": {
+    "est": -26.07669260700391,
+    "se": 2.0030606819136185,
+    "p": 9.613500230904289e-39,
+    "ci90": [
+      -29.37172742875181,
+      -22.78165778525601
+    ],
+    "tost_equiv": false,
+    "converged": true,
+    "n_obs": 514,
+    "n_flights": 3,
+    "n_blocks": 15
+  },
+  "det_mixed": {
+    "est": -0.7568888888888898,
+    "se": 0.5385855083883162,
+    "p": 0.15992399019494086,
+    "ci90": [
+      -1.64286205018767,
+      0.1290842724098903
+    ],
+    "tost_equiv": true,
+    "converged": true,
+    "n_obs": 270,
+    "n_flights": 3,
+    "n_blocks": 10
+  },
+  "a3a4_mixed_slope": {
+    "est": -29.03411152656439,
+    "se": 11.630946139582973,
+    "p": 0.012550308744573397,
+    "ci90": [
+      -48.16701792617838,
+      -9.901205126950401
+    ],
+    "tost_equiv": false,
+    "converged": true,
+    "n_blocks": 15
+  },
+  "det_mixed_slope": {
+    "est": -3.6959015278298115,
+    "se": 3.1285058344796712,
+    "p": 0.23745848776798228,
+    "ci90": [
+      -8.842293625548871,
+      1.4504905698892476
+    ],
+    "tost_equiv": false,
+    "converged": true,
+    "n_blocks": 10
+  },
+  "n_blocks_a3a4": 15,
+  "n_blocks_det": 10
+}

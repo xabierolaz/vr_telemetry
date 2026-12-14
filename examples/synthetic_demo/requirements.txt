@@ -1,0 +1,9 @@
+# Minimal environment of the synthetic demo (examples/synthetic_demo/run_demo.py), Python >= 3.10.
+# Tested with Python 3.12.6 and the versions in brackets.
+numpy>=1.26          # [2.5.2]
+scipy>=1.11          # [1.18.1]  Hungarian assignment (linear_sum_assignment), t quantiles
+pandas>=2.1          # [3.1.0]
+# video arm only (skip it with --no-video):
+opencv-python-headless>=4.8   # [5.0.0]
+av>=12               # PyAV, libavcodec decoding [19.0.2]
+# plus an ffmpeg executable with libx264 on PATH (system package; tested with ffmpeg 8.1.2)

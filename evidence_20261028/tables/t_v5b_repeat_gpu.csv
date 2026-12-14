@@ -1,0 +1,5 @@
+ident_mem,n_rollouts,rollouts_with_tp_diff,max_abs_tp_diff,rollouts_with_fa_diff,recall_h264_500_v4,recall_h264_500_rerun,recall_h264_500_delta_pp,recall_h264_500_delta_max_rep_pp,recall_h265_500_v4,recall_h265_500_rerun,recall_h265_500_delta_pp,recall_h265_500_delta_max_rep_pp
+B/W0,1200,0,0,1,32.9895,32.9895,0.0000,0.0000,38.4406,38.4406,0.0000,0.0000
+B/W1,1200,0,0,1,43.2976,43.2976,0.0000,0.0000,44.4637,44.4637,0.0000,0.0000
+R3/W0,1200,0,0,1,10.7718,10.7718,0.0000,0.0000,17.3512,17.3512,0.0000,0.0000
+R3/W1,1200,0,0,1,19.9937,19.9937,0.0000,0.0000,25.1903,25.1903,0.0000,0.0000

@@ -1,0 +1,20 @@
+{
+  "n_ticks": 3006,
+  "n_mc": 50,
+  "cost_us_per_entity_tick": {
+    "Bernoulli": 0.0665111632633654,
+    "Persistence": 0.07528603832469144,
+    "EpiR1": 0.0
+  },
+  "inputs": {
+    "D:\\UPNA\\papers\\vrih_pipeline_b\\reproducibility\\multiflight_detections_lofo.jsonl": "f9d642d06a7f430507c64175b07644df0929677a5aca9eea70b4fd55ba224cfd",
+    "D:\\UPNA\\papers\\vrih_pipeline_b\\reproducibility\\flights\\corridor_ground_truth.csv": "8ad8fd2eccec2a3c99aeb041f4bfa6b59cc76745928342bbf789fd8520795951",
+    "D:\\UPNA\\papers\\vrih_pipeline_b\\local_data\\evidence_20261028\\dense_candidates_5hz.json": "78f2436059d0c04bdf3725a08f5c821a56b6f105275e2ed398cf3279f24a2dea",
+    "D:\\UPNA\\papers\\vrih_pipeline_b\\reproducibility\\flights\\trajectory_m20_1rr.csv": "7e376d6af4b4cb6a2d65e0d637a5c5489772d38d421c82f0dcbc83f3b3950feb",
+    "D:\\UPNA\\papers\\vrih_pipeline_b\\reproducibility\\flights\\trajectory_m20_1r.csv": "bbbe26d338504a024ede0aa7e2ce0023b84e513287b30505a8aa3bfc7e81a287",
+    "D:\\UPNA\\papers\\vrih_pipeline_b\\reproducibility\\flights\\trajectory_m20_1.csv": "d6ae281df8aff4e517730fb0f6a8203fc58a8dd0bd530f2700bdd0d6043b7900",
+    "D:\\UPNA\\papers\\vrih_pipeline_b\\reproducibility\\flights\\trajectory_m1_lidar_rgb.csv": "b24b30969c13342adf16f41120c58ada3bf16337fbaabdda2352f3a72fa6867b"
+  },
+  "numpy": "2.5.2",
+  "runtime_s": 91.3
+}

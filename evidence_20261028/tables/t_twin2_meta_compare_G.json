@@ -1,0 +1,102 @@
+{
+  "script": "s79_twinG_compare.py",
+  "agent": "T3",
+  "feed_stats": {
+    "dense": {
+      "P_D_empirical": 0.5266075388026608,
+      "hits": 475,
+      "post_disc_inF": 902,
+      "U": 5504,
+      "U_F": 1176,
+      "U_O": 4328,
+      "ticks": 3006,
+      "det_ticks": 486,
+      "passes": 9,
+      "supports_discovered": 9,
+      "supports": "P1;P2;P3;P4;P6;P9;T_B1;T_B2;T_B3"
+    },
+    "dense_G": {
+      "P_D_empirical": 0.35782747603833864,
+      "hits": 224,
+      "post_disc_inF": 626,
+      "U": 5452,
+      "U_F": 1185,
+      "U_O": 4267,
+      "ticks": 2989,
+      "det_ticks": 224,
+      "passes": 9,
+      "supports_discovered": 9,
+      "supports": "P1;P10;P2;P3;P4;P6;T_B1;T_B2;T_B3"
+    }
+  },
+  "pareto_zones": [
+    {
+      "condition": "C0",
+      "feed": "dense",
+      "dominated_UNW_axis": "",
+      "dominated_UNWloss_axis": "AoI2;AoI5;AoI10;AoI30;EpiR1;EpiR2;Bernoulli;Persistence;EpiPD"
+    },
+    {
+      "condition": "C0",
+      "feed": "dense_G",
+      "dominated_UNW_axis": "",
+      "dominated_UNWloss_axis": "AoI2;AoI5;AoI10;AoI30;EpiR1;EpiR2;Bernoulli;Persistence;EpiPD"
+    },
+    {
+      "condition": "Ccal",
+      "feed": "dense",
+      "dominated_UNW_axis": "EpiR2",
+      "dominated_UNWloss_axis": "EpiR2"
+    },
+    {
+      "condition": "Ccal",
+      "feed": "dense_G",
+      "dominated_UNW_axis": "EpiR2",
+      "dominated_UNWloss_axis": "EpiR2"
+    },
+    {
+      "condition": "Ctrace_shift",
+      "feed": "dense",
+      "dominated_UNW_axis": "EpiR2",
+      "dominated_UNWloss_axis": "AoI30;EpiR1;EpiR2"
+    },
+    {
+      "condition": "Ctrace_shift",
+      "feed": "dense_G",
+      "dominated_UNW_axis": "EpiR2",
+      "dominated_UNWloss_axis": "EpiR2;Bernoulli"
+    },
+    {
+      "condition": "C1",
+      "feed": "dense",
+      "dominated_UNW_axis": "EpiR2",
+      "dominated_UNWloss_axis": "EpiR2"
+    },
+    {
+      "condition": "C1",
+      "feed": "dense_G",
+      "dominated_UNW_axis": "EpiR2",
+      "dominated_UNWloss_axis": "EpiR2"
+    },
+    {
+      "condition": "Cstress",
+      "feed": "dense",
+      "dominated_UNW_axis": "EpiR2",
+      "dominated_UNWloss_axis": "EpiR2"
+    },
+    {
+      "condition": "Cstress",
+      "feed": "dense_G",
+      "dominated_UNW_axis": "EpiR2",
+      "dominated_UNWloss_axis": "EpiR2"
+    }
+  ],
+  "inputs_sha256": {
+    "T/twin2_cal_per_rollout.csv": "79c5b47354d727dd0909ba3560420bf635b28cd5b45eefc969c5ed3262dfc499",
+    "T3/stage_s74/twin2_cal_per_rollout.csv": "2486d74244584b985be11f2a346ef23afb0ac27c5633615d57f7c58d858a8641",
+    "T/timelines_T.pkl": "b0e84ab067f3ca7143c6442279418271d4593210de9351fc8b5ef44327ef8d33",
+    "T3/timelines_G.pkl": "f2dee33e9ea621564782b1f47bd18161cfa995fa2c59e102eec97fab86caa507",
+    "tables/t_twin2_pareto_cal.csv": "b46022c3115b2a88160e05adc548cc6611e35f3332141e48b27ab8060fa80177",
+    "tables/t_twin2_pareto_cal_G.csv": "55b069888610b68ca9761e877ef9bc03f25f62c809142fce9c4f77c4a4638b1b"
+  }
+}

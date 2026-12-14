@@ -1,0 +1,7 @@
+n_proxies,frames_python,frame_ms_mean_engine_delta,frame_ms_p95_engine_delta,fps_mean,python_setter_update_ms_mean,python_setter_update_ms_p95,update_us_per_proxy,csv_file,csv_frames,csv_FrameTime_median_ms,csv_FrameTime_p95_ms,csv_GameThreadTime_median_ms,csv_GameThreadTime_p95_ms,csv_RenderThreadTime_median_ms,csv_RenderThreadTime_p95_ms,csv_RHIThreadTime_median_ms,csv_RHIThreadTime_p95_ms,csv_GPUTime_median_ms,csv_GPUTime_p95_ms,share_of_16.67ms_python_update
+0,600,24.994,28.719,40.01,0.0026,0.0039,,Profile(20261028_113110).csv,600,25.012,28.689,48.781,48.781,23.517,23.517,0.65,0.65,0.05,0.104,0.02
+1,600,22.247,27.093,44.95,0.1173,0.1864,117.34,Profile(20261028_113131).csv,600,21.334,27.105,48.781,48.781,23.517,23.517,0.65,0.65,0.077,0.138,0.7
+10,600,22.191,25.042,45.06,0.2774,0.4287,27.74,Profile(20261028_113150).csv,600,21.774,24.981,48.781,48.781,23.517,23.517,0.65,0.65,0.061,0.102,1.66
+50,600,23.546,26.83,42.47,0.8548,1.3247,17.1,Profile(20261028_113209).csv,600,23.108,26.579,48.781,48.781,23.517,23.517,0.65,0.65,0.088,0.17,5.13
+100,600,25.155,28.231,39.75,1.587,2.3871,15.87,Profile(20261028_113229).csv,600,24.75,28.364,48.781,48.781,23.517,23.517,0.65,0.65,0.108,0.251,9.52
+200,600,28.412,32.068,35.2,3.1509,4.6673,15.75,Profile(20261028_113251).csv,385,27.883,31.799,48.781,48.781,23.517,23.517,0.65,0.65,0.153,0.374,18.91

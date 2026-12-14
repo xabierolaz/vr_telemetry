@@ -1,0 +1,52 @@
+{
+  "script": "s141_t5_uncertainty.py",
+  "agent": "T5",
+  "B": 2000,
+  "seeds": {
+    "pass": 140140,
+    "hier": 140141
+  },
+  "checks": {
+    "Ccal_breakeven_EpiR1_vs_HoldLast": 1.139,
+    "Ccal_breakeven_EpiPD_vs_HoldLast": 1.144,
+    "Ccal_breakeven_EpiPD_vs_EpiR1": 0.993,
+    "Ccell_breakeven_EpiR1_vs_HoldLast": 0.928,
+    "paper_cost_analysis_json": {
+      "Ccal|a_breakeven_EpiR1_vs_HoldLast": 1.138,
+      "Ccal|a_breakeven_EpiPD_vs_HoldLast": 1.144,
+      "Ccal|a_breakeven_EpiPD_vs_EpiR1": 0.989,
+      "Ccell|a_breakeven_EpiR1_vs_HoldLast": 0.928,
+      "Ccell|a_breakeven_EpiPD_vs_HoldLast": 0.925,
+      "Ccell|a_breakeven_EpiPD_vs_EpiR1": 1.0
+    },
+    "Ccal_seq_d=0.01_equals_s120": true,
+    "Ccell_seq_d=0.01_equals_s120": false,
+    "Ccal_seq_d=0.1_equals_s120": true,
+    "Ccell_seq_d=0.1_equals_s120": true,
+    "Ccal_seq_d=1.0_equals_s120": true,
+    "Ccell_seq_d=1.0_equals_s120": true,
+    "Ccal_seq_d=10.0_equals_s120": true,
+    "Ccell_seq_d=10.0_equals_s120": true,
+    "Ccal_UNW_EpiR1_point": 3.9848,
+    "Ccal_NUIS_EpiR1_pass_ci_this_engine": [
+      0.913,
+      11.092
+    ]
+  },
+  "strata_sizes": {
+    "supF": 16,
+    "supO": 6,
+    "ph": 20,
+    "none": 11
+  },
+  "flights": [
+    "M_20_1RR",
+    "M_20_1R",
+    "M_20_1",
+    "M_1_LiDAR+RGB"
+  ],
+  "inputs_sha256": {
+    "T5/s140_sim.pkl": "169a9c0ced1b89b5264368f1c5e9ca767bfd67fb14d028026f2757f92736a472"
+  },
+  "runtime_s": 2.3
+}

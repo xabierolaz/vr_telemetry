@@ -1,0 +1,179 @@
+{
+  "script": "s84_twinB_main.py",
+  "agent": "T4",
+  "identity": "blind on-board 35 m consolidation (s40.consolidate_tracks, min_obs=1), online medoid transmitted; GT only for scoring (two-stage Hungarian, 35 m, fixed lossless)",
+  "tracks": {
+    "M_20_1RR": {
+      "n": 5,
+      "roles": [
+        "phantom",
+        "assigned",
+        "assigned",
+        "assigned",
+        "phantom"
+      ],
+      "sup_set": {
+        "P2": [
+          3
+        ],
+        "P3": [
+          2
+        ],
+        "P4": [
+          1
+        ]
+      }
+    },
+    "M_20_1R": {
+      "n": 2,
+      "roles": [
+        "phantom",
+        "assigned"
+      ],
+      "sup_set": {
+        "P9": [
+          1
+        ]
+      }
+    },
+    "M_20_1": {
+      "n": 7,
+      "roles": [
+        "phantom",
+        "phantom",
+        "phantom",
+        "phantom",
+        "phantom",
+        "phantom",
+        "phantom"
+      ],
+      "sup_set": {}
+    },
+    "M_1_LiDAR+RGB": {
+      "n": 16,
+      "roles": [
+        "duplicate",
+        "assigned",
+        "assigned",
+        "phantom",
+        "phantom",
+        "phantom",
+        "assigned",
+        "phantom",
+        "phantom",
+        "phantom",
+        "phantom",
+        "phantom",
+        "phantom",
+        "duplicate",
+        "phantom",
+        "duplicate"
+      ],
+      "sup_set": {
+        "T_B1": [
+          6,
+          13
+        ],
+        "T_B2": [
+          2,
+          0,
+          15
+        ],
+        "T_B3": [
+          1
+        ]
+      }
+    }
+  },
+  "calibration": {
+    "label": "Ccal",
+    "p": 0.057905427650189634,
+    "TB": 2.3919127990828937,
+    "name": "trace-calibrated (pooled airborne SMM)",
+    "p_ci95": [
+      0.02943903899298727,
+      0.10333544653474608
+    ],
+    "T_B_ci95": [
+      1.1222604190613894,
+      4.308869380063769
+    ],
+    "source": "tables/t_channel_calibration.json sha256=a468855fd60744dc4bd614ef98f74756ae8a95b59924222eab0c9991664f65ab",
+    "stress": {
+      "label": "Cstress",
+      "p": 0.2463453625980673,
+      "TB": 3.961379719127874,
+      "p_ci95": [
+        0.10671444548019438,
+        0.4396169595640981
+      ],
+      "T_B_ci95": [
+        1.2718084322096077,
+        9.588251011525161
+      ],
+      "name": "measured stress: M_20_1 trajectory window (SMM)"
+    }
+  },
+  "cfg": {
+    "tau_s": 1.0,
+    "margin": 4.0,
+    "k_int": 3,
+    "feed": "dense",
+    "sync": "synced",
+    "alpha": 0.05,
+    "gamma_warn": 0.5,
+    "gamma_drop": 0.05,
+    "lam_surv": 0.0016666666666666668,
+    "ret_s": 600.0,
+    "pd_mode": "lofo"
+  },
+  "P_D_params_blind": {
+    "_all": [
+      0.258328194895609,
+      0.4536370784239555
+    ],
+    "M_20_1RR": [
+      0.18989528449986307,
+      0.3754065871790523
+    ],
+    "M_20_1R": [
+      0.2258747422666307,
+      0.5262252714258203
+    ],
+    "M_20_1": [
+      0.258328194895609,
+      0.4536370784239555
+    ],
+    "M_1_LiDAR+RGB": [
+      0.2789826228292515,
+      0.8206186207429615
+    ]
+  },
+  "P_D_global_blind": 0.6693548387096774,
+  "seeds": {
+    "GE": "77001 + 100*int(1000 p) + round(1000 T_B) (s30.channel_T, as s74)",
+    "trace_shift": 64200,
+    "cluster_bootstrap": 84084,
+    "pooled_warned_bootstrap": 36036
+  },
+  "denominators": {
+    "U_F": 1185,
+    "U_O": 4267,
+    "U": 5452
+  },
+  "inputs_sha256": {
+    "T4/tracks_dt0.pkl": "718f5ad090aad41e5222d9e211b0af55950081f13dcaf81258291f4af28ac413",
+    "T3/timelines_G.pkl": "f2dee33e9ea621564782b1f47bd18161cfa995fa2c59e102eec97fab86caa507",
+    "tables/t_channel_calibration.json": "a468855fd60744dc4bd614ef98f74756ae8a95b59924222eab0c9991664f65ab",
+    "scripts/s83_twinB_core.py": "a051c62a608bbf1d409406afc96e59e09a404a9ca8f8a2b9a2f53b8628e91b17"
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "date": "2026-10-28 22:58:48"
+  },
+  "runtime_s": 75.4
+}

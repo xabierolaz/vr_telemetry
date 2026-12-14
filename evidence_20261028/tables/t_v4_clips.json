@@ -1,0 +1,524 @@
+{
+  "rule": "(written in this docstring on 2026-10-29 before any V4 detector, video or twin output was computed;\nthe cost measurement that fixed N_MAX was run on the existing clip A1 only):\n  * Flights: all four (M_20_1RR, M_20_1R, M_20_1, M_1_LiDAR+RGB), both corridors. No detector output of any kind\n    (S1 candidates, dense / dense_G feeds, YOLOE positives, tracks) is read by this script.\n  * Tiles: consecutive NON-OVERLAPPING 20 s windows of the ORIGINAL flight video, start T0 = 20 m s (m = 0, 1, 2, ...;\n    video PTS). A tile is kept iff T0 + 20.2 s <= video duration and every one of its 600 output frames (30 fps; output\n    frame k -> source frame with the nearest PTS to T0 + k/30, s20.clip_phys_times) has a trajectory row under both\n    clocks used downstream: f + df_sync_authors (channel/video clock) and f + dt_G (G's GT-free sync, pose of the\n    geometry), i.e. 0 <= row <= n_rows - 1.\n  * Geometry of a tile: the 200 sampled instants (output frames 0, 3, ..., 597); support j (surveyed inventory of the\n    flight's corridor, nominal heights) is IN VIEW at instant i iff Eq. (3) holds with margin delta = 0 deg\n    (s30.cam_geometry + s30.vis_from_geom(., 0.0): support at mid-height, 18 m <= slant <= 215 m), on G's synced pose\n    (row src_f + dt_G) and G's flight-held-out mount (s73.g_calibration). pairs(tile) = number of (instant, support)\n    pairs in view.\n  * Eligible tile: pairs(tile) >= K_MIN = 20 (at least 2 support-seconds in view).\n  * Selection: if the number of eligible tiles is <= N_MAX = 12, all of them. Otherwise a random sample of N_MAX tiles\n    without replacement, numpy.random.default_rng(130130): first one tile per flight with >= 1 eligible tile (flights in\n    FLIGHT_ORDER, rng.choice among that flight's eligible tiles in T0 order), then the remaining slots by rng.choice\n    among the not yet chosen eligible tiles (sorted by flight order and T0), without replacement.\n  * Clip ids: N<k>_<flight short name>_<T0>, e.g. N03_m20_1_040. The four clips of agent V (A1, A2, A3, B1; A1 chosen\n    by the authors, A2/A3/B1 by maximising the twin detector's positive ticks, s20) are NOT part of the neutral set;\n    they are re-run only as a secondary analysis.",
+  "written": "2026-10-29 01:27:10",
+  "K_MIN": 20,
+  "N_MAX": 12,
+  "seed": 130130,
+  "selection": "random sample of 12 of 13 eligible tiles (one per flight first), rng 130130",
+  "n_tiles_valid": 29,
+  "n_eligible": 13,
+  "tiles": [
+    {
+      "flight": "M_20_1RR",
+      "t0_video_s": 0.0,
+      "valid": true,
+      "pairs": 434,
+      "inst_any": 194,
+      "supports_in_view": [
+        "P2",
+        "P8",
+        "P3",
+        "P5",
+        "P7",
+        "P4",
+        "P6"
+      ],
+      "t_phys_start_s": 0.0,
+      "t_phys_end_s": 19.934
+    },
+    {
+      "flight": "M_20_1RR",
+      "t0_video_s": 20.0,
+      "valid": true,
+      "pairs": 471,
+      "inst_any": 200,
+      "supports_in_view": [
+        "P1",
+        "P2",
+        "P8",
+        "P3"
+      ],
+      "t_phys_start_s": 19.951,
+      "t_phys_end_s": 39.936
+    },
+    {
+      "flight": "M_20_1RR",
+      "t0_video_s": 40.0,
+      "valid": true,
+      "pairs": 3,
+      "inst_any": 3,
+      "supports_in_view": [
+        "P1"
+      ],
+      "t_phys_start_s": 39.953,
+      "t_phys_end_s": 60.007
+    },
+    {
+      "flight": "M_20_1R",
+      "t0_video_s": 0.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 0.517,
+      "t_phys_end_s": 20.567
+    },
+    {
+      "flight": "M_20_1R",
+      "t0_video_s": 20.0,
+      "valid": true,
+      "pairs": 23,
+      "inst_any": 13,
+      "supports_in_view": [
+        "P10",
+        "P9"
+      ],
+      "t_phys_start_s": 20.601,
+      "t_phys_end_s": 40.512
+    },
+    {
+      "flight": "M_20_1R",
+      "t0_video_s": 40.0,
+      "valid": true,
+      "pairs": 60,
+      "inst_any": 60,
+      "supports_in_view": [
+        "P7",
+        "P4",
+        "P6"
+      ],
+      "t_phys_start_s": 40.547,
+      "t_phys_end_s": 60.545
+    },
+    {
+      "flight": "M_20_1",
+      "t0_video_s": 0.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 0.0,
+      "t_phys_end_s": 20.031
+    },
+    {
+      "flight": "M_20_1",
+      "t0_video_s": 20.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 20.066,
+      "t_phys_end_s": 40.131
+    },
+    {
+      "flight": "M_20_1",
+      "t0_video_s": 40.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 40.2,
+      "t_phys_end_s": 59.957
+    },
+    {
+      "flight": "M_20_1",
+      "t0_video_s": 60.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 60.009,
+      "t_phys_end_s": 79.714
+    },
+    {
+      "flight": "M_20_1",
+      "t0_video_s": 80.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 79.748,
+      "t_phys_end_s": 99.711
+    },
+    {
+      "flight": "M_20_1",
+      "t0_video_s": 100.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 99.746,
+      "t_phys_end_s": 120.0
+    },
+    {
+      "flight": "M_20_1",
+      "t0_video_s": 120.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 120.034,
+      "t_phys_end_s": 139.877
+    },
+    {
+      "flight": "M_20_1",
+      "t0_video_s": 140.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 139.911,
+      "t_phys_end_s": 159.754
+    },
+    {
+      "flight": "M_20_1",
+      "t0_video_s": 160.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 159.771,
+      "t_phys_end_s": 179.974
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 0.0,
+      "valid": true,
+      "pairs": 30,
+      "inst_any": 30,
+      "supports_in_view": [
+        "T_B2"
+      ],
+      "t_phys_start_s": 1.548,
+      "t_phys_end_s": 21.668
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 20.0,
+      "valid": true,
+      "pairs": 3,
+      "inst_any": 3,
+      "supports_in_view": [
+        "T_B3"
+      ],
+      "t_phys_start_s": 21.703,
+      "t_phys_end_s": 42.098
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 40.0,
+      "valid": true,
+      "pairs": 200,
+      "inst_any": 200,
+      "supports_in_view": [
+        "T_B3"
+      ],
+      "t_phys_start_s": 42.133,
+      "t_phys_end_s": 62.597
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 60.0,
+      "valid": true,
+      "pairs": 12,
+      "inst_any": 12,
+      "supports_in_view": [
+        "T_B3"
+      ],
+      "t_phys_start_s": 62.632,
+      "t_phys_end_s": 83.096
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 80.0,
+      "valid": true,
+      "pairs": 63,
+      "inst_any": 63,
+      "supports_in_view": [
+        "T_B3"
+      ],
+      "t_phys_start_s": 83.148,
+      "t_phys_end_s": 103.354
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 100.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 103.372,
+      "t_phys_end_s": 123.509
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 120.0,
+      "valid": true,
+      "pairs": 129,
+      "inst_any": 129,
+      "supports_in_view": [
+        "T_B2"
+      ],
+      "t_phys_start_s": 123.544,
+      "t_phys_end_s": 143.475
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 140.0,
+      "valid": true,
+      "pairs": 117,
+      "inst_any": 117,
+      "supports_in_view": [
+        "T_B2"
+      ],
+      "t_phys_start_s": 143.509,
+      "t_phys_end_s": 162.908
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 160.0,
+      "valid": true,
+      "pairs": 14,
+      "inst_any": 14,
+      "supports_in_view": [
+        "T_B1"
+      ],
+      "t_phys_start_s": 162.942,
+      "t_phys_end_s": 182.547
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 180.0,
+      "valid": true,
+      "pairs": 200,
+      "inst_any": 200,
+      "supports_in_view": [
+        "T_B1"
+      ],
+      "t_phys_start_s": 182.564,
+      "t_phys_end_s": 201.704
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 200.0,
+      "valid": true,
+      "pairs": 39,
+      "inst_any": 39,
+      "supports_in_view": [
+        "T_B1"
+      ],
+      "t_phys_start_s": 201.721,
+      "t_phys_end_s": 220.982
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 220.0,
+      "valid": true,
+      "pairs": 44,
+      "inst_any": 44,
+      "supports_in_view": [
+        "T_B1"
+      ],
+      "t_phys_start_s": 221.017,
+      "t_phys_end_s": 241.017
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 240.0,
+      "valid": true,
+      "pairs": 0,
+      "inst_any": 0,
+      "supports_in_view": [],
+      "t_phys_start_s": 241.068,
+      "t_phys_end_s": 261.086
+    },
+    {
+      "flight": "M_1_LiDAR+RGB",
+      "t0_video_s": 260.0,
+      "valid": true,
+      "pairs": 136,
+      "inst_any": 136,
+      "supports_in_view": [
+        "T_B2"
+      ],
+      "t_phys_start_s": 261.12,
+      "t_phys_end_s": 281.344
+    }
+  ],
+  "clips": [
+    {
+      "clip": "N01_m20_1rr_000",
+      "flight": "M_20_1RR",
+      "corridor": "A",
+      "t0_video_s": 0.0,
+      "t_phys_start_s": 0.0,
+      "t_phys_end_s": 19.934,
+      "pairs_delta0": 434,
+      "inst_any_delta0": 194,
+      "supports_in_view": [
+        "P2",
+        "P8",
+        "P3",
+        "P5",
+        "P7",
+        "P4",
+        "P6"
+      ]
+    },
+    {
+      "clip": "N02_m20_1rr_020",
+      "flight": "M_20_1RR",
+      "corridor": "A",
+      "t0_video_s": 20.0,
+      "t_phys_start_s": 19.951,
+      "t_phys_end_s": 39.936,
+      "pairs_delta0": 471,
+      "inst_any_delta0": 200,
+      "supports_in_view": [
+        "P1",
+        "P2",
+        "P8",
+        "P3"
+      ]
+    },
+    {
+      "clip": "N03_m20_1r_020",
+      "flight": "M_20_1R",
+      "corridor": "A",
+      "t0_video_s": 20.0,
+      "t_phys_start_s": 20.601,
+      "t_phys_end_s": 40.512,
+      "pairs_delta0": 23,
+      "inst_any_delta0": 13,
+      "supports_in_view": [
+        "P10",
+        "P9"
+      ]
+    },
+    {
+      "clip": "N04_m20_1r_040",
+      "flight": "M_20_1R",
+      "corridor": "A",
+      "t0_video_s": 40.0,
+      "t_phys_start_s": 40.547,
+      "t_phys_end_s": 60.545,
+      "pairs_delta0": 60,
+      "inst_any_delta0": 60,
+      "supports_in_view": [
+        "P7",
+        "P4",
+        "P6"
+      ]
+    },
+    {
+      "clip": "N05_m1_000",
+      "flight": "M_1_LiDAR+RGB",
+      "corridor": "B",
+      "t0_video_s": 0.0,
+      "t_phys_start_s": 1.548,
+      "t_phys_end_s": 21.668,
+      "pairs_delta0": 30,
+      "inst_any_delta0": 30,
+      "supports_in_view": [
+        "T_B2"
+      ]
+    },
+    {
+      "clip": "N06_m1_040",
+      "flight": "M_1_LiDAR+RGB",
+      "corridor": "B",
+      "t0_video_s": 40.0,
+      "t_phys_start_s": 42.133,
+      "t_phys_end_s": 62.597,
+      "pairs_delta0": 200,
+      "inst_any_delta0": 200,
+      "supports_in_view": [
+        "T_B3"
+      ]
+    },
+    {
+      "clip": "N07_m1_080",
+      "flight": "M_1_LiDAR+RGB",
+      "corridor": "B",
+      "t0_video_s": 80.0,
+      "t_phys_start_s": 83.148,
+      "t_phys_end_s": 103.354,
+      "pairs_delta0": 63,
+      "inst_any_delta0": 63,
+      "supports_in_view": [
+        "T_B3"
+      ]
+    },
+    {
+      "clip": "N08_m1_120",
+      "flight": "M_1_LiDAR+RGB",
+      "corridor": "B",
+      "t0_video_s": 120.0,
+      "t_phys_start_s": 123.544,
+      "t_phys_end_s": 143.475,
+      "pairs_delta0": 129,
+      "inst_any_delta0": 129,
+      "supports_in_view": [
+        "T_B2"
+      ]
+    },
+    {
+      "clip": "N09_m1_140",
+      "flight": "M_1_LiDAR+RGB",
+      "corridor": "B",
+      "t0_video_s": 140.0,
+      "t_phys_start_s": 143.509,
+      "t_phys_end_s": 162.908,
+      "pairs_delta0": 117,
+      "inst_any_delta0": 117,
+      "supports_in_view": [
+        "T_B2"
+      ]
+    },
+    {
+      "clip": "N10_m1_180",
+      "flight": "M_1_LiDAR+RGB",
+      "corridor": "B",
+      "t0_video_s": 180.0,
+      "t_phys_start_s": 182.564,
+      "t_phys_end_s": 201.704,
+      "pairs_delta0": 200,
+      "inst_any_delta0": 200,
+      "supports_in_view": [
+        "T_B1"
+      ]
+    },
+    {
+      "clip": "N11_m1_200",
+      "flight": "M_1_LiDAR+RGB",
+      "corridor": "B",
+      "t0_video_s": 200.0,
+      "t_phys_start_s": 201.721,
+      "t_phys_end_s": 220.982,
+      "pairs_delta0": 39,
+      "inst_any_delta0": 39,
+      "supports_in_view": [
+        "T_B1"
+      ]
+    },
+    {
+      "clip": "N12_m1_260",
+      "flight": "M_1_LiDAR+RGB",
+      "corridor": "B",
+      "t0_video_s": 260.0,
+      "t_phys_start_s": 261.12,
+      "t_phys_end_s": 281.344,
+      "pairs_delta0": 136,
+      "inst_any_delta0": 136,
+      "supports_in_view": [
+        "T_B2"
+      ]
+    }
+  ],
+  "secondary_clips": [
+    "A1",
+    "A2",
+    "A3",
+    "B1"
+  ]
+}

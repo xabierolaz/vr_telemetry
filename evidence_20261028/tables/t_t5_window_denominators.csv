@@ -1,0 +1,26 @@
+condition,clip,inst_none_live_all_pct (all 200 instants),inst_none_live_pct (instants with >=1 discovered support in the true FoV),link_all_pct,link_cond_pct,det_all_pct,det_cond_pct,eligible_instants_share_pct
+Ccal,A1,3.77,3.77,3.77,3.77,0.0,0.0,99.4
+Ccal,A2,6.25,32.052,0.25,1.282,6.0,30.77,19.5
+Ccal,A3,5.64,41.38,0.0,0.0,5.64,41.38,13.63
+Ccal,B1,4.4,4.4,3.9,3.9,0.5,0.5,100.0
+Ccal,ALL (equal weight per clip),5.015,20.5221,1.98,2.3596,3.035,18.1625,
+Ctrace_shift,A1,2.95,2.95,2.95,2.95,0.0,0.0,
+Ctrace_shift,A2,6.82,34.9752,0.82,4.2052,6.0,30.77,
+Ctrace_shift,A3,6.07,41.8628,0.07,0.4828,6.0,41.38,
+Ctrace_shift,B1,0.58,0.58,0.08,0.08,0.5,0.5,
+Ctrace_shift,ALL (equal weight per clip),4.105,20.092,0.98,1.9295,3.125,18.1625,
+Ccell,A1,0.0,0.0,0.0,0.0,0.0,0.0,
+Ccell,A2,6.0,30.77,0.0,0.0,6.0,30.77,
+Ccell,A3,6.0,41.38,0.0,0.0,6.0,41.38,
+Ccell,B1,0.5,0.5,0.0,0.0,0.5,0.5,
+Ccell,ALL (equal weight per clip),3.125,18.1625,0.0,0.0,3.125,18.1625,
+Ccell_C,A1,0.0,0.0,0.0,0.0,0.0,0.0,
+Ccell_C,A2,6.0,30.77,0.0,0.0,6.0,30.77,
+Ccell_C,A3,6.03,41.5868,0.03,0.2068,6.0,41.38,
+Ccell_C,B1,0.5,0.5,0.0,0.0,0.5,0.5,
+Ccell_C,ALL (equal weight per clip),3.1325,18.2142,0.0075,0.0517,3.125,18.1625,
+lossless,A1,0.0,0.0,0.0,0.0,0.0,0.0,
+lossless,A2,6.0,30.77,0.0,0.0,6.0,30.77,
+lossless,A3,6.0,41.38,0.0,0.0,6.0,41.38,
+lossless,B1,0.5,0.5,0.0,0.0,0.5,0.5,
+lossless,ALL (equal weight per clip),3.125,18.1625,0.0,0.0,3.125,18.1625,

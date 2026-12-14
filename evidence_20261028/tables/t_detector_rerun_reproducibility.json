@@ -1,0 +1,20 @@
+{
+ "YOLOE": {
+  "frames": 619,
+  "both": 241,
+  "only_authors": 27,
+  "only_rerun": 17,
+  "neither": 334,
+  "box_iou_ge_0_9": 63,
+  "median_iou": 0.7728799819914597
+ },
+ "YOLOv11n": {
+  "frames": 619,
+  "both": 190,
+  "only_authors": 29,
+  "only_rerun": 23,
+  "neither": 377,
+  "box_iou_ge_0_9": 76,
+  "median_iou": 0.8732447141066655
+ }
+}

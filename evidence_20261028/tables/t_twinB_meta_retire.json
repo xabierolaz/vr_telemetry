@@ -1,0 +1,63 @@
+{
+  "script": "s85_twinB_retire.py",
+  "agent": "T4",
+  "scenario": "synthetic retirements on the real traces (declared)",
+  "seed_rule": "default_rng(850000 + r)",
+  "n_events": 200,
+  "calibration": {
+    "label": "Ccal",
+    "p": 0.057905427650189634,
+    "TB": 2.3919127990828937,
+    "name": "trace-calibrated (pooled airborne SMM)",
+    "p_ci95": [
+      0.02943903899298727,
+      0.10333544653474608
+    ],
+    "T_B_ci95": [
+      1.1222604190613894,
+      4.308869380063769
+    ],
+    "source": "tables/t_channel_calibration.json sha256=a468855fd60744dc4bd614ef98f74756ae8a95b59924222eab0c9991664f65ab",
+    "stress": {
+      "label": "Cstress",
+      "p": 0.2463453625980673,
+      "TB": 3.961379719127874,
+      "p_ci95": [
+        0.10671444548019438,
+        0.4396169595640981
+      ],
+      "T_B_ci95": [
+        1.2718084322096077,
+        9.588251011525161
+      ],
+      "name": "measured stress: M_20_1 trajectory window (SMM)"
+    }
+  },
+  "cfg": {
+    "tau_s": 1.0,
+    "margin": 4.0,
+    "k_int": 3,
+    "feed": "dense",
+    "sync": "synced",
+    "alpha": 0.05,
+    "gamma_warn": 0.5,
+    "gamma_drop": 0.05,
+    "lam_surv": 0.0016666666666666668,
+    "ret_s": 600.0,
+    "pd_mode": "lofo"
+  },
+  "P_D_global_blind": 0.6693548387096774,
+  "inputs_sha256": {
+    "T4/tracks_dt0.pkl": "718f5ad090aad41e5222d9e211b0af55950081f13dcaf81258291f4af28ac413",
+    "scripts/s83_twinB_core.py": "a051c62a608bbf1d409406afc96e59e09a404a9ca8f8a2b9a2f53b8628e91b17"
+  },
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "date": "2026-10-28 23:02:42"
+  },
+  "runtime_s": 10.6
+}

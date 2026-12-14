@@ -1,0 +1,7 @@
+local_data/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+examples/synthetic_demo/work/
+examples/synthetic_demo/output/

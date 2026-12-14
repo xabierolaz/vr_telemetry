@@ -1,0 +1,87 @@
+{
+  "recounts": {
+    "per_flight": {
+      "M_20_1RR": {
+        "S1_ticks_dense_candidates": 338,
+        "trajectory_rows": 4049,
+        "video_frames_pts": 4049,
+        "video_frames_div12": 337.4166666666667,
+        "df_sync_authors": 0,
+        "dt_G_frames": 38,
+        "ticks_kept_authors_clock": 338,
+        "ticks_kept_G_clock": 335,
+        "ticks_dropped_G_end_of_trajectory": 3
+      },
+      "M_20_1R": {
+        "S1_ticks_dense_candidates": 313,
+        "trajectory_rows": 3784,
+        "video_frames_pts": 3784,
+        "video_frames_div12": 315.3333333333333,
+        "df_sync_authors": 30,
+        "dt_G_frames": 31,
+        "ticks_kept_authors_clock": 313,
+        "ticks_kept_G_clock": 313,
+        "ticks_dropped_G_end_of_trajectory": 0
+      },
+      "M_20_1": {
+        "S1_ticks_dense_candidates": 905,
+        "trajectory_rows": 10859,
+        "video_frames_pts": 10859,
+        "video_frames_div12": 904.9166666666666,
+        "df_sync_authors": 0,
+        "dt_G_frames": 40,
+        "ticks_kept_authors_clock": 905,
+        "ticks_kept_G_clock": 902,
+        "ticks_dropped_G_end_of_trajectory": 3
+      },
+      "M_1_LiDAR+RGB": {
+        "S1_ticks_dense_candidates": 1439,
+        "trajectory_rows": 17354,
+        "video_frames_pts": 17354,
+        "video_frames_div12": 1446.1666666666667,
+        "df_sync_authors": 90,
+        "dt_G_frames": 35,
+        "ticks_kept_authors_clock": 1439,
+        "ticks_kept_G_clock": 1439,
+        "ticks_dropped_G_end_of_trajectory": 0
+      }
+    },
+    "total_S1_ticks": 2995,
+    "total_ticks_kept_G_clock": 2989,
+    "total_video_frames": 36046,
+    "total_video_frames_div12": 3003.8333333333335,
+    "t_twin_meta_n_ticks": 3006,
+    "t_twin2_meta_compare_G_ticks": {
+      "dense (authors' sync, s30 feed)": 3006,
+      "dense_G (G sync, s73 feed)": 2989
+    },
+    "T4_timeline_ticks": {
+      "M_20_1RR": 335,
+      "M_20_1R": 313,
+      "M_20_1": 902,
+      "M_1_LiDAR+RGB": 1439
+    },
+    "T4_timeline_ticks_total": 2989,
+    "N_MAX_docstring": "from the measured cost (A1: PyAV decode of one 600-frame rollout 3.9-4.4 s; LOFO + YOLOE at imgsz 1280\non 200 frames 2.3 s on the RTX 5090): about 600 rollouts per clip (2 codecs x 500 kbps x {lossless, Ccal, Ctrace_shift,\nCcell, C1} x 50 MC + 250/1000 kbps x {lossless, Ccal} x 50 MC) ~ 30 CPU-min per clip.",
+    "git_s130_first_commit": "b246f6f1710a871dcabe1b86eb3be310d59b15c1 2026-10-29 02:50:18 +0100 Agente V4: tarea comun emparejada (mismo detector, identidad y memoria; 12 clips por geometria): gemelo ~ video 500 kbps",
+    "git_s130_all_commits": [
+      "b246f6f1710a871dcabe1b86eb3be310d59b15c1 2026-10-29 02:50:18 +0100"
+    ],
+    "git_t_v4_task_main_first_commit": "b246f6f1710a871dcabe1b86eb3be310d59b15c1 2026-10-29 02:50:18 +0100",
+    "git_remote_contains_s130_commit": "",
+    "file_mtimes_local": {
+      "evidence_20261028/scripts/s130_v4_select_clips.py": "2026-10-29 01:27:01",
+      "evidence_20261028/tables/t_v4_clips.json": "2026-10-29 01:27:10",
+      "evidence_20261028/scripts/s131_v4_lib.py": "2026-10-29 01:30:20",
+      "local_data/evidence_20261028/V4/clips/N01_m20_1rr_000/ref.mp4": "2026-10-29 01:34:06",
+      "local_data/evidence_20261028/V4/clips/N01_m20_1rr_000/prep_meta.json": "2026-10-29 01:37:14",
+      "local_data/evidence_20261028/V3": "2026-10-28 23:03:21",
+      "local_data/evidence_20261028/T4/tracks_dt0.pkl": "2026-10-28 22:47:41",
+      "evidence_20261028/tables/t_videoW_gt_task.csv": "2026-10-28 23:18:12"
+    },
+    "t_v4_clips_written": "2026-10-29 01:27:10"
+  },
+  "policy_radius_checks": {
+    "R35_vs_s140_sim_max_abs_diff": 0.0
+  }
+}

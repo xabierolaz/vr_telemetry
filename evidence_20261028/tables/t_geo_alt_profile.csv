@@ -1,0 +1,5 @@
+flight_id,median_alt_msl,median_rel_alt,terrain_ref_msl_takeoff
+M_20_1RR,303.54,47.16,256.38
+M_20_1R,303.52,47.46,256.06
+M_20_1,303.46,105.34,198.12
+M_1_LiDAR+RGB,370.94,54.21,316.73

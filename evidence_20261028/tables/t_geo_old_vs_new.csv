@@ -1,0 +1,10 @@
+quantity,paper,new
+Unique-frame median A4 (m),"13.33 (n=259, ROW gate, nearest GT)","13.32 reproduced; PRIMARY dense: 19.25 [14.72, 26.92] (n=224, 9 passes)"
+Unique-frame p95 A4 (m),26.97,"PRIMARY dense: 59.53; authors' frames, same pipeline: 63.07"
+Pre-geofence mean / p95 (m),40.56 / 94.67 (pooled),"reproduced (pooled, nearest GT); unique-frame without geofence, nearest GT: mean 50.1, p95 430.56"
+Unassociated boxes (no support within 3 deg),not reported (all forced to nearest GT),dense: 388/612 frames; authors' frames: 216/317
+Corridor A median (m),not reported separately,dense: 15.39 (p95 64.22)
+Corridor B median (m),9.43 (pooled),dense: 20.76 (p95 31.98); with authors' in-sample mount: 10.87
+R95 coverage,94.4% (372/394) in-sample,"published envelope, LOFO: 64.3% (144/224); scaled conformal LOFO: 92.9% [0.605, 1.000]; range-conditional: 68.3%"
+R95 at 215 m / halo cap,"42 m cap; 45 m = 10 r_halo,max","scaled conformal (all data): 89.3 m -> r_halo,max 8.93 m; range-conditional max 64.2 m"
+Effective sample,"4 flights, 13 supports","dense: 3 flights, 9 flight x support passes with associated detections"

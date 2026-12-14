@@ -1,0 +1,34 @@
+{
+  "mission_s": 619.06,
+  "durations_s": {
+    "M_20_1RR": 69.2,
+    "M_20_1R": 65.22,
+    "M_20_1": 186.22,
+    "M_1_LiDAR+RGB": 298.42
+  },
+  "n_pose_packets": 12017,
+  "pose_flights_split": [
+    1350,
+    1262,
+    3620,
+    5785
+  ],
+  "pose_span_s": 619.01,
+  "pose_rate_hz": 19.407,
+  "pose_size_B": {
+    "mean": 221.13,
+    "sd": 1.89
+  },
+  "obstacle_size_B": {
+    "mean": 575.27,
+    "sd": 23.57,
+    "n": 259
+  },
+  "n_dense_datagrams": 486,
+  "header_B": 40,
+  "inputs": {
+    "reproducibility\\degradation_benchmark\\unstripped_uav_pose_20hz_packets.jsonl": "2ff732e815749eba0553295d4bb9ceb2f3cb568ea8aa372d499db82febdc75eb",
+    "reproducibility\\degradation_benchmark\\unstripped_lean_wire_packets.jsonl": "b9b7004bf8f637404fdf8bff0336cc39806841a068282bebc93d9b1654b2c48a",
+    "local_data\\evidence_20261028\\dense_detections_geolocated.csv": "07e1cea7a70d75a57352c7705fc904df2b199bed562c53ce1aeacfccdaa7565e"
+  }
+}
