@@ -155,7 +155,7 @@ def figure(sel, d, bursts, tl):
     ax.scatter(t[k & d["deliv"]], np.full((k & d["deliv"]).sum(), -0.1), marker="o", s=12, color=S.OI["green"], zorder=3)
     lost = k & d["gen"] & ~d["deliv"]
     ax.scatter(t[lost], np.full(lost.sum(), -0.1), marker="x", s=16, color=S.OI["vermillion"], linewidths=1.1, zorder=3)
-    ax.set_yticks([2.0, 1.0, -0.1]); ax.set_yticklabels(["In true frustum", "In ground frustum", "On-board detections"])
+    ax.set_yticks([2.0, 1.0, -0.1]); ax.set_yticklabels(["In reference frustum", "In ground frustum", "On-board detections"])
     ax.set_ylim(-0.6, 2.6); ax.grid(axis="y", visible=False)
     ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=4.5, color=S.OI["green"], label="delivered"),
                        Line2D([], [], ls="", marker="x", ms=5, mew=1.1, color=S.OI["vermillion"], label="datagram lost"),
@@ -173,7 +173,7 @@ def figure(sel, d, bursts, tl):
               loc="lower right", ncol=3, bbox_to_anchor=(1.0, 1.0), fontsize=7.2, columnspacing=1.0, handletextpad=0.4)
     ax = axs[2]
     ax.plot(t[k], d["b5"][k], color=S.OI["vermillion"], lw=1.1, ls="--", label="Closed form (current rate)")
-    ax.plot(t[k], d["bp"][k], color=S.INK, lw=1.3, label="Cumulative hazard, Eq. (2)")
+    ax.plot(t[k], d["bp"][k], color=S.INK, lw=1.3, label="Cumulative hazard, Eq. (S1)")
     ax.set_ylabel("Belief $b_i(t)$"); ax.set_ylim(0, 1.08); ax.legend(loc="lower center", bbox_to_anchor=(0.5, 0.0), fontsize=7.4)
     ax = axs[3]
     ax.plot(t[k], d["h6"][k], color=S.OI["vermillion"], lw=1.1, ls="--", label="Closed form (current rate)")

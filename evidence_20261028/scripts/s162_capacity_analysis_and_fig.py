@@ -152,18 +152,39 @@ def main():
             )
 
     if df_b1000 is not None:
+        b1000_rows = []
         print("\n=== B_max = 1.0 s SENSITIVITY (lossless + FIFO, 12 clips) ===")
         for cap in [500.0, 350.0, 200.0, 100.0]:
             sub = df_b1000[df_b1000.cap_kbps == cap]
-            for st in ["twin_json", "h264_500", "h265_500", "h265_250"]:
+            for st in ["twin_json", "twin_bin", "h264_500", "h265_500", "h265_250"]:
                 g = sub[sub.stream == st]
                 if len(g) == 0:
                     continue
-                rec = 100.0 * g.tp.sum() / g.pairs.sum()
-                print(
-                    f"  C={cap:4.0f} {st:10s} | rec={rec:5.2f}% | qdrop={g.q_drop_pct.mean():5.2f}% | "
-                    f"dly={g.mean_dly_ms.mean():5.1f}ms"
+                pairs_sum = int(g.pairs.sum())
+                tp_sum = int(g.tp.sum())
+                rec = 100.0 * tp_sum / pairs_sum
+                q_drop = float(g.q_drop_pct.mean())
+                mean_dly = float(g.mean_dly_ms.mean())
+                p95_dly = float(g.p95_dly_ms.mean())
+                b1000_rows.append(
+                    dict(
+                        cond="lossless",
+                        cap_kbps=cap,
+                        stream=st,
+                        recall=rec,
+                        q_drop_pct=q_drop,
+                        mean_dly_ms=mean_dly,
+                        p95_dly_ms=p95_dly,
+                        pairs=pairs_sum,
+                        tp=tp_sum,
+                    )
                 )
+                if st != "twin_bin":
+                    print(
+                        f"  C={cap:4.0f} {st:10s} | rec={rec:5.2f}% | qdrop={q_drop:5.2f}% | "
+                        f"dly={mean_dly:5.1f}ms"
+                    )
+        pd.DataFrame(b1000_rows).to_csv(TABLES_DIR / "t_cap_b1000_summary.csv", index=False)
 
     # --- 3D Prior amortization exact calculations (Table S14 rates)
     S_prior_Mbit = 18.4 * 8.0  # 147.2 Mbit
@@ -255,7 +276,7 @@ def main():
 
     # --- Generate publication-grade 3-panel vector figure: fig_capacity_prior.pdf/.png
     plt = S.setup()
-    fig, axs = plt.subplots(1, 3, figsize=(S.FULL, 3.05), gridspec_kw={"width_ratios": [1.12, 1.05, 1.12]})
+    fig, axs = plt.subplots(1, 3, figsize=(S.FULL, 3.05), gridspec_kw={"width_ratios": [1.12, 1.12, 1.06]})
 
     # x-axis positions for finite capacities + inf
     cap_order = [100.0, 200.0, 350.0, 500.0, 750.0, 1000.0, float("inf")]
@@ -280,7 +301,7 @@ def main():
         ax.scatter([xs[-1]], [ys[-1]], color=styles[st]["color"], marker=styles[st]["marker"], s=20, zorder=4)
         ax.plot([], [], **styles[st])
     ax.set_xticks(xs)
-    ax.set_xticklabels(xlabels, fontsize=6.8)
+    ax.set_xticklabels(xlabels, fontsize=6.1)
     ax.set_xlabel("Link capacity $C$ (kbps)")
     ax.set_ylabel("Matched recall (% of pairs)")
     ax.set_ylim(-2, 57)
@@ -297,7 +318,7 @@ def main():
         ax.plot(xs[:-1], ys[:-1], **{k: v for k, v in styles[st].items() if k != "label"}, zorder=3)
         ax.scatter([xs[-1]], [ys[-1]], color=styles[st]["color"], marker=styles[st]["marker"], s=18, zorder=4)
     ax.set_xticks(xs)
-    ax.set_xticklabels(xlabels, fontsize=6.8)
+    ax.set_xticklabels(xlabels, fontsize=6.1)
     ax.set_xlabel("Link capacity $C$ (kbps)")
     ax.set_ylabel("Mean queue + TX delay (ms)")
     ax.set_ylim(-15, 575)
@@ -341,7 +362,7 @@ def main():
     # Shared top legend for panels (a)-(b)
     handles, labels = axs[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.37, 1.02), ncol=3, fontsize=6.7, columnspacing=1.0, handletextpad=0.4)
-    fig.tight_layout(rect=(0, 0, 1, 0.87), w_pad=1.0)
+    fig.tight_layout(rect=(0, 0, 1, 0.87), w_pad=1.2)
     S.save(fig, "fig_capacity_prior")
     print("\nSaved tables/paper_tab_capacity.tex, tables/supp_tab_capacity_full.tex, and figures/paper/fig_capacity_prior.pdf/.png")
 

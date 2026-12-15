@@ -66,14 +66,14 @@ python s104_fig_sensitivity.py     # Fig. S4
 python s109_check_paper_figs.py    # checks all 10 PDF figures in figures/paper/: PNG twin at 300 dpi, width, embedded fonts, no internal names
 ```
 
-Note on `s71`. `s71` writes `evidence_20261028/tables/paper_tab_geoloc.tex`, which is copied unchanged to `tables/paper_tab_geoloc.tex` (Table S19). It also rewrites three superseded tables of an earlier version of the manuscript in `evidence_20261028/tables/` (`paper_tab_policies.tex`, `paper_tab_video_clips.tex`, `paper_tab_video_means.tex`). The manuscript does not use them; its `paper_tab_policies.tex` is the one written by `s120` into `tables/`. In the authors' repository the superseded copies were moved to `_archive/evidence_obsolete_20261029/`.
+Note on `s71`. `s71` writes `evidence_20261028/tables/paper_tab_geoloc.tex`, which is copied unchanged to `tables/paper_tab_geoloc.tex` (Table S40). It also rewrites three superseded tables of an earlier version of the manuscript in `evidence_20261028/tables/` (`paper_tab_policies.tex`, `paper_tab_video_clips.tex`, `paper_tab_video_means.tex`). The manuscript does not use them; its `paper_tab_policies.tex` is the one written by `s120` into `tables/`. In the authors' repository the superseded copies were moved to `_archive/evidence_obsolete_20261029/`.
 
 **Verified on 29 October 2026** (a copy of the public package in a temporary folder, with the outputs deleted before running the scripts; SHA-256 compared with the files of the package):
 
 * `s120` (Python 3.12.6, standard library) rewrote byte for byte all 27 files it writes into `tables/` (8 `paper_tab_*.tex`, 18 `supp_tab_*.tex` and `paper_cost_analysis.json`) and the copy of `paper_cost_analysis.json` that it writes into `evidence_20261028/tables/`. The SHA-256 of each is in `MANIFEST_SHA256.csv`.
 * `s71` rewrote `paper_tab_geoloc.tex` byte for byte (SHA-256 `c59b9788d60fb8fe3098491f874b92d2a8b1fc9106498eb3830ae386fa8a7703`).
 * `s101`, `s103` and `s104` (matplotlib 3.11.2) rewrote the PNG files byte for byte. The PDF files differ only in the `/CreationDate` entry: they have the same length, and they are byte-identical once that entry is removed.
-* `s109` reported `OK` for the 8 PDF figures in `figures/paper/` (exit code 0), with PyMuPDF and with the poppler fallback.
+* `s109` reported `OK` for the 10 PDF figures in `figures/paper/` (exit code 0), with PyMuPDF and with the poppler fallback.
 * With the private inputs, on the authors' machine: `s105`, `s106`, `s107` and `s108` rewrote `fig_geolocation`, `fig_timeline`, `fig_ue_verification`, `fig_channel_validation` and `fig_channel_validation_cell`. The PNG files are byte-identical and the PDF files differ only in `/CreationDate`.
 
 ### Site configuration
@@ -147,42 +147,69 @@ The example was run in a copy of the repository without `local_data/`, in a fres
 | Fig. 3 | Clip-level recall differences | `s154_v5a_fig_policy_misc.py` → `fig_v5a_clip_differences.pdf` | `t_v4_per_clip.csv`, `t_v5a_inference.csv` | `s135`, `s153` |
 | Table 3 | Single criterion across matched comparisons | `s120` → `tables/paper_tab_criterion.tex` | `t_v5a_summary.csv`, `t_v5a_radius.csv`, `t_v5a_upper_bound.csv` | `s150`–`s153` |
 | Table 4 | Geometric and tuning metamodel (DoE) | `s120` → `tables/paper_tab_doe_effects.tex` | `t_v5b_doe_effects.csv`, `t_v5b_doe_fit.csv`, `t_v5b_doe_propagation.csv` | `s155`–`s156` |
-| Table 5 | Capacity-limited FIFO bottleneck | `s162_capacity_analysis_and_fig.py` → `tables/paper_tab_capacity.tex` | `t_cap_summary.csv`, `t_cap_diffs.csv` (from `s161` 12-clip FIFO + `libavcodec` + GPU runs) | `s161`–`s162` |
+| Table 5 | Capacity-limited FIFO bottleneck | `s162_capacity_analysis_and_fig.py` → `tables/paper_tab_capacity.tex` | `t_cap_summary.csv`, `t_cap_diffs.csv` (from `s161` 12-clip FIFO + `libavcodec` + GPU runs; `s162` also exports `t_cap_b1000_summary.csv` for $B_{\max} = 1.0$~s) | `s161`–`s162` |
 | Fig. 4 | Capacity-limited FIFO bottleneck and 3D prior amortization | `s162_capacity_analysis_and_fig.py` → `fig_capacity_prior.pdf` | `t_cap_summary.csv`, `t_cap_diffs.csv`, `t_v5a_rates_same_basis.csv` | `s161`–`s162`, `s153` |
 | Table 6 | Display policies with blind tracks | `s120` → `tables/paper_tab_policies.tex` | `t_twinB_pareto.csv`, `t_cell_twin_main.csv`, `t_t5_phantom_objective.csv`, `t_v5b_channel_twin.csv` | `s84`, `s111`, `s142`, `s157` |
 | Fig. 5 | Presentation trade-offs of display policies | `s101_fig_pareto.py` (clean label placement) → `fig_policies_pareto.pdf` | `t_twinB_metrics_long.csv`, `t_twinB_pareto.csv`, `t_twinB_filter_sweep.csv`, `t_twinB_ci_between.csv` | `s84`, `s86` |
 
-Additional updates in release `v1.0-simpat`: `s160_aligned_hier_ci.py` computes the exact hierarchical bootstrap intervals (`B = 2000`, `s153.Engine`) for the position-preserving V5b channel conditions (`t_v5b_hier_ci.csv`, `tables/paper_tab_channels.tex` = Table S43, `tables/supp_tab_criterion_full.tex` = Table S11); `s161_capacity_bottleneck.py` and `s162_capacity_analysis_and_fig.py` produce the full six-stream capacity breakdown and $B_{\max} = 1.0$~s bufferbloat sensitivity (`tables/supp_tab_capacity_full.tex` = Table S44).
+Additional updates in release `v1.0-simpat`: `s160_aligned_hier_ci.py` computes the exact hierarchical bootstrap intervals (`B = 2000`, `s153.Engine`) for the position-preserving V5b channel conditions (`t_v5b_hier_ci.csv`, `tables/paper_tab_channels.tex` = Table S43, `tables/supp_tab_criterion_full.tex` = Table S11); `s161_capacity_bottleneck.py` and `s162_capacity_analysis_and_fig.py` produce the full six-stream capacity breakdown (`tables/supp_tab_capacity_full.tex` = Table S44) and the $B_{\max} = 1.0$~s bufferbloat sensitivity (`t_cap_b1000_summary.csv`).
 
 Numbers quoted in the text are listed with their source in `evidence_20261028/tables/claims_sources_simpat.json` (written by `s121_claims_sources.py`, which names 81 result tables). A few of those sources are private: `t_twinB_tracks.csv`, `reproducibility/flights/corridor_ground_truth.csv`, and `local_data/.../G/r95_envelopes.json`, `T4/s83_checks.json` and `F/timeline_blind_selected.{csv,json}`; the values taken from them are in `claims_sources_simpat.json`. Section 6.5: Unreal Engine frame time from `t_ue58_frame_time_measured.csv` (`s12`, from the `s9` measurement inside the editor); modelled latency from `t_twin2_latency_modelled_cal_G.csv` (`s77`, which runs `s38` on the `s73` feed with `--tinf-json ../tables/t_inference_gpu_for_latency.json`); detector inference time from `t_inference_gpu.json` (`s80`). No script writes `t_inference_gpu_for_latency.json`: it holds the two `times_ms` arrays of `t_inference_gpu.json`, which were checked to be identical. Section 4.1: regression against the earlier implementation in `t_twin_meta.json` (`s2`); ground frustum against the onboard flag in `t_ground_service_vs_plugin.csv` (`s5`); plugin against the reference model in `t_ue3_frustum_cpp_vs_python.csv` (`s51`), `t_ue3_state_agreement.csv` and `t_ue3_confusion.csv` (`s53`, from the `s50`/`s52` replays), and `t_ue3_frustum_cpp_timing.txt` (output of `s81_frustum_cpp_timing.cpp` on the `s51` test grid).
 
-### Supplementary material
+### Supplementary material (Tables S1–S45, Figs. S1–S5)
 
 | No. | Element | Written by | Reads | Upstream |
 |---|---|---|---|---|
-| Table S1 | Matched task, C2 link, every identity and memory | `s120` → `supp_tab_v4_full_a.tex` | `t_v4_task_main.csv` | `s135` (chain V4) |
-| Table S2 | Matched task, other links and lossless chain | `s120` → `supp_tab_v4_full_b.tex` | `t_v4_task_main.csv` | `s135` (chain V4) |
-| Table S3 | Twin − video differences | `s120` → `supp_tab_v4_diff.tex` | `t_v4_diff_main.csv` | `s135` (chain V4) |
-| Table S4 | Sensitivity of the matched task | `s120` → `supp_tab_v4_sens.tex` | `t_v4_sens.csv` | `s135` (chain V4) |
-| Table S5 | From asymmetric to matched scoring | `s120` → `supp_tab_v4_bridge.tex` | `t_v4_bridge.csv` | `s135` (chain V4) |
-| Table S6 | Matched task, secondary clips | `s120` → `supp_tab_v4_secondary.tex` | `t_v4_task_secondary.csv`, `t_v4_diff_secondary.csv` | `s135` (chain V4) |
-| Table S7 | Video streams at 500 kbps | `s120` → `supp_tab_video_streams.tex` | `t_cell_video_means.csv` (rows Ccal and Ccell) | `s115` (chains V3 and R) |
-| Table S8 | Own-reference task against bit rate | `s120` → `supp_tab_rate.tex` | `t_videoW_rate.csv` | `s93` (chain V3) |
-| Table S9 | Residual loss in the good state | `s120` → `supp_tab_residual.tex` | `t_videoW_residual.csv` | `s95` (chain V3) |
-| Table S10 | Policies, C2 link and shifted C2 trace | `s120` → `supp_tab_policies_ccal.tex` | `t_twinB_pareto.csv` (Ccal, Ctrace_shift) | `s84` (chain T4) |
-| Table S11 | Policies, stress grid and worst flight | `s120` → `supp_tab_policies_stress.tex` | `t_twinB_pareto.csv` (C1, Cstress) | `s84` (chain T4) |
-| Table S12 | Policies, LTE trace | `s120` → `supp_tab_policies_cell.tex` | `t_cell_twin_main.csv` (Ccell, Ccell_C) | `s111` (chain R) |
-| Table S13 | Three kinds of interval | `s120` → `supp_tab_ci_between.tex` | `t_twinB_ci_between.csv` | `s84` (chain T4) |
-| Table S14 | Entities without a surveyed support | `s120` → `supp_tab_phantom.tex` | `t_t5_phantom_objective.csv` | `s142` (chain T5) |
-| Table S15 | Displayed proxy time by class | `s120` → `supp_tab_classes.tex` | `t_twinB_display_classes.csv` | `s84` (chain T4) |
-| Table S16 | Denominators | `s120` → `supp_tab_denominators.tex` | `t_t5_denominators.csv` | `s144` (chain T5) |
-| Table S17 | Height of the Corridor B towers | `s120` → `supp_tab_tower.tex` | `t_t5_tower_twin.csv` | `s146` (chain T5) |
-| Table S18 | Synthetic retirements, all policies and both links | `s120` → `supp_tab_retire_full.tex` | `t_t5_retire.csv` | `s143` (chain T5) |
-| Table S19 | Single-frame geolocation | `s71` (`geo_table`) → `evidence_20261028/tables/paper_tab_geoloc.tex`, copied to `tables/` | `t_geo_ablation.csv` (rows `dense5hz`) | `s47` (chain G) |
-| Fig. S1 | Geolocation error and coverage | `s105_fig_geoloc.py` → `fig_geolocation.pdf` | `local_data/.../G/geo_obs.csv` through `s46.load` (private); `t_geo_r95_oos.csv` | `s45`, `s46` (chain G) |
-| Fig. S2 | Plugin against reference model | `s107_fig_ue_verification.py` → `fig_ue_verification.pdf` | `local_data/.../ground_service_timelines.csv` (`s5`), `local_data/.../U/ue_*.csv` (`s52` replays), `reproducibility/multiflight_geolocation_errors.csv` (private) | chain U |
-| Fig. S3 | Sensitivity | `s104_fig_sensitivity.py` → `fig_sensitivity.pdf` | `t_twinB_sync.csv`, `t_twinB_filter_sweep.csv` | `s87`, `s86` (chain T4) |
-| Fig. S4 | Logged example | `s106_fig_timeline.py` → `fig_timeline.pdf` | `local_data/.../T4/tracks_dt0.pkl` through `s83.load_blind` (private); `t_channel_calibration.json` through `s83.calibration` | `s83` (chain T4) |
+| Table S1 | Encoder, decoder and detector configuration | typed in `supplementary.tex` | — | — |
+| Table S2 | Bit rate of the semantic stream from logged packets | typed in `supplementary.tex` | `t_wire_bitrate_G.json` | `s72` (chain W) |
+| Table S3 | Matched task, C2 stress link, every identity and memory (500 kbps) | `s120` → `tables/supp_tab_v4_full_a.tex` | `t_v4_task_main.csv` | `s135` (chain V4) |
+| Table S4 | Matched task, other links and lossless counterfactual chain | `s120` → `tables/supp_tab_v4_full_b.tex` | `t_v4_task_main.csv` | `s135` (chain V4) |
+| Table S5 | Twin − video differences on the matched task | `s120` → `tables/supp_tab_v4_diff.tex` | `t_v4_diff_main.csv` | `s135` (chain V4) |
+| Table S6 | Preliminary one-factor-at-a-time checks of the matched task | `s120` → `tables/supp_tab_v4_sens.tex` | `t_v4_sens.csv` | `s135` (chain V4) |
+| Table S7 | From asymmetric scoring to matched scoring | `s120` → `tables/supp_tab_v4_bridge.tex` | `t_v4_bridge.csv` | `s135` (chain V4) |
+| Table S8 | Matched task on the four secondary clips | `s120` → `tables/supp_tab_v4_secondary.tex` | `t_v4_task_secondary.csv`, `t_v4_diff_secondary.csv` | `s135` (chain V4) |
+| Table S9 | Decomposition along the lossless counterfactual chain | `s120` → `tables/paper_tab_v4_decomp.tex` | `t_v4_decomp.csv` | `s135` (chain V4) |
+| Table S10 | Recall on the matched task against the video rate | `s120` → `tables/supp_tab_v4_rate.tex` | `t_v4_rates.csv` | `s135` (chain V4) |
+| Table S11 | Every comparison of the matched task under the single criterion | `s120` → `tables/supp_tab_criterion_full.tex` | `t_v5a_summary.csv` | `s153`, `s160` |
+| Table S12 | Recall with blind tracks and 1 s memory for other radii | `s120` → `tables/supp_tab_radius.tex` | `t_v5a_radius.csv` | `s153` |
+| Table S13 | Detector-independent bound | `s120` → `tables/supp_tab_upper_bound.tex` | `t_v5a_upper_bound.csv` | `s151`, `s153` |
+| Table S14 | Bit rates on the same basis (JSON/binary twin vs. video + pose) | `s120` → `tables/supp_tab_rates.tex` | `t_v5a_rates_same_basis.csv` | `s153` |
+| Table S15 | Matched task with the thirteenth eligible tile (`M_1_LiDAR+RGB`) | `s120` → `tables/supp_tab_tile13.tex` | `t_v5a_tile13.csv` | `s152`, `s153` |
+| Table S16 | Shapley decomposition of the asymmetric-to-matched gap | `s120` → `tables/paper_tab_shapley.tex` | `t_v5a_shapley.csv` | `s153` |
+| Table S17 | Sequential attributions of the gap (three orders) | `s120` → `tables/supp_tab_shapley_orders.tex` | `t_v5a_shapley_orders.csv` | `s153` |
+| Table S18 | Staleness on twin-conditioned instants $Q_T$ | `s120` → `tables/supp_tab_v4_stale.tex` | `t_v4_stale.csv` | `s135` (chain V4) |
+| Table S19 | Display policies under every link condition | `s120` → `tables/supp_tab_channel_policies.tex` | `t_v5b_channel_twin.csv`, `t_v5b_channel_orders.csv` | `s157` |
+| Table S20 | Synthetic recovery of calibration by simulated method of moments | `s120` copies `t_v5b_smm_recovery.tex` → `tables/supp_tab_smm.tex` | `t_v5b_smm_recovery.tex` (`t_v5b_smm_recovery.csv`) | `s158` |
+| Table S21 | Factors of the Latin-hypercube experiment | `s120` copies `t_v5b_doe_factors.tex` → `tables/supp_tab_doe_factors.tex` | `t_v5b_doe_factors.tex` | `s156` |
+| Table S22 | Second-order metamodel of the Latin-hypercube experiment | `s120` copies `t_v5b_doe_effects.tex` → `tables/supp_tab_doe_full.tex` | `t_v5b_doe_effects.tex` | `s156` |
+| Table S23 | Propagation of run-to-run disagreement of the detector | `s120` → `tables/supp_tab_repeat.tex` | `t_v5b_repeat_perturb.csv` | `s159` |
+| Table S24 | Experimental design | typed in `supplementary.tex` | — | — |
+| Table S25 | Video streams at 500 kbps on the four secondary clips | `s120` → `tables/supp_tab_video_streams.tex` | `t_cell_video_means.csv` (Ccal, Ccell) | `s115` (chains V3, R) |
+| Table S26 | Own-reference task against target bit rate | `s120` → `tables/supp_tab_rate.tex` | `t_videoW_rate.csv` | `s93` (chain V3) |
+| Table S27 | Residual loss in the good state | `s120` → `tables/supp_tab_residual.tex` | `t_videoW_residual.csv` | `s95` (chain V3) |
+| Table S28 | Display policies, C2 stress link and shifted C2 trace | `s120` → `tables/supp_tab_policies_ccal.tex` | `t_twinB_pareto.csv` (Ccal, Ctrace_shift) | `s84` (chain T4) |
+| Table S29 | Display policies, stress grid and worst measured flight | `s120` → `tables/supp_tab_policies_stress.tex` | `t_twinB_pareto.csv` (C1, Cstress) | `s84` (chain T4) |
+| Table S30 | Display policies on the LTE trace (pooled and site C) | `s120` → `tables/supp_tab_policies_cell.tex` | `t_cell_twin_main.csv` (Ccell, Ccell_C) | `s111` (chain R) |
+| Table S31 | Selected measures on C2 stress link with three 95% intervals | `s120` → `tables/supp_tab_ci_between.tex` | `t_twinB_ci_between.csv` | `s84` (chain T4) |
+| Table S32 | Paired differences between policies on the C2 stress link | `s120` → `tables/supp_tab_orders.tex` | `t_t5_claims.csv` | `s141` (chain T5) |
+| Table S33 | Weighted cost (break-even weights and cheapest policy) | `s120` → `tables/supp_tab_cost.tex` | `t_t5_breakeven.csv`, `t_t5_phantom_cost.csv` | `s141`, `s142` (chain T5) |
+| Table S34 | Entities without a surveyed support (phantom and duplicate proxy-s) | `s120` → `tables/supp_tab_phantom.tex` | `t_t5_phantom_objective.csv` | `s142` (chain T5) |
+| Table S35 | Displayed proxy time by class on the C2 stress link | `s120` → `tables/supp_tab_classes.tex` | `t_twinB_display_classes.csv` | `s84` (chain T4) |
+| Table S36 | Unwarned staleness and nuisance warnings over $U_F$ and $U_F^{\mathrm{post}}$ | `s120` → `tables/supp_tab_denominators.tex` | `t_t5_denominators.csv` | `s144` (chain T5) |
+| Table S37 | Sensitivity of the twin to height of Corridor B towers | `s120` → `tables/supp_tab_tower.tex` | `t_t5_tower_twin.csv` | `s146` (chain T5) |
+| Table S38 | Synthetic retirements on the C2 stress link | `s120` → `tables/paper_tab_retire.tex` | `t_t5_retire.csv`, `t_twinB_retire.csv` | `s143` (chain T5), `s85` (chain T4) |
+| Table S39 | Synthetic retirements, every policy and both links | `s120` → `tables/supp_tab_retire_full.tex` | `t_t5_retire.csv` | `s143` (chain T5) |
+| Table S40 | Single-frame geolocation error on all 5 Hz ticks | `s71` (`geo_table`) → `evidence_20261028/tables/paper_tab_geoloc.tex`, copied to `tables/` | `t_geo_ablation.csv` (rows `dense5hz`) | `s47` (chain G) |
+| Table S41 | Positioning against the closest work | typed in `supplementary.tex` | — | — |
+| Table S42 | Link-caused staleness on geometric instants $Q_{\mathrm{ref}}$ | `s120` → `tables/paper_tab_stale.tex` | `t_v5a_summary.csv` | `s153` |
+| Table S43 | Link conditions and position of the outages | `s120` → `tables/paper_tab_channels.tex` (with `s160` hierarchical CIs) | `t_v5b_channel_alignment.csv`, `t_v5b_channel_stale.csv`, `t_v5b_channel_task.csv`, `t_v5b_hier_ci.csv` | `s157`, `s160` |
+| Table S44 | Capacity-limited FIFO bottleneck sensitivity across all six streams | `s162_capacity_analysis_and_fig.py` → `tables/supp_tab_capacity_full.tex` | `t_cap_summary.csv`, `t_cap_diffs.csv` (and `t_cap_b1000_summary.csv` for $B_{\max} = 1.0$~s text) | `s161`–`s162` |
+| Table S45 | Partition of the 200 synthetic retirements | `s120` → `tables/paper_tab_retire_partition.tex` | `t_v5b_retire_contingency.csv` | `s159` |
+| Fig. S1 | Video against twin on the matched task (12 clips) | `s103_fig_video_twin.py` → `fig_video_vs_twin.pdf` | `t_v4_task_main.csv`, `t_v4_rates.csv`, `t_v4_stale.csv`, `t_v5a_summary.csv`, `t_v5b_channel_stale.csv` | `s135`, `s153`, `s157` |
+| Fig. S2 | Single-frame base-contact error and conformal coverage | `s105_fig_geoloc.py` → `fig_geolocation.pdf` | `local_data/.../G/geo_obs.csv` through `s46.load` (private); `t_geo_r95_oos.csv` | `s45`, `s46` (chain G) |
+| Fig. S3 | Verification of Unreal Engine 5.8 plugin against reference model | `s107_fig_ue_verification.py` → `fig_ue_verification.pdf` | `local_data/.../ground_service_timelines.csv` (`s5`), `local_data/.../U/ue_*.csv` (`s52` replays), `reproducibility/multiflight_geolocation_errors.csv` (private) | chain U |
+| Fig. S4 | Preliminary one-factor-at-a-time sensitivity of twin's presentation measures | `s104_fig_sensitivity.py` → `fig_sensitivity.pdf` | `t_twinB_sync.csv`, `t_twinB_filter_sweep.csv` | `s87`, `s86` (chain T4) |
+| Fig. S5 | Logged flight `M_20_1RR`, support P2, replication 1 of C2 stress link | `s106_fig_timeline.py` → `fig_timeline.pdf` | `local_data/.../T4/tracks_dt0.pkl` through `s83.load_blind` (private); `t_channel_calibration.json` through `s83.calibration` | `s83` (chain T4) |
 
 `figures/paper/fig_channel_validation.pdf` (panels a–d only) is also written by `s108` but is not used; the manuscript uses the `_cell` variant. `s102_fig_retire.py` is no longer used.
 
