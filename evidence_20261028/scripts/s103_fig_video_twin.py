@@ -58,7 +58,7 @@ def main():
             print(f"INCONSISTENCY rates vs task {s}: {a} vs {b}")
 
     fig = plt.figure(figsize=(S.FULL, 6.6))
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 0.95], hspace=0.48, wspace=0.45)
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 0.95], width_ratios=[0.88, 1.12], hspace=0.48, wspace=0.38)
     a = fig.add_subplot(gs[0, :]); b = fig.add_subplot(gs[1, 0]); c = fig.add_subplot(gs[1, 1])
 
     # ---------------- (a) recall by identity/memory mode
@@ -119,7 +119,7 @@ def main():
         lo = np.where(np.isfinite(lo), lo, ys); hi = np.where(np.isfinite(hi), hi, ys)
         c.bar(xl + (k - 1) * w, ys, w * 0.92, color=col, zorder=2)
         c.errorbar(xl + (k - 1) * w, ys, yerr=[ys - lo, hi - ys], fmt="none", ecolor=S.INK, elinewidth=0.7, capsize=1.5, zorder=3)
-    c.set_xticks(xl); c.set_xticklabels([lab for _, lab in LINKS], fontsize=6.8)
+    c.set_xticks(xl); c.set_xticklabels([lab for _, lab in LINKS], fontsize=6.2)
     c.grid(axis="x", visible=False)
     c.set_ylabel("Link-caused staleness\n(% of instants with a discovered\nsupport in view)")
     c.set_ylim(0, 11)
