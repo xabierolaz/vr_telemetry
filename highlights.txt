@@ -1,0 +1,5 @@
+Matched trace-driven protocol replays video and twin on one physical-time loss path
+Asymmetric scoring inflates twin recall 5.2x-5.9x via identity and memory mismatch
+Matched LTE scoring shows equivalence (46.8% vs. 46.3% H.265) at 1/13th bit rate
+Twin holds 46.4% at 100 kbps; 720p fails <=200 kbps; 360p/480p <=0.3% at 100 kbps
+No twin display rule dominates; 64.0% phantom time requires pre-display GIS filter

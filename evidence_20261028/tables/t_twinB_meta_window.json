@@ -1,7 +1,7 @@
 {
   "script": "s88_twinB_window.py",
   "agent": "T4",
-  "output": "D:\\UPNA\\papers\\vrih_pipeline_b\\local_data\\evidence_20261028\\V\\twin_rollouts_B.jsonl",
+  "output": "local_data\\evidence_20261028\\V\\twin_rollouts_B.jsonl",
   "n_rollouts": 2604,
   "conditions": {
     "Ccal": [

@@ -1,5 +1,5 @@
 {
-  "input": "D:\\UPNA\\papers\\vrih_pipeline_b\\local_data\\evidence_20261028\\G\\geo_obs.csv",
+  "input": "local_data\\evidence_20261028\\G\\geo_obs.csv",
   "sha256": "51de2b634a4831f94e10122eaf77e1c92c7e64389692582ac73f6b380a5bc4a8",
   "scipy": "1.18.1",
   "statsmodels": "0.15.0",

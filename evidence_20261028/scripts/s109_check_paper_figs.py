@@ -25,9 +25,9 @@ def pdf_text(p):
     except ImportError:   # poppler command-line tools
         import subprocess
         txt = subprocess.run(["pdftotext", "-enc", "UTF-8", str(p), "-"], capture_output=True).stdout.decode("utf-8", "replace")
-        info = subprocess.run(["pdfinfo", str(p)], capture_output=True).stdout.decode("utf-8", "replace")
+        info = subprocess.run(["pdfinfo", str(p)], capture_output=True, text=True).stdout
         m = re.search(r"Page size:\s+([\d.]+) x", info)
-        fonts = subprocess.run(["pdffonts", str(p)], capture_output=True).stdout.decode("utf-8", "replace").splitlines()[2:]
+        fonts = subprocess.run(["pdffonts", str(p)], capture_output=True, text=True).stdout.splitlines()[2:]
         return txt, (float(m.group(1)) / 72.0 if m else float("nan")), {f.split()[0] for f in fonts if f.strip()}
 
 

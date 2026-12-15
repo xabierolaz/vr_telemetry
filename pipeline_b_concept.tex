@@ -1,0 +1,532 @@
+\pdfcompresslevel=1
+\pdfobjcompresslevel=1
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\graphicspath{{./}{figures/paper/}}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\externaldocument[S-]{supplementary}
+\pdfstringdefDisableCommands{\def\corref#1{}\def\code#1{#1}}
+
+\setlist[itemize]{leftmargin=*,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=1pt,topsep=3pt}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pending}[1]{\textcolor{red}{[#1]}}
+\newcommand{\supp}[1]{Supplementary~#1}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\sloppy
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+
+\journal{Simulation Modelling Practice and Theory}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Matched trace-driven comparison of video and semantic-state streams under lossy and capacity-limited UAV links}
+
+\author[1,2]{Xabier Olaz\corref{cor1}}
+\ead{xabier.olaz@unavarra.es}
+\author[1,2]{Daniel Al\'aez}
+\ead{daniel.alaez@unavarra.es}
+\author[1]{Iker Go\~ni}
+\author[1,2]{Jes\'us Villadangos Alonso}
+\ead{jesusv@unavarra.es}
+
+\cortext[cor1]{Corresponding author. ORCID: X. Olaz (0000-0003-2221-191X), D. Al\'aez (0000-0002-5346-2562), J. Villadangos Alonso (0000-0002-7341-9529).}
+
+\address[1]{Department of Statistics, Computer Science and Mathematics, Public University of Navarre (UPNA), Campus de Arrosadia, 31006 Pamplona, Navarra, Spain}
+\address[2]{Institute of Smart Cities (ISC), Public University of Navarre (UPNA), Campus de Arrosadia, 31006 Pamplona, Navarra, Spain}
+
+\begin{abstract}
+Ground stations supervising unmanned aerial vehicle (UAV) power-line inspection can display rate-limited video or a semantic twin, yet separate scoring pipelines manufacture large apparent gaps. We present a matched trace-driven protocol combining common physical-time loss realizations, identical detector, identity and memory rules, lossless counterfactuals, Shapley attribution and a coupled first-in, first-out (FIFO) bottleneck across four flights. Asymmetric scoring inflated the twin's recall advantage up to $5.2$-fold on $12$ geometry-selected clips ($5.9$-fold on four secondary clips), mostly from identity and memory differences. Under matched scoring on replayed Long-Term Evolution (LTE) traces, the twin ($46.8\,\%$ recall) and $500$~kbps H.265 video ($46.3\,\%$) were equivalent ($+0.5$~pp, $95\,\%$ interval [$-7.3$, $+5.9$]), because shared perception set recall, while the twin uses one thirteenth of the bit rate ($45.4$ vs.\ $617$~kbps). Under the FIFO bottleneck ($100$--$1000$~kbps), twin recall remains $46.4$--$46.7\,\%$, whereas fixed-rate $720$p video collapses below $6\,\%$ at $\le 200$~kbps; capacity-adapted $360$p ($100$~kbps) H.265 recovers $28.8$--$31.9\,\%$ at $200$~kbps, yet all tested low-resolution streams drop to $0.0$--$0.3\,\%$ at $100$~kbps. Among eight twin display policies, none dominated, phantom tracks occupied $64.0\,\%$ of displayed time under the three-state rule and hold-last, and none detected retirements without revisiting the site.
+\end{abstract}
+
+\begin{keyword}
+Trace-driven simulation \sep Digital twin \sep Semantic communication \sep Common random numbers \sep Equivalence testing \sep Gilbert--Elliott channel \sep Video streaming \sep UAV inspection
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+
+Power-line inspection with unmanned aerial vehicles (UAVs) is supervised from a ground station that receives the aircraft state and, in most deployments, a live video stream over cellular or radio links \cite{cao2023uavdetection, mohamed2025lteuav}. In cellular terminology this aircraft-to-ground path is an uplink, whereas in direct radio links it is termed a telemetry or video downlink. At inspection altitudes over rural areas, these links exhibit weak-coverage spots and three to four times more handovers than near the ground \cite{chintareddy2026vertical, nguyen2017ltec2rural}; in the rural LTE uplink traces of the DUCC dataset, losses cluster in time and around handovers (\cite{purucker2023ducc}; Section~\ref{sec:vv-channel}). Correlated losses are commonly abstracted as a two-state Gilbert--Elliott (GE) process \cite{gilbert1960capacity, elliott1963estimates}, under which predictive video coding is fragile because a lost packet corrupts its slice and error propagates until the next intra-coded picture \cite{stockhammer2003h264, wenger2003h264, liang2008burst}.
+
+A complementary design transmits compact semantic state instead of pixels. A pre-loaded 3D geospatial prior is rendered at the ground station, and the aircraft transmits its pose and detected objects, which the station instantiates as proxies to support operator situational awareness \cite{calhoun2006svs, mitra2008mmt, kremer2023icra, zhao2024kbps, kozlik2026spawn}. Such a twin keeps a stable picture when packets are lost, which can mask network outages from the operator \cite{sabanovic2026qoe}. Every twin therefore needs a display policy when updates stop, because silence has two distinct causes: the object has left the camera's field of view, or it remains in view while its update was lost on the link or missed by the detector. Tracking and long-term mapping handle this distinction with visibility-conditioned negative information \cite{koch2007negative, glover2022vibf, bao2026pbdag} and persistence models \cite{rosen2016persistence}, and information-freshness metrics quantify the cost of showing stale state \cite{kaul2012aoi, maatouk2020aoii}.
+
+Evaluating whether a semantic stream outperforms rate-limited video on a ground station is fundamentally a simulation methodology problem. Comparing heterogeneous streams requires scoring both against identical ground truth under a common physical-time loss realization; otherwise, mismatches in identity rules, temporal memory, detector configuration or evaluation targets can manufacture multi-fold apparent advantages that vanish under matched scoring. Once that scoring bias is removed, the comparison can isolate two operational questions: first, how often each stream yields current, detector-mediated support visibility under exogenous burst losses and under coupled capacity-limited queueing (with defect inspection remaining pixel-dependent); and second, how twin-side display policies behave when visibility tests rely on poses and track positions delivered over the same lossy link.
+
+This paper develops and applies a generalizable trace-driven comparison protocol on four power-line inspection flights over two corridors in Navarra, Spain ($619.1$~s of flight, $13$ surveyed supports). The model replays the logged poses and onboard video, runs a cached detector, geolocates detections, consolidates blind tracks on board without surveyed coordinates and serializes the packets each stream sends. One physical-time loss realization is applied, by send time, to both the RTP video packets (decoded with \code{libavcodec}) and the twin datagrams across replayed DUCC LTE traces \cite{purucker2023ducc}, aligned command-link outages and a calibrated stationary GE stress channel. A coupled packet-level FIFO bottleneck ($100$--$1000$~kbps) then introduces queueing delay and tail drops, evaluating both $720$p streams and capacity-adapted $360$p/$480$p H.265 baselines, alongside cumulative mission data accounting for the pre-loaded 3D prior. Because the primary comparison runs through a shared detector, it measures detector-mediated support visibility; a detector-independent quality bound is reported alongside. Finally, eight twin display policies, including the three-state visibility-gated rule in our Unreal Engine~5.8 plugin, are benchmarked under identical inputs and synthetic retirements.
+
+The contributions are:
+\begin{itemize}
+\item A generalizable, six-condition trace-driven protocol for comparing heterogeneous streams under one physical-time loss process (Section~\ref{sec:method}, Algorithm~\ref{alg:matched}), combining observation-operator channel calibration by the simulated method of moments, common-random-number coupling, matched scoring with lossless counterfactuals and order-independent Shapley attribution, a single inferential criterion, Latin-hypercube geometric propagation and engine verification.
+\item A matched, detector-mediated empirical study on real UAV inspection footage quantifying how asymmetric scoring manufactures up to $5.2$-to-$5.9$-fold artificial recall gaps, establishing equivalence within $\pm 10$~pp under exogenous LTE loss while isolating the $13$-fold bit-rate advantage under a coupled FIFO bottleneck ($100$--$1000$~kbps, including capacity-adapted $360$p/$480$p H.265 and a detector-independent bound; Sections~\ref{sec:res-video}--\ref{sec:res-capacity}).
+\item A subordinated benchmark of eight twin display policies under blind on-board identity and synthetic retirements, showing that phantom tracks dominate displayed proxy time without pre-display identity filtering and that existence filtering diverges from freshness under link loss (Section~\ref{sec:res-policies}).
+\end{itemize}
+Human operators are not evaluated; the three-state rule is benchmarked as a display-level instance of visibility-gated negative information. Section~\ref{sec:related} reviews related work, Section~\ref{sec:model} describes the model and method, Section~\ref{sec:vv} its verification and validation, Section~\ref{sec:design} the experimental design, Section~\ref{sec:results} the results and Section~\ref{sec:discussion} the discussion. Section~\ref{sec:conclusion} concludes. Tables and figures numbered S$n$ are in the supplementary material.
+
+\section{Related work}
+\label{sec:related}
+
+Table~\ref{tab:positioning} positions this study against the closest works; \supp{Section~\ref{S-sec:related}} provides extended domain background.
+
+\paragraph{Semantic state instead of video} Sending a model of the remote scene instead of, or together with, video goes back to synthetic vision for UAV operators when the video datalink degrades \cite{calhoun2006svs} and to model-mediated teleoperation \cite{mitra2008mmt}. For road vehicles, object states perceived on board have replaced video feeds \cite{kremer2023icra}, and a pre-built environment with transmitted object states runs at kbps rates \cite{zhao2024kbps}; a sparse virtual-reality twin spawns proxies of detected objects instead of streaming video \cite{kozlik2026spawn}, and for power-line inspection onboard vision--language reports with evidence frames replace continuous video \cite{farahani2026evlm}. The closest comparisons with video exposed a virtual-reality twin and a video stream to the same burst loss in a teleoperation game \cite{sabanovic2026qoe}, and compared object-state synchronization with H.265 video and re-detection at the receiver on traffic video \cite{sun2026objectstate}. None of these provides UAV inspection footage scored against surveyed ground truth or a single loss realization applied by send time to both streams.
+
+\paragraph{Freshness and negative information} The age of information and the age of incorrect information measure how outdated the receiver's state is \cite{kaul2012aoi, maatouk2020aoii}; they are metrics, not display rules, and the AoI-timeout baselines of this paper are our own construction. A UAV ground station's state can age while latency and availability indicators stay normal \cite{sonaglio2026flyblind}. The absence of a detection is informative only if the object could have been detected: negative evidence in tracking \cite{koch2007negative}, visibility-gated Bernoulli filters \cite{glover2022vibf}, persistence filters in long-term mapping \cite{rosen2016persistence} and frustum-gated absence in object graphs \cite{bao2026pbdag} condition on visibility, and the ground coverage of UAV video can be computed from approximate telemetry \cite{morse2010coverage}. The three-state rule evaluated here is the display-level counterpart of such a visibility gate. What differs is that the visibility test is computed from poses and track positions that arrive over the same lossy link as the detections, and silence inside the field of view mixes link loss and detector misses.
+
+\paragraph{Detection on transmitted video} In H.264 and HEVC a lost packet corrupts its slice and the error propagates until the next intra-coded picture \cite{stockhammer2003h264}, and bursts of losses damage low-bit-rate video more than isolated losses \cite{liang2008burst}. The effect of compression and of packet loss on detector accuracy has been measured \cite{obyrne2022compression, choi2022v2xloss}, and a large body of work places the detector at the receiver and adapts what is sent to it \cite{du2020dds, duan2020vcm}. Here the detector's output crosses the link, and the receiver is the operator's display; a hybrid that sends onboard detections alongside the video has been proposed for bandwidth-limited UAV ground stations \cite{mohammad2013uavdetection}.
+
+\paragraph{Real-time adaptive video transport} Production real-time video systems mitigate capacity drops through closed-loop congestion control, such as Google Congestion Control (GCC) in WebRTC \cite{carlucci2017gcc}, self-clocked rate adaptation (SCReAM) over LTE \cite{johansson2018scream}, QUIC-based rate control \cite{langley2017quic} and channel-aware UAV transmission control \cite{ghazikor2026uavstream}, or via Scalable Video Coding (SVC) \cite{schwarz2007svc} and cellular UAV adaptive bitrate (ABR) scheduling \cite{xiao2020uavabr, zhou2021uavstream, baltaci2022uavabr}. Flight-measured outage traces have likewise driven ABR and multi-flow scheduling in Proteus and Chimera \cite{shirey2021proteus, shirey2021chimera}. Those mechanisms adapt bitrate or spatial resolution dynamically to prevent queue overflow when capacity exceeds transport and pose overhead; our bottleneck experiment (Section~\ref{sec:res-capacity}) evaluates fixed-rate operating points across $720$p and capacity-adapted $360$p/$480$p H.265 under open-loop FIFO queueing to isolate where protocol overhead and payload compression separate pixels from semantic state.
+
+\paragraph{Trace-driven simulation of communication links} Trace-driven simulation of video is established \cite{klaue2003evalvid, maimour2018sensevid}, also with traces recorded in drone video analytics \cite{qu2020dronenetsim} and with link outages measured in flight \cite{shirey2021proteus}. Comparative simulation of transport protocols for UAV networks \cite{amponis2023tcp} and of vehicular communication with information loss and delay \cite{ormandi2024v2x} has been reported in this journal; UAV simulation-as-a-service architectures for autonomous inspection \cite{matlekovic2022microservices}, critical methodological evaluations of task allocation in Fog-enabled Internet of Drones \cite{javanmardi2024why} and the validation of digital twins against the physical system with dedicated similarity metrics \cite{farooq2027trss} have likewise appeared here. These works replay one stream, or several homogeneous schemes, on one link. What they do not provide, and what the method of Section~\ref{sec:method} adds, is a comparison of two heterogeneous streams under one loss realization in physical time, scored by the same perception and identity chain and decomposed by lossless counterfactuals, with the channel calibrated through the observation operator of the only link record available.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Positioning against the closest work. ``Visibility-gated'' means that an absence of updates is interpreted differently inside and outside the sensor's field of view. Entries reflect what each publication reports.}
+\label{tab:positioning}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}L{0.16\linewidth}L{0.14\linewidth}L{0.20\linewidth}L{0.16\linewidth}L{0.15\linewidth}L{0.15\linewidth}@{}}
+\toprule
+Work & Setting & Streams compared & Loss model & Visibility-gated & Data \\
+\midrule
+Kremer et al.\ \cite{kremer2023icra, kremer2023itsc} & Road vehicle twin & Object states vs.\ video feeds & Network delay & No & Vehicle tests \\
+Zhao et al.\ \cite{zhao2024kbps, zhao2025telegs} & Vehicle teleoperation & Persistent prior + transient objects & Bandwidth & No & Vehicle \\
+Kozlik et al.\ \cite{kozlik2026spawn} & CBRNE robot, VR twin & Spawned proxies vs.\ RGB video & Constrained bandwidth (loss model not reported) & 6D-pose proxy spawning (visibility gating not reported) & Mobile-manipulator experiments \\
+\v{S}abanovi\'c et al.\ \cite{sabanovic2026qoe} & Teleoperation game, VR & Twin vs.\ video, same bursts & Emulated bursts & No & Lab, users \\
+Sun et al.\ \cite{sun2026objectstate} & Traffic video sensing & Object states vs.\ H.265 with re-detection & Independent ($10\,\%$) and burst loss & Timestamp-based freshness (frustum gating not reported) & UA-DETRAC video; precomputed tracks as reference \\
+Farahani et al.\ \cite{farahani2026evlm} & UAV power-line inspection & Onboard VLM reports + evidence frames vs.\ H.264 video, filtered frames, and detection offloading & None (link adaptation deferred to future work) & No (histogram key-frame filter and intent rules) & 20 public 4~s videos (8 terrains) + InsPLAD; Jetson deployment \\
+PBD-AG \cite{bao2026pbdag} & Indoor service robot & Object graph & None & Yes (frustum, occlusion) & Simulated RGB-D; qualitative robot demo \\
+Rosen et al.\ \cite{rosen2016persistence} & Long-term mapping & --- & None & Detection model & Robot data \\
+Morse et al.\ \cite{morse2010coverage} & UAV search coverage & Video coverage maps & None & Yes (frustum, terrain) & UAV flights \\
+\textbf{This work} & UAV inspection ground station & Twin vs.\ H.264/H.265 ($720$p and $360$p/$480$p), same realization, matched detector-mediated scoring & LTE traces; measured C2 outages at their positions; GE (stress); plus coupled FIFO bottleneck ($100$--$1000$~kbps) & Yes, pose and track position received over the link & 4 inspection flights, 13 supports \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Relation to our previous work} Our earlier paper in this journal modelled a VTOL UAV twin in the Gazebo simulator for take-off, hovering and landing under wind \cite{alaez2023simpat}. The Unreal Engine and Cesium platform descends from a bachelor's thesis that cloned a physical drone in Unreal Engine~5 with simulated telemetry \cite{goni2025tfg}. The platform, the telemetry plugin lineage and the detection and geopositioning chain \cite{alaez2023geopositioning} are shared with a study of regulation-aware obstacle avoidance for power-line inspection validated on three other physical flights \cite{porcellinis2026electronics}, which does not address ground-station display under packet loss or compare with video.
+
+\section{Simulation model and method}
+\label{sec:model}
+
+\subsection{Purpose, system boundary and structure}
+
+The model answers two questions for a given link condition: (i) what a rate-limited video stream and a semantic state stream show at the ground station about the supports in view, scored in the same way against surveyed supports, and (ii) how display policies for the semantic stream trade unwarned staleness, warnings, deletions and false presence. The system comprises the onboard perception chain (camera, detector, geolocation, track consolidation), the link from aircraft to ground station, and the ground-station display logic. In the primary matched experiment the link drops packets exogenously without capacity limit, queue or delay, isolating burst-loss effects from traffic volume; a coupled packet-level FIFO bottleneck sensitivity (Section~\ref{sec:res-capacity}) then introduces finite link capacity ($100$--$1000$~kbps), queueing delay and tail-drop losses, and quantifies the cumulative data break-even of the pre-loaded ground-station $3$D prior. The ground station has no inventory of the supports: surveyed positions are used only to score the outputs. The operator is not modelled.
+
+Fig.~\ref{fig:model} shows the structure. The twin is simulated on the obstacle cycle of the aircraft, every twelfth video frame ($\Delta t = 0.206$~s), nominally $5$~Hz and in fact $4.85$~Hz; the pose packets are placed at their logged send times. Across the four flights this yields $2{,}989$ twin ticks (\supp{Section~\ref{S-sec:wire-detail}}). Video packets are events at their RTP send times. The channel is a continuous-time process, so all streams are evaluated against the same realization at their own send times. The only random input is the channel (and, in Section~\ref{sec:res-policies}, the draw of synthetic retirements). The detector output is computed once on the recorded video and cached, so all policies and both streams of a replication see the same detections and the same loss realization; its repeatability is quantified in Section~\ref{sec:vv}.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, text width=24mm, fill=black!3},
+  data/.style={draw, align=center, minimum height=9mm, text width=24mm, fill=black!10},
+  meas/.style={draw, dashed, rounded corners=2pt, align=center, minimum height=9mm, text width=24mm},
+  >={Stealth[length=2mm]}]
+\node[data] (vid) {Onboard video\\recordings};
+\node[box, right=of vid] (det) {Detector on every\\obstacle cycle};
+\node[box, right=of det] (geo) {Geolocation and\\blind track\\consolidation};
+\node[box, right=of geo] (wire) {Wire contract:\\pose, obstacles};
+\node[box, right=of wire, fill=black!12, text width=27mm] (ch) {Shared physical-time\\exogenous loss\\(trace or GE)};
+\node[box, right=of ch] (twin) {Ground service:\\display policies};
+\node[meas, right=of twin] (m1) {Matched scoring\\vs.\ ground truth};
+\node[data, above=of det, yshift=6mm] (logs) {Flight logs\\(pose, link counters)};
+\node[box, below=of det, yshift=-6mm] (enc) {H.264/H.265 encoding,\\slices, RTP packets};
+\node[box, below=of twin, yshift=-6mm] (dec) {libavcodec decoding,\\same detector and\\identity at the ground};
+\node[meas, right=of dec] (m2) {Matched scoring\\at the same instants};
+\draw[->] (vid) -- (det); \draw[->] (det) -- (geo); \draw[->] (geo) -- (wire);
+\draw[->] (wire) -- (ch); \draw[->] (ch) -- (twin); \draw[->] (twin) -- (m1);
+\draw[->] (logs.east) -| node[pos=0.25, above] {pose} (wire.north);
+\draw[->, dotted] (logs.north) -- ++(0,4mm) -| node[pos=0.25, above] {C2 outages: replay and calibration; LTE traces: replay} (ch.north);
+\draw[->] (vid.south) |- (enc.west); \draw[->] (enc.east) -| ([xshift=-4mm]ch.south);
+\draw[->] ([xshift=4mm]ch.south) |- (dec.west); \draw[->] (dec) -- (m2);
+\end{tikzpicture}}
+\caption{Structure of the trace-driven simulation model (schematic). Grey boxes are recorded inputs, solid boxes are model stages and dashed boxes are scoring steps. One loss realization per replication is applied, by send time, to every packet of both streams (in Section~\ref{sec:res-capacity}, a coupled FIFO bottleneck precedes this shared loss stage). Both streams are scored with the same detector, identity rule and memory against the surveyed supports and the reference camera frustum; the twin itself never receives surveyed coordinates. C2: command-and-control; GE: Gilbert--Elliott; LTE: Long-Term Evolution; RTP: Real-time Transport Protocol.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Input data}
+\label{sec:inputs}
+
+The inputs are four power-line inspection flights recorded by FuVeX Civil S.L.\ near Murillo de las Limas and Arguedas (Navarra, Spain) on 6 and 8 July 2026 (Table~\ref{tab:flights}). Corridor~A is a medium-voltage distribution line with ten supports (P1--P10), and Corridor~B a $400$~kV transmission line with three lattice towers (T$_{B1}$--T$_{B3}$). Each flight provides an ArduPilot DataFlash log (ArduCopter 4.5.5), an onboard video ($2160 \times 3840$ portrait, about $58$~fps) and a trajectory file with one pose per video frame, interpolated from the log. The video was recorded on board, not streamed, so the video stream of the model is a re-encoding of these recordings. Support positions were digitized on the most recent orthophoto coverage of the Spanish PNOA programme (National Geographic Institute, consulted in 2026), with an estimated marking precision of about $2$--$5$~m. Their elevation is the take-off reference of the flight over the same corridor, because no digital elevation model was used. Support heights are nominal values per support type ($10.5$~m for the poles and $26.0$~m for the towers; the towers are probably taller, \supp{Section~\ref{S-sec:inputs-detail}}). These geometric inputs define a \emph{reference} frustum, not a true one, and their uncertainty is propagated by the experiment of Section~\ref{sec:design}. The analysed windows of the three Corridor~A flights include return-to-launch manoeuvres triggered by command-link failsafes (Section~\ref{sec:vv-channel}). Flight M\_20\_1 never brings a surveyed support within the detector's range inside the camera frustum; its $53$ obstacle datagrams become phantom tracks. The effective sample for perception is therefore nine flight--support passes from three flights.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Flights used as model inputs. Lengths computed from the trajectory files resampled at $5$~Hz.}
+\label{tab:flights}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Flight & Corridor & Duration (s) & Video frames & 2D path (m) & 3D path (m) & Supports seen by the detector \\
+\midrule
+M\_20\_1RR & A & $69.20$ & $4{,}049$ & $483.7$ & $484.3$ & P1, P2, P3, P4/P6 \\
+M\_20\_1R & A & $65.22$ & $3{,}784$ & $463.0$ & $464.9$ & P10 or P9 (disputed) \\
+M\_20\_1 & A & $186.22$ & $10{,}859$ & $1{,}177.1$ & $1{,}182.2$ & none \\
+M\_1\_LiDAR+RGB & B & $298.42$ & $17{,}354$ & $2{,}117.8$ & $2{,}156.2$ & T$_{B1}$, T$_{B2}$, T$_{B3}$ \\
+\midrule
+Total & & $619.06$ & $36{,}046$ & $4{,}241.6$ & $4{,}287.6$ & 7--8 of 13 supports \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Onboard perception, geolocation and identity}
+\label{sec:perception}
+
+Two detectors run on the video frame of every obstacle cycle (\supp{Table~\ref{S-tab:config}}). The first is the open-vocabulary segmentation model YOLOE-26s-seg \cite{wang2025yoloe, sapkota2026yoloe26}, used zero-shot. The second is a YOLOv11n \cite{ultralytics2024} trained only on frames of flights other than the one evaluated; its training labels were distilled from YOLOE pseudo-labels, so it is not independent of the first detector. One primary observation is kept per frame, preferring the YOLOE box when it passes the horizon and range gate. This top-1 choice limits both arms to one support per frame and caps the absolute recall (Section~\ref{sec:discussion}).
+
+\paragraph{Calibration without ground truth} The video--telemetry offset $\Delta t_{\mathrm{sync}}$ is estimated per flight without any support coordinate, by regressing global inter-frame image motion on the logged body angular rates. This gives $0.53$--$0.69$~s for all four flights. The estimate for Corridor~B is poorly identified ($0.60$~s, bootstrap interval $[-1.07, 1.20]$~s). The same offset is applied to geolocation, track consolidation and the frustum test. The camera mount pitch is estimated from the visible horizon, and the mount yaw is fitted only on zero-shot detections of the other flights. Corridor~B has a single flight with a different payload, so its mount is transferred from Corridor~A. Camera intrinsics are not available, so a pinhole model with the nominal $77^\circ$ vertical field of view is used.
+
+\paragraph{Geolocation} A detection box is converted into a ground position by intersecting the ray through its bottom-centre pixel with the terrain plane, rotated by the camera mount and the aircraft attitude \cite{barber2006geolocation, alaez2023geopositioning}. This base-contact ray does not use the support height. A horizon and range gate rejects rays that point less than $10.4^\circ$ below the horizontal or that meet the ground outside $18$--$215$~m. No corridor geofence is applied.
+
+\paragraph{Identity by blind tracks} The twin receives no surveyed coordinates. Every primary detection that passes the gate is consolidated on board, online and in time order, into tracks: a detection joins the existing track whose median position is nearest if that position is within $35$~m, and otherwise opens a new track. Each obstacle datagram carries the track identifier and the medoid of the detections received so far. Each track is one twin entity. Consolidation happens before the link, so the tracks do not depend on the channel.
+
+\paragraph{Scoring identity} Surveyed supports are used only for scoring. Track medoids are assigned one-to-one to supports within $35$~m by a Hungarian assignment, computed once without loss; tracks with at least three detections are assigned first. This follows the matching step of the CLEAR MOT metrics \cite{bernardin2008clearmot}: an unassigned track within $35$~m of a support is a \emph{duplicate} (a second track of an already matched support), and a track farther than $35$~m from every support is a \emph{phantom} (a false-positive track). On the four flights, the $611$ gated primary detections on the twin clock form $30$ tracks: $7$ are assigned to supports (P2, P3, P4, P9, T$_{B1}$, T$_{B2}$, T$_{B3}$), $3$ are duplicates (all in Corridor~B) and $20$ are phantoms ($2$, $1$, $7$ and $10$ in the four flights of Table~\ref{tab:flights}). For geolocation alone (Section~\ref{sec:res-geo}) and as one of the identity rules of the matched task, a box is associated with a support by reprojection: the support is projected into the image and the box is associated if its centre column and vertical extent agree with the projected support within $\tau_{\mathrm{id}} = 3^\circ$. Boxes that match no support are never forced onto the nearest one.
+
+\paragraph{Uncertainty envelope} Each geolocated detection carries a $95\,\%$ radius. The logged streams carry an envelope fitted in sample, $R_{95}(d) = \min(42, 15 + 0.13\,d)$~m, which under-covers out of sample; the envelope that should be transmitted is the split-conformal scaling $R_{95}(d) = 2.08\,(15 + 0.13\,d)$~m, fitted leaving one flight out \cite{lei2018conformal}.
+
+\subsection{Wire contract}
+\label{sec:wire}
+
+The aircraft sends two JSON streams: pose packets, and one obstacle datagram per obstacle cycle with a gated detection, which carries the track identifier and medoid, class, confidence, source timestamp, the onboard visibility flag and the $95\,\%$ radius (\supp{Section~\ref{S-sec:wire-detail}} and \supp{Table~\ref{S-tab:wire}}). The Cesium 3D Tiles prior of the two corridors resides at the ground station rather than crossing the aircraft-to-ground link and is excluded from the wire rates (amortized against cumulative mission data volume in Section~\ref{sec:res-capacity}).
+
+\subsection{Channel submodel}
+\label{sec:channel}
+
+In the primary exogenous experiment, all link conditions are exogenous loss processes in physical time: a packet sent at time $t$ is lost if and only if the process is in a loss state at $t$. Loss does not depend on the traffic, and the primary model has no capacity limit, queue, retransmission or delay; finite link capacity ($100$--$1000$~kbps), queueing delay and tail-drop losses are added in the coupled FIFO bottleneck analysis of Section~\ref{sec:res-capacity}. One realization per replication is applied to every packet of every stream. Defining the loss state in seconds rather than in packets is what makes the comparison fair: five packets last about $37$~ms of a $500$~kbps video stream but about $1$~s of the obstacle stream. Three link conditions are reported as main conditions, with the LTE trace serving as the realistic cellular baseline (used in the headline comparison and Section~\ref{sec:res-capacity}), the aligned C2 trace representing the measured outage positions of our flights, and the stationary C2 GE channel serving as the stress regime in which most sensitivity tables and display-policy intervals are evaluated:
+\begin{itemize}
+\item \emph{LTE trace (realistic regime).} Windows of measured aircraft-to-server LTE loss from the public DUCC dataset \cite{purucker2023ducc}. For every flight and replication, a window of the flight's length is drawn from one of $108$ contiguous airborne segments and shifted to the flight clock. Losses are counted per $0.5$~s row; within a row they are placed in randomly drawn probe slots of about $11.6$~ms (placing them as one contiguous block per row is a sensitivity). Windows are pooled over the three DUCC sites; site~C alone, the lossiest, is a cellular stress case. DUCC was measured with another aircraft, network and load.
+\item \emph{C2 trace, aligned.} The outage timeline measured on the command-and-control (C2) radio of each flight (Section~\ref{sec:vv-channel}), replayed at the times, and therefore at the positions, at which it occurred. That radio is a SiK telemetry uplink whose counters are sampled every second; it is not the link that would carry the video or the twin's downlink, so this condition represents the measured outage pattern of our aircraft, not the video link. Only the placement of isolated losses within each second changes between replications.
+\item \emph{C2 GE (stress).} A continuous-time two-state GE process \cite{gilbert1960capacity, elliott1963estimates} calibrated on the same outages: sojourns in the bad state are exponential with mean $T_B$, and in the good state with mean $T_G = T_B(1-p)/p$, with $p = 0.058$ and $T_B = 2.39$~s. Being stationary, it spreads the outages uniformly over the flight, including the passes in front of the supports, which the measured outages mostly avoid (Section~\ref{sec:vv-channel}); it is therefore the stress regime used for the detailed breakdowns of the matched task and policy comparisons.
+\end{itemize}
+Variants are a GE whose loss probability depends on the distance to the take-off point (range-dependent GE), the measured timeline with a random circular shift per replication, which keeps the outages but not their positions, a grid point with $p = 0.15$ and $T_B = 1.03$~s, and the worst measured flight ($p = 0.246$, $T_B = 3.96$~s).
+
+\subsection{Video submodel and the matched task}
+\label{sec:video-model}
+
+\paragraph{Clips} The video stream is a re-encoding of $20$~s clips of the onboard recordings. The clips of the main comparison are chosen from geometry alone. Each flight video is cut into consecutive non-overlapping $20$~s tiles; a tile is eligible if it holds at least $20$ (instant, surveyed support) pairs with the support inside the reference frustum (Eq.~\eqref{eq:frustum} with $\delta = 0$, the synchronized pose and the flight-held-out mount). Twelve of the $13$ eligible tiles were drawn with a fixed seed, one per flight first; the cap of $12$ clips was set from the computing cost, and the thirteenth tile is a sensitivity. They cover flights M\_20\_1RR, M\_20\_1R and M\_1\_LiDAR+RGB and both corridors (no tile of M\_20\_1 has a support in view) and contain $1{,}902$ pairs. The geometric eligibility rule was coded in the selection script before any matched output was computed, although whole-flight twin summaries and an asymmetric video check on four secondary clips already existed, and the rule was not externally pre-registered (\supp{Section~\ref{S-sec:further}}). Those four secondary clips (one chosen by the authors and three maximizing the twin's detections) are evaluated separately (\supp{Table~\ref{S-tab:v4-secondary}}).
+
+\paragraph{Encoding and decoding} Each clip is scaled to $720 \times 1280$ at $30$~fps and encoded at $250$, $500$ (main condition) or $1000$~kbps with libx264 and libx265 (\supp{Table~\ref{S-tab:config}}) \cite{wiegand2003h264, sullivan2012hevc}; two protected H.264 variants (periodic intra refresh, and a Reed--Solomon erasure code over $200$~ms blocks with $25\,\%$ parity at the same total rate) are reported in \supp{Tables~\ref{S-tab:video-streams}--\ref{S-tab:residual}}. The same channel realization as for the twin decides which packets are lost, and the surviving packets of each access unit are decoded with the HEVC and H.264 decoders of libavcodec. Like a standard player, the decoder shows the last decoded picture and gives no staleness cue. A player could detect a frozen picture and show a global cue; it could not tell which object in the picture is outdated.
+
+\paragraph{Matched ground-truth task} Both streams run the same perception and identity chain, so that they differ only in where the picture is analysed and in what the link delivers. The detector of \supp{Table~\ref{S-tab:config}} runs on the onboard $4$K frames for the twin and on the picture displayed at the ground for the video; YOLO resizes both to a $1280$-pixel input. Each primary box is geolocated with the base-contact ray, the pose of its source frame, the flight-held-out mount and the same synchronization offset. That pose reaches the video's ground station with the picture: in the main runs it is taken as received, and in a variant it travels in band with slice~$0$ of the access unit and is lost with it; its rate is added to the video when rates are compared. Identity is assigned in two ways, each applied to both arms: a reprojection gate ($3^\circ$; sensitivity $8^\circ$), or blind $35$~m tracks built from the observations of the clip (on board for the twin, at the ground from the received pictures for the video) and matched to the supports by the Hungarian rule only for scoring. Memory is either the latest received observation or every received observation at most $1$~s old. Because recall with blind tracks depends on a hard assignment radius, we also report a \emph{graded recall}, in which an attributed track earns a Gaussian weight of its distance to the support scaled by the conformal envelope (\supp{Section~\ref{S-sec:further}}). The denominator is the set of pairs (instant $i$, support $j$) with $j$ inside the reference frustum at $i$ with $\delta = 0$, evaluated at $200$ instants per clip. A pair is a hit if the stream shows $j$ at $i$. Displayed items that correspond to no surveyed support (unassociated boxes or phantom tracks) are false items. We report recall (hits over pairs), precision (displayed items that are surveyed supports), F1 and the share of instants with at least one false item.
+
+\paragraph{Detector-independent bound} Because both arms share the detector, the recall measures what a detector-mediated display shows. As a bound that does not depend on the detector, a pair counts for the video if the displayed picture is at most $1$~s old, contains the support at a height of at least $16$ pixels and has a local luma PSNR of at least $30$~dB in the support's box against the encoder input, and for the twin if a tick at most $1$~s old whose frame contains the support was delivered. Without the PSNR condition the bound measures only the opportunity that each stream gives.
+
+\paragraph{Lossless counterfactual chain} To attribute a difference between the streams, the task is repeated without loss on a chain of references between the two arms: the twin's own ticks; the $4$K frames at the video's instants; their uncompressed $720$p downscale; the crf-$12$ $720$p reference; and the $500$~kbps stream. Consecutive differences along the chain, plus the link effect on each arm, add up exactly to the twin--video difference (Section~\ref{sec:method}).
+
+\paragraph{Paired staleness} Staleness is compared on instants defined by geometry alone ($Q_{\mathrm{ref}}$: at least one support inside the reference frustum) and, as a variant, on instants with at least one in-view support already discovered by either stream. A stream is stale at such an instant if it shows none of those supports live (a delivered detection at most $1$~s old); the link-caused part counts the instants at which the same stream without loss showed one. For the position-keeping link conditions we also report a twin-conditioned measure defined on the instants $Q_T$ with a support discovered by the twin, with the video counted as stale when the displayed picture is older than $1$~s.
+
+\subsection{Display policies}
+\label{sec:policies}
+
+For every displayed entity (track) $i$, the ground station keeps the time $t_i^{\mathrm{last}}$ of the newest received obstacle datagram and its age $\Delta t_i(t) = t - t_i^{\mathrm{last}}$. With the position carried by the newest delivered datagram of the track, placed at half the nominal support height of the corridor, and the newest received pose, it evaluates the camera frustum \cite{morse2010coverage}:
+\begin{equation}
+\mathrm{FoV}_i(t) = \mathbb{I}\!\left( d_i \in [d_{\min}, d_{\max}] \;\wedge\; z_i^{\mathrm{c}} > 0 \;\wedge\; \left|\frac{x_i^{\mathrm{c}}}{z_i^{\mathrm{c}}}\right| \le \tan\frac{\psi_h + 2\delta}{2} \;\wedge\; \left|\frac{y_i^{\mathrm{c}}}{z_i^{\mathrm{c}}}\right| \le \tan\frac{\psi_v + 2\delta}{2} \right),
+\label{eq:frustum}
+\end{equation}
+where $(x_i^{\mathrm{c}}, y_i^{\mathrm{c}}, z_i^{\mathrm{c}})$ is the entity position in the camera frame, $d_i$ the slant distance, $[d_{\min}, d_{\max}] = [18, 215]$~m the range in which the detector can see a support, $\psi_v = 77^\circ$, $\psi_h$ follows from the $9{:}16$ portrait sensor, and $\delta = 4^\circ$ is a tolerance margin of the ground-side test. The eight policies are:
+\begin{enumerate}
+\item \textbf{Hold-last.} The proxy is always shown as current.
+\item \textbf{AoI-timeout($\tau$)} (our construction; four policies). The proxy is current while $\Delta t_i \le \tau_s$, flagged stale while $\tau_s < \Delta t_i \le \tau$, and deleted when $\Delta t_i > \tau$, with $\tau \in \{2, 5, 10, 30\}$~s.
+\item \textbf{Three-state rule.} The proxy is \code{LIVE} while $\Delta t_i \le \tau_s$, \code{OUT\_OF\_VIEW\_RETAINED} if $\Delta t_i > \tau_s$ and $\mathrm{FoV}_i = 0$, and \code{IN\_VIEW\_UNCONFIRMED} (a warning) if $\Delta t_i > \tau_s$ and $\mathrm{FoV}_i = 1$, with $\tau_s = 1$~s (five missed cycles). Proxies are retained for $600$~s.
+\item \textbf{Epistemic-PD.} A variant of the rule in which an in-view silence is flagged only when it is no longer explained by detector misses, $\prod_j (1 - \hat P_D(d_j)) < \alpha$, over the expected in-view cycles since the last delivered detection ($\alpha = 0.05$); until then the proxy is \emph{pending}, shown as retained without a warning. $\hat P_D(d)$ is a logistic function of range fitted leaving out the evaluated flight.
+\item \textbf{Existence filter.} An existence probability per entity is updated at every cycle in which a pose packet arrived and the ground frustum contains the entity, with detection probability $P_D$ estimated from the detector stream and false-alarm probability $P_{FA} = 0.01$ \cite{musicki1994ipda, glover2022vibf}; outside the frustum it decays with survival rate $\lambda = 1/600$~s$^{-1}$. The proxy is current while $\Delta t_i \le \tau_s$, flagged when the probability falls below $\gamma_{\mathrm{warn}} = 0.5$ and deleted below $0.05$. A persistence filter \cite{rosen2016persistence} gives almost the same values and is reported with it (\supp{Section~\ref{S-sec:policies-detail}}).
+\end{enumerate}
+\subsection{Performance measures of the twin}
+\label{sec:measures}
+
+All twin measures are computed on support--tick pairs for the $13$ surveyed supports within the $215$~m display horizon. There are $U = 5{,}452$ such pairs: $U_F = 1{,}185$ inside the reference camera frustum (Eq.~\eqref{eq:frustum} on the synchronized logged pose and the surveyed position) and $U_O = 4{,}267$ outside. A support is \emph{stale} when no detection of it has been delivered for longer than $\tau_{\mathrm{ref}} = 1$~s. For every policy we also simulate its lossless counterfactual, which separates staleness caused by the link from staleness caused by detector misses. We report:
+\begin{itemize}
+\item the \emph{live-confirmation rate}: in-frustum support--ticks with a detection delivered within $1$~s, over the ticks after the first detection of each support ($U_F^{\mathrm{post}}$);
+\item \emph{unwarned staleness} UNW: stale in-frustum support--ticks displayed without an in-view warning ($\%$ of $U_F$), and its link-caused part UNW$_{\mathrm{loss}}$;
+\item \emph{nuisance warnings} NUIS: in-frustum warnings that the same policy also raises on a lossless link ($\%$ of $U_F$);
+\item \emph{out-of-view alarms} OOFA ($\%$ of $U_O$) and \emph{deletions} DEL of supports that still exist ($\%$ of $U$);
+\item \emph{unsupported display} PH: proxy-seconds per run during which an entity without a surveyed support (phantom or surplus duplicate track) is displayed within $215$~m without a warning;
+\item for link-caused stale in-frustum episodes, the share warned before the episode ends;
+\item for synthetic retirements, the time a retired support stays on screen with and without a warning (Section~\ref{sec:res-policies}).
+\end{itemize}
+Supports that are never discovered are part of $U_F$ (UNDISC $= 59.6\,\%$ of $U$ and $37.5\,\%$ of $U_F$), which dilutes UNW and NUIS by a common factor; evaluating over $U_F^{\mathrm{post}}$ preserves every policy ordering (\supp{Table~\ref{S-tab:denominators}}). Several boundary values follow directly from policy definitions: DEL $= 0$ under $600$~s retention, NUIS $=$ OOFA $=$ DEL $= 0$ for hold-last, and the three-state rule warns link-caused silences without delay unless the ground frustum computed from delivered pose and track position disagrees with the reference frustum.
+
+\subsection{Matched comparison under one loss process}
+\label{sec:method}
+
+Algorithm~\ref{alg:matched} summarizes the method as a protocol. Its parts are standard; their combination is what allows two heterogeneous streams to be compared on one record.
+
+\begin{algorithm}[!htbp]
+\caption{Matched trace-driven comparison of heterogeneous streams under one exogenous loss process}
+\label{alg:matched}
+\small
+\begin{algorithmic}[1]
+\Require recorded poses and video; link record $K$ with its observation operator $\mathcal{O}$ (sampling grid, probe rates, masks, outage detector); stream generators $G_s$ (twin: detect, geolocate, track, serialize; video: encode, packetize); scoring $\Sigma = (D, I, W, F)$ (detector, identity rule, memory, reference frustum); counterfactual chain $c_0, \dots, c_J$; replications $M$; uncertain inputs $\xi$ with ranges
+\State $\hat\theta \gets \arg\min_\theta \lVert m(K) - \bar m(\mathcal{O}(\mathrm{GE}_\theta)) \rVert$ \Comment{simulated method of moments through $\mathcal{O}$}
+\State check that $\hat\theta$ is recovered from synthetic records generated at known $\theta$ and passed through $\mathcal{O}$
+\For{each stream $s$} generate packets with send times $t^s_k$ on the physical clock \Comment{deterministic}
+\EndFor
+\For{$m = 1, \dots, M$}
+  \State draw one channel path $X_m(t)$ (GE with $\hat\theta$, or a replayed trace, aligned or shifted)
+  \For{each stream $s$, policy or decoder $\pi$} deliver packet $k$ iff $X_m(t^s_k)$ is good; reconstruct the display at the query instants \Comment{common random numbers}
+  \EndFor
+  \State score every display with the same $\Sigma$; store hits, false items and staleness per instant
+\EndFor
+\State score the lossless chain $c_0, \dots, c_J$ with $\Sigma$; step $j$ contributes $\Sigma(c_{j-1}) - \Sigma(c_j)$; Shapley attribution over all orders of the scoring factors
+\State paired differences per replication and unit; hierarchical bootstrap (flight $\to$ clip or pass $\to$ replication); one decision rule (difference, equivalence within a margin, or neither)
+\State repeat the whole chain over a space-filling design of $\xi$; fit a metamodel; report effects and the propagated distribution
+\State verify the reference model against the engine implementation on the same logged inputs
+\end{algorithmic}
+\end{algorithm}
+
+The method is valid under six conditions. (i) Loss does not depend on the traffic of the stream: the channel is exogenous, with no congestion, queueing or rate adaptation, so a realization can be applied to streams of different rates; a congested cellular cell would violate this. (ii) The observation operator reproduces how the link record was produced; otherwise the moments of real and simulated data are not comparable and the calibration of the simulated method of moments \cite{mcfadden1989smm} is biased. (iii) Everything except the channel is a fixed input, so the replications differ only in the channel and the coupling between streams and policies by common random numbers \cite{law2015simulation} is exact; the detector output is cached for this reason, and its residual run-to-run variability is quantified in Section~\ref{sec:vv}. (iv) Every element of $\Sigma$ is the same in both arms; any remaining asymmetry, such as the sampling instants, the track history or the pose that the video needs for geolocation, must appear as an explicit step of the chain or be accounted for. (v) The chain telescopes, so the total is exact, but the attribution to each step depends on the order of the chain, as in ablation paths between two algorithm configurations \cite{fawcett2016ablation}; we therefore report the order-independent Shapley attribution, which averages each step over all orders \cite{shorrocks2013shapley}. (vi) Channel intervals are conditional on the recorded flights and clips; generalization requires resampling the units hierarchically, and with few units the intervals are wide and approximate \cite{pawlikowski2002credibility}.
+
+Although instantiated here for UAV power-line inspection, Algorithm~\ref{alg:matched}'s four-stage interface is domain-agnostic. Any heterogeneous-stream comparison can plug in its own deterministic packet streams $G_s$ on a physical clock, apply a shared physical-time loss path $X_m(t)$ (and optional coupled FIFO queue), evaluate a common downstream task operator $\Sigma$, and attribute residual gaps via telescoping counterfactuals and Shapley coalitions; for instance, comparing dense LiDAR point clouds against semantic 3D meshes, Video Coding for Machines feature streams \cite{duan2020vcm} against learned or pixel codecs \cite{wang2023dvst}, or multi-camera RGB feeds against vehicle object-state telemetry \cite{kremer2023icra, zhao2024kbps}.
+
+\subsection{Implementation}
+\label{sec:implementation}
+
+All reported simulation and statistical outputs are generated by a modular Python reference pipeline, whose three-state rule is also verified against a real-time C++ implementation in our Unreal Engine~5.8 telemetry plugin (\supp{Section~\ref{S-sec:impl}}). For independent verification without private flight recordings, the public repository includes a standalone CPU-only synthetic demo (\code{examples/synthetic\_demo/run\_demo.py}, about $35$~s runtime) executing twin serialization, video coding, channel loss and matched scoring on synthetic flights.
+
+\section{Verification and validation}
+\label{sec:vv}
+
+We follow the usual distinction between verification (the computer model implements the conceptual model) and validation (the model is an adequate representation of the system for its purpose) \cite{sargent2013vv, law2015simulation}.
+
+\subsection{Verification}
+
+Details are in \supp{Section~\ref{S-sec:verif}}.
+\begin{enumerate}
+\item \emph{Regression.} Under an earlier single-arm configuration, the simulator matches every non-latency output of the legacy implementation exactly.
+\item \emph{Blind-track simulator.} Substituting fixed surveyed entities for blind tracks yields zero maximum discrepancy relative to the reprojection-identity simulator across all policies.
+\item \emph{Ground frustum against the onboard flag.} Evaluating Eq.~\eqref{eq:frustum} at the ground station agrees with the onboard visibility flag in $141/141$ (M\_20\_1RR) and $101/101$ (M\_1\_LiDAR+RGB) datagrams; M\_20\_1R differed on board because its logged flag omitted the synchronization offset.
+\item \emph{Matched task.} On $1{,}548$ ticks, the matched detector reproduces the onboard candidate set with zero discrepancy, and asymmetric scoring is matched rollout by rollout in $1{,}632$ of $1{,}640$ cases (the $8$ GPU-batch exceptions stem from batch-size sensitivity).
+\item \emph{Detector repeatability.} Inter-implementation detection agreement is $92$--$93\,\%$; propagating this rate shifts the twin $-$ H.265 recall gap by $1.46$~pp and existence-filter deletions by $1.78$~pp.
+\item \emph{Calibration recovery.} At $p = 0.058$, $T_B = 2.39$~s the SMM estimator is nearly unbiased, though joint block-bootstrap coverage ($80\,\%$ vs.\ nominal $95\,\%$) renders the intervals of Section~\ref{sec:vv-channel} slightly optimistic.
+\item \emph{Plugin against the reference model.} The C++ frustum check matches Python on all $45{,}317$ test cases, and real-time UE~5.8 replays agree with the reference timeline on $99.2\,\%$ (lossless) and $99.0\,\%$ (GE) of entity--ticks, with minor transitions shifted by $5$~Hz polling.
+\end{enumerate}
+
+\subsection{Validation of the channel model}
+\label{sec:vv-channel}
+
+\paragraph{Command uplink of the four flights} No packet-level trace of a downlink or of a cellular video path was recorded during the flights. The only link record is the counter of MAVLink messages that the autopilot (ArduCopter 4.5.5) received from the ground control station on its command-and-control port, logged every $1.0$~s. That port is a SiK/RFD telemetry radio connected to Mission Planner. The ground station emits a quasi-periodic stream at $11.6$~Hz (RC override) or $1.1$~Hz (heartbeat only), so the counters sample the state of the ground-to-aircraft uplink at $1$~s resolution. Sequence-gap loss counters are always zero in the logs. Several of these outages triggered the autopilot's radio or ground-station failsafe and a return-to-launch manoeuvre during the analysed windows of the three Corridor~A flights. Those manoeuvres are part of the logged trajectories.
+
+Because the $1$~s grain cannot resolve sub-second burst structure, the continuous-time GE was fitted by the simulated method of moments \cite{mcfadden1989smm}. Each candidate $(p, T_B)$ was passed through the same observation operator as the data: identical interval grid, probe rates, masks and outage detector. The fit matched three moments: the lost-time fraction, the outage rate and the mean lost time per outage. Confidence intervals come from a moving-block bootstrap (blocks of $30$~s, $B = 1000$). Pooled over $1009$~s of airborne observation with $20$ outages, the calibrated channel is $p = 0.058$ [$0.029$, $0.103$] and $T_B = 2.39$~s [$1.12$, $4.31$]. Calibrated on the shorter trajectory windows that the simulation replays, the same procedure gives $p = 0.097$ [$0.064$, $0.167$] and $T_B = 2.49$~s [$1.12$, $4.13$].
+
+$500$ replicates of the simulator's channel were passed through the same operator and compared with data that were not used in the fit. The number of outages ($20$ against a $95\,\%$ band of $13$--$28$) is a fitted moment and is not counted as a test. The results are mixed:
+\begin{itemize}
+\item \emph{Not rejected.} Outage duration (Kolmogorov--Smirnov (KS) Monte Carlo $p = 0.50$; Anderson--Darling (AD) Monte Carlo $p = 0.28$), per-interval loss fraction (KS $p = 0.80$; AD $p = 0.71$), and the autocorrelation at lags $1$--$3$ and $10$, which lies inside the simulated band.
+\item \emph{Borderline.} Lost time per outage passes KS ($p = 0.14$) but AD rejects it (Monte Carlo $p = 0.020$). Loss-free run length passes the Monte Carlo KS test ($p = 0.20$), but its asymptotic KS and AD $p$ values are $0.021$ and $0.031$ and its Monte Carlo AD $p$ is $0.065$.
+\item \emph{Rejected.} The autocorrelation at lag~5 ($0.28$, outside the band $[-0.04, 0.20]$), the dispersion of outages over $30$~s windows ($1.82$ against $0.94$, $p < 0.002$) and the share of outages beyond $200$~m from take-off ($85\,\%$ against $43\,\%$, $p < 0.002$).
+\end{itemize}
+The rejections share one cause: the link degrades with range. No loss occurred within $150$~m of the take-off point, whereas the loss share reached $10\,\%$ at $450$--$600$~m and $46\,\%$ at $600$--$800$~m (odds ratio $2.56$ per $100$~m, 95\,\% CI [$1.81$, $3.64$]). The C2 GE is therefore \emph{partially validated} (Fig.~\ref{fig:channel}(a)--(d)): it reproduces the size of the outages but not their clustering, and in particular not their coincidence with position. The supports are inspected at short range, so the measured outages mostly miss the in-view passes: replayed at their positions, they remove $9.0\,\%$ of the obstacle datagrams over the four flights but only $2.0\,\%$ of those sent with a support in the reference frustum, against $5.5$ and $5.8\,\%$ under the stationary GE (\supp{Table~\ref{S-tab:channels}}); a GE whose loss probability follows the fitted logit slope ($\mathrm{logit}\,\pi(d) = c + 0.941\,d/100$~m, $T_B = 2.39$~s, $c$ set so that the time-averaged loss equals the calibrated $p$) gives $9.1$ and $2.2\,\%$. The stationary GE therefore overstates the loss that reaches the passes about threefold, and the circularly shifted trace by half; the aligned trace is the closer description of our flights.
+
+\paragraph{Cellular uplink (DUCC)} Applying the same calibration workflow to the public DUCC rural LTE dataset \cite{purucker2023ducc} (\supp{Section~\ref{S-sec:ducc}}) reveals loss rates one to two orders of magnitude lower than on the C2 link ($0.20\,\%$ pooled), occurring in $10$--$20$~ms bursts alongside multi-second handover clusters that Markov variants fail to reproduce; the cellular condition therefore replays the empirical traces directly. Fig.~\ref{fig:channel}(e) places both links in the $(T_B, p)$ plane.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/paper/fig_channel_validation_cell.pdf}
+\caption{Validation of the calibrated GE channel ($p = 0.058$, $T_B = 2.39$~s) against the ground-to-aircraft command uplink measured in the four flights ($1009$~s airborne, $20$ outages). (a) Lost time per outage and (b) loss-free run between outages: measured empirical CDF against the $95\,\%$ band of $500$ simulated channels passed through the same $1$~s observation operator. (c) Autocorrelation of the per-interval loss fraction. (d) Share of outages beyond a given distance from the take-off point, against the share of observed time, which is what a stationary GE implies. (e) Loss conditions in the $(T_B, p)$ plane. Orange: the GE calibrated on the command uplink (star, $95\,\%$ CI), the stress grid point ($p = 0.15$, $T_B = 1.03$~s) and the worst measured flight ($p = 0.246$, $T_B = 3.96$~s). Blue: the GE calibrated on the LTE aircraft-to-server uplink of the DUCC dataset, per site (open markers) and pooled (filled), with $95\,\%$ block-bootstrap CI. Bad states last about $10$--$20$~ms on the cellular uplink and $1$--$4$~s on the command uplink.}
+\label{fig:channel}
+\end{figure}
+
+\subsection{Validation of the perception inputs}
+\label{sec:res-geo}
+
+The perception submodel is validated against the surveyed supports with data held out from its calibration: the mount yaw of each flight is fitted on the other flights, and the envelope scale leaving one flight out; these are inputs to the twin, not contributions. Geolocation was evaluated on every obstacle cycle of the four flights, scored with identity by reprojection (\supp{Section~\ref{S-sec:geo}}). With the held-out mount and no geofence, the single-frame base-contact error has a median of $19.25$~m (95\,\% CI $14.72$--$26.92$~m, cluster bootstrap over nine flight--support passes) and a p95 of $59.5$~m. Of the $612$ frames with a detection, $388$ are not associated with any surveyed support within $3^\circ$. The median is $15.39$~m in Corridor~A and $20.76$~m in Corridor~B, where the mount is transferred from another payload. The in-sample envelope $\min(42, 15 + 0.13\,d)$, which the logged wire streams transmit, covers only $64.3\,\%$ of the errors when evaluated leaving one flight out ($144/224$); the scaled conformal envelope covers $92.9\,\%$ ($208/224$), with a radius of $89$~m at $215$~m. Reprojection associates detections with nine of the $13$ supports, but one physical pole accounts for both the P4 and the P6 associations, so at most eight distinct supports are detected; visual inspection of the frame contact sheets confirms that all $17$ detections belong to a single physical pole (P4, with P6 projecting further back along the same azimuth in later frames). The detection probability was estimated without the evaluated flight for Epistemic-PD, and pooled ($0.67$ per in-view tick after discovery) for the existence filter, which therefore receives a slightly optimistic detection model.
+
+\section{Experimental design and output analysis}
+\label{sec:design}
+
+\supp{Table~\ref{S-tab:design}} lists the factors. Each stochastic link condition is replicated with $50$ independent realizations, and the lossless condition is deterministic. Within a replication, all policies and both streams see the same channel realization and the same detector output (common random numbers, CRN \cite{law2015simulation}). \emph{Channel intervals} (Student $t$ over replications) cover channel variability only; they are conditional on the recorded flights, passes and clips, and they are an order of magnitude or more narrower than the variability between units.
+
+\paragraph{Matched task: one criterion} The $12$ clips are nested in three flights ($2$, $2$ and $8$ clips; $905$, $83$ and $914$ pairs), so the primary intervals come from a hierarchical percentile bootstrap that resamples flights, then clips within the drawn flights, then the $50$ replications, the same for every clip of a draw ($2000$ draws). With three flights this bootstrap has only $10$ distinct multisets of flights and can under-cover; the Kish effective number of flights is $2.2$. We also give the two-stage clip bootstrap, leave-one-flight-out and leave-one-clip-out estimates and flight-equal-weight means. One criterion is applied to every comparison: a difference is \emph{detected} if the $95\,\%$ hierarchical interval excludes zero; otherwise the streams are called \emph{equivalent within $\pm 5$} (or $\pm 10$) points if the $90\,\%$ interval lies inside that margin (two one-sided tests); otherwise \emph{no difference is detected}. Because the $\pm 5$ and $\pm 10$-point margins were chosen post hoc rather than pre-registered, they serve as exploratory reference bands, whereas the $95\,\%$ and $90\,\%$ hierarchical intervals and the smallest equivalence margin $\delta^\ast$ provide the primary threshold-free inferential summary. Across the $70$ unadjusted supplementary matched-task contrasts (\supp{Table~\ref{S-tab:criterion-full}}), no family-wise multiplicity adjustment is applied, so isolated marginal ``difference detected'' rows are interpreted cautiously alongside effect sizes and cross-condition consistency. Aggregates are pooled over pairs (recall) or instants (false items, staleness), summed over clips; per-clip means with equal weight are given in the supplementary material.
+
+\paragraph{Policies} The units are the flight--support passes, resampled within strata ($16$ passes with in-frustum ticks, $6$ with only out-of-frustum ticks and $20$ phantom tracks) together with the replications. Across the four flights, $22$ flight--support passes enter the $215$~m horizon ($16$ with in-frustum ticks and $6$ with only out-of-frustum ticks); on the twin's $4.85$~Hz clock, $7$ of the $16$ in-frustum passes are discovered ($9$ are associated in the dense $5$~Hz single-frame geolocation check). All policies and measures are evaluated on the same bootstrap draw, so differences, dominance and break-even weights are paired. As conservative variants we resample flights first and leave one flight out at a time. A paired ordering \emph{survives} when its between-pass interval excludes zero with the stated sign and every leave-one-flight-out estimate keeps the sign; several follow structurally from policy definitions (e.g.\ hold-last shows every stale tick unwarned, the rule never deletes), leaving only their magnitude uncertain. A policy is \emph{dominated} if another policy is no worse on every objective and significantly better on at least one. For the weighted cost, an unwarned stale in-view support--tick costs $1$, a warning $a$, a deleted support--tick $d$, and each tick in which an entity without a surveyed support is displayed without a warning $f$; $a^\ast$ denotes the break-even warning cost at which two policies cost the same.
+
+\paragraph{Geometric and tuning inputs} The uncertain inputs are studied jointly with a Latin-hypercube experiment \cite{kleijnen2015doe} (\supp{Table~\ref{S-tab:doe-factors}}): the synchronization offset of each corridor inside its bootstrap interval, the height of the Corridor~B towers ($26$--$45$~m), a terrain elevation offset ($\pm 5$~m, since no elevation model is used), the margin of the reference frustum ($0$--$4^\circ$) and of the ground frustum ($0$--$8^\circ$), the vertical field of view ($77^\circ \pm 5\,\%$), the mount pitch ($\pm 2^\circ$), the on-board consolidation radius and the scoring gate (each $25$--$75$~m) and $\gamma_{\mathrm{warn}}$ ($0.5$--$0.95$). Each input is changed wherever the model uses it, in both submodels. The design has $192$ runs chosen for near-orthogonality (largest absolute correlation $0.03$ between factors and $0.17$ among the main-effect and interaction columns) and $32$ independent validation runs; every run uses the $50$ common-random-number replications of the C2 stress link and re-scores the recorded video rollouts, which the geometry does not change. We fit a second-order regression metamodel (main effects, two-factor interactions and pure quadratic terms) by least squares in coded units, check it by leave-one-out cross-validation ($R^2_{\mathrm{LOO}}$) and on the $32$ validation runs, and report heteroscedasticity-consistent $95\,\%$ effects only for outputs with positive cross-validated explanatory power. The distribution of each output over all $224$ runs is the propagated geometric uncertainty, conditional on the recorded clips and passes.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Video and semantic state on the matched task}
+\label{sec:res-video}
+
+Tables~\ref{tab:v4} and~\ref{tab:criterion} and Fig.~\ref{fig:v5a-clips} summarize the matched comparison; all video figures are for $500$~kbps unless stated, and full per-link breakdowns appear in \supp{Tables~\ref{S-tab:v4-full}--\ref{S-tab:criterion-full}}.
+
+\paragraph{Supports shown and single-clip leverage} With blind tracks and $1$~s memory on the LTE trace, the twin showed $46.8\,\%$ of the $1{,}902$ pairs, H.264 $45.4\,\%$ and H.265 $46.3\,\%$ (Table~\ref{tab:v4}). Against H.265 the paired difference was $+0.5$~pp ($95\,\%$ hierarchical interval [$-7.3$, $+5.9$]; $\delta^\ast = 6.0$), establishing equivalence within $\pm 10$~pp (though not within $\pm 5$~pp). Against H.264 it was $+1.4$~pp ([$-20.6$, $+19.2$]), leaving no detected difference and spanning nearly $40$~pp. The aligned C2 trace ($46.4$, $45.0$ and $45.9\,\%$) and C2 stress link ($44.7$, $43.3$ and $44.5\,\%$) yielded virtually identical paired differences, and every alternative identity and memory setting followed the same pattern (Table~\ref{tab:v4}). Fig.~\ref{fig:v5a-clips}(a) exposes why H.264 spans a $40$-point interval: a single Corridor~B clip, \code{N12\_m1\_260} ($136$ pairs), produces $-85.2$~pp because the twin and H.265 tracks land just outside the hard $35$~m assignment gate ($0.0\,\%$ recall) whereas H.264 lands inside ($86.8\,\%$), while \code{N10\_m1\_180} ($200$ pairs) yields $+51.2$~pp. Leave-one-clip-out estimates against H.264 therefore swing from $-4.4$ to $+8.1$~pp, and flight-equal-weight means sit at $+5.0$~pp (vs.\ H.264) and $+0.2$~pp (vs.\ H.265).
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Matched ground-truth task on the $12$ geometry-selected clips ($1{,}902$ instant--support pairs in the reference frustum, $\delta = 0$; $500$~kbps video). Same detector, $5$~Hz detection, identity rule and memory in both arms. Levels pooled over pairs (recall) or instants (false items), summed over clips. Differences: $95\,\%$ hierarchical bootstrap (flight $\to$ clip $\to$ replication) and the decision of the single criterion of Section~\ref{sec:design}. Clip and channel intervals in \supp{Tables~\ref{S-tab:v4-full}--\ref{S-tab:v4-diff}}.}
+\label{tab:v4}
+\resizebox{\linewidth}{!}{\input{tables/paper_tab_v4_task.tex}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/paper/fig_v5a_clip_differences.pdf}
+\caption{Twin $-$ video difference in recall per clip on the matched task (C2 stress link, $500$~kbps, $50$ replications), with marker area proportional to the clip's pairs, for blind tracks with $1$~s memory (a, broken $y$-axis isolating the \code{N12\_m1\_260} outlier at $-85.2$~pp alongside \code{N10\_m1\_180} at $+51.2$~pp) and the $3^\circ$ gate with the latest observation (b). Clips are grouped by flight. Shaded bands: $\pm 5$ and $\pm 10$~pp equivalence margins. Right: pooled difference with its $95\,\%$ hierarchical bootstrap interval (flight $\to$ clip $\to$ replication).}
+\label{fig:v5a-clips}
+\end{figure}
+
+\paragraph{Identity radius and precision} Against H.264, recall differences depend on the hard assignment radius (Table~\ref{tab:criterion}): the twin led by $+6.1$ to $+8.6$~pp at $25$, $50$ and $75$~m, whereas $35$~m is the boundary where \code{N12\_m1\_260} reverses the pooled score. Against H.265 the difference remained within $+0.3$ to $+4.2$~pp across all radii, and graded recall was equivalent within $\pm 5$~pp ($+1.1$~pp, [$-5.1$, $+5.8$]). In line with the multiplicity note of Section~\ref{sec:design}, the isolated ``difference detected'' at $50$~m against H.264 ([$+0.7$, $+23.2$]) sits among $70$ unadjusted contrasts while $25$ and $75$~m include zero. No difference was detected in precision ($68.2$--$68.4\,\%$ twin vs.\ $74.3$--$76.7\,\%$ video), F1 or false-item instants (\supp{Section~\ref{S-sec:res-radius}}).
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Single criterion applied to the other comparisons of the matched task ($12$ clips; C2 stress link unless stated). Difference with its $95\,\%$ hierarchical interval; $90\,\%$ interval for the two one-sided tests; $\delta^\ast$: smallest margin at which equivalence would hold (not given when a difference is detected). Geometric instants: at least one support in the reference frustum; discovered by either: at least one in-view support already discovered by either stream. The detector-independent bound counts a pair if a view at most $1$~s old contains the support at $\ge 16$~px (and, for the video, with a local luma PSNR $\ge 30$~dB). All $70$ unadjusted contrasts appear in \supp{Table~\ref{S-tab:criterion-full}}.}
+\label{tab:criterion}
+\resizebox{\linewidth}{!}{\input{tables/paper_tab_criterion.tex}}
+\end{table}
+
+\paragraph{Opportunity and the detector-independent bound} On the C2 stress link, the twin delivered a fresh view ($< 1$~s old) containing an in-view support on $94.7\,\%$ of pairs against $96.3\,\%$ (H.264) and $95.7\,\%$ (H.265) for video; the small $-1.6$ and $-0.9$~pp shortfalls (Table~\ref{tab:criterion}; $-1.1$ and $-0.9$~pp from $98.9\,\%$ vs.\ $99.8$--$100.0\,\%$ on LTE) arise because the twin updates on the $4.85$~Hz obstacle clock rather than the $30$~fps video grid. With $5$th-percentile support box height at $55$~px, both streams deliver roughly $95$--$96\,\%$ fresh opportunity, so shared perception and identity rules, rather than the link or codec, set the recall of about $45\,\%$. Adding a $30$~dB local luma PSNR threshold separates the streams at $500$~kbps ($56.5\,\%$ H.264 and $72.9\,\%$ H.265, yielding $+38.2$ and $+21.9$~pp twin leads), a gap that closes without detected difference at $1000$~kbps (Table~\ref{tab:criterion}).
+
+\paragraph{Lossless counterfactuals and asymmetric scoring} Along the lossless counterfactual chain (\supp{Table~\ref{S-tab:v4-decomp}}), $4$K onboard frames showed no detectable advantage over uncompressed $720$p downscales (Table~\ref{tab:criterion}) because YOLO resizes inputs to $1280$~px. Across all five identity and memory settings, compression to $500$~kbps was the only consistent penalty, costing H.264 $4.9$--$10.7$~pp and H.265 $1.3$--$5.2$~pp, while C2 stress channel losses removed roughly $2.1$~pp per arm (cancelling in the difference) and $0.0$~pp on LTE. In contrast, scoring each stream with its own asymmetric pipeline (whole-flight blind tracks and $1$~s memory for the twin vs.\ $3^\circ$ gate, current picture, $640$-px YOLOE at $10$~Hz and $4^\circ$ frustum margin for video) inflated the twin's recall advantage up to $5.2$-fold ([$3.2$, $10.7$]; $3.4$-fold vs.\ H.265) on the $12$ geometry-selected clips and $5.9$-fold ($4.2$-fold vs.\ H.265) on the four secondary clips (\supp{Table~\ref{S-tab:shapley}}). Exact Shapley attribution over all $64$ coalitions (equivalent to averaging over all $720$ factor orders) assigns $17.7$--$24.5$~pp of the $32$--$37$-pp gap reduction to the identity rule, $5.5$--$10.3$~pp to temporal memory, $2.5$--$14.5$~pp to detector configuration and $0.5$--$6.8$~pp to whole-flight history, leaving nothing to onboard resolution or the link (\supp{Section~\ref{S-sec:further}}).
+
+\paragraph{Bit rate, staleness and outage position} At $250$~kbps the twin outperformed H.264 by $+18.7$~pp ([$+3.3$, $+39.7$]), whereas differences against $250$~kbps H.265 and both $1000$~kbps streams were undetected (Table~\ref{tab:criterion}). Scored on the same basis (IP/UDP/RTP headers plus the $19.4$~Hz JSON pose stream required by video for geolocation), the twin requires $45.4$~kbps on average ($65.2$~kbps during active passes) versus $604$--$617$~kbps for $500$~kbps video (one thirteenth on average and one ninth during passes), and a $24$-B binary pose over UDP lowers the twin to $12.8$~kbps ($32.2$~kbps active; \supp{Table~\ref{S-tab:rates}}). Ground-station prior accounting is evaluated in Section~\ref{sec:res-capacity}. Under C2 stress, link-caused staleness on geometric instants was equivalent within $\pm 5$~pp ($2.9\,\%$ twin vs.\ $2.9$--$3.1\,\%$ video; Table~\ref{tab:criterion}), matching the analytical burst-survival prediction ($4.45\,\%$ predicted vs.\ $4.53\,\%$ simulated). On LTE traces both streams stayed at or below $0.2\,\%$ ($0.01\,\%$ twin vs.\ $0.09$--$0.19\,\%$ video; the $-0.18$~pp, [$-0.56$, $-0.04$] H.265 contrast is a sub-$0.2$-pp marginal entry among $70$ unadjusted tests). Replaying C2 outages at their measured positions or via range-dependent GE reduced staleness below $1\,\%$ while preserving twin--H.265 equivalence within $\pm 10$~pp ($+0.5$~pp, $\delta^\ast = 6.0$ and $5.8$; \supp{Tables~\ref{S-tab:channels} and~\ref{S-tab:criterion-full}}). Neither intra refresh nor Reed--Solomon parity reduced H.264 freezing under bursts (\supp{Tables~\ref{S-tab:video-streams}--\ref{S-tab:residual}}).
+
+\paragraph{Geometric robustness} Across the $224$-run Latin-hypercube design (Table~\ref{tab:doe-effects}), the second-order metamodel for \code{Twin $-$ H.265} exhibits negligible out-of-sample explanatory power ($R^2 = 0.33$, $R^2_{\mathrm{LOO}} = -0.50$, validation $R^2 = 0.10$); its regression coefficients are therefore omitted, and we interpret only its propagated uncertainty distribution, which remains within $\pm 5$~pp (nominal $+0.3$~pp, median $+0.9$~pp, $2.5$th--$97.5$th percentile [$-0.8$, $+3.5$]~pp). Against H.264 ($R^2 = 0.67$, validation $R^2 = 0.42$), the nominal $+1.4$~pp lies at the $4.5$th percentile against a $+6.6$~pp median ([$-1.6$, $+8.6$]~pp, positive in $97\,\%$ of runs), because only near the nominal geometry does \code{N12\_m1\_260} fall just outside the $35$~m twin gate while H.264 falls inside. Under the $3^\circ$ gate, the twin led H.264 in every run ($+3.6$ to $+8.2$~pp).
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Effects of the geometric and tuning inputs (second-order metamodel fitted on $192$ Latin-hypercube runs, C2 stress link, $50$ replications per run). Each entry is the main-effect coefficient in coded units, i.e.\ half the change of the output across the range of the factor with the others at their centre; bold: its $95\,\%$ HC3 interval excludes zero; --: factor does not enter the output, or (for Twin $-$ H.265) metamodel coefficients are omitted because out-of-sample fit is negligible ($R^2_{\mathrm{LOO}} = -0.50$, validation $R^2 = 0.10$). Twin $-$ H.265 and twin $-$ H.264: recall differences at $500$~kbps with blind tracks and $1$~s memory (pp). Curvature, interactions and intervals in \supp{Table~\ref{S-tab:doe-full}}. Last rows: propagated distribution over all $224$ runs, conditional on the recorded clips and passes.}
+\label{tab:doe-effects}
+\resizebox{\linewidth}{!}{\input{tables/paper_tab_doe_effects.tex}}
+\end{table}
+
+\subsection{Capacity-limited FIFO bottleneck and 3D prior amortization}
+\label{sec:res-capacity}
+
+To quantify where finite uplink bandwidth separates the streams, we place a packet-level FIFO bottleneck server of capacity $C \in \{\infty, 1000, 750, 500, 350, 200, 100\}$~kbps with tail-drop budget $B_{\max} = 0.5$~s ahead of $10$ common-random-number DUCC LTE realizations across all $12$ clips ($1{,}902$ pairs; Table~\ref{tab:capacity} and Fig.~\ref{fig:capacity-prior}). Every packet carries a $40$~B IP/UDP/RTP header, and video streams share the bottleneck with the pose stream required for geolocation. At $C = \infty$, the $10$-replication baseline matches Table~\ref{tab:v4} within $0.1$--$0.2$~pp ($46.8\,\%$ twin vs.\ $46.2\,\%$ for $500$~kbps H.265). Full $10$-stream results and a $B_{\max} = 1.0$~s bufferbloat sensitivity are reported in \supp{Section~\ref{S-sec:capacity-detail}} and \supp{Table~\ref{S-tab:capacity-full}}.
+
+Across the $720$p fixed-rate streams (Table~\ref{tab:capacity}, Panel~A), the twin and $500$~kbps H.265 stay equivalent within $\pm 10$~pp at $C = 1000$ and $750$~kbps ($+3.2$ and $+2.8$~pp), where queue drops stay $\le 0.02\,\%$. At $C = 500$~kbps, the combined $604$--$617$~kbps video-plus-pose load saturates the queue ($7.2$--$8.3\,\%$ drops, $316$--$381$~ms mean delay), opening a detected $+9.1$~pp twin advantage over $500$~kbps H.265 ([$+4.0$, $+15.4$]). At $C = 350$~kbps, both $500$~kbps streams collapse ($13.9\,\%$ H.264, $5.5\,\%$ H.265; twin leads $+32.8$ and $+41.2$~pp), while $250$~kbps H.265 ($357$~kbps wire rate) still holds $42.0\,\%$. At $C \le 200$~kbps, all four $720$p configurations collapse below $6\,\%$ recall ($5.6\,\%$ H.264 and $1.0\,\%$ H.265 at $500$~kbps, $0.2$--$1.8\,\%$ at $250$~kbps; $14.5$--$74.4\,\%$ queue drops), whereas the twin maintains $46.4$--$46.7\,\%$ recall across $100$--$1000$~kbps with $0\,\%$ queue drop and $< 50$~ms delay ($46.5\,\%$ with binary pose at $100$~kbps). Doubling the queue budget to $B_{\max} = 1.0$~s on a lossless FIFO link confirms that larger buffers do not rescue video, converting tail drops into $739$--$977$~ms bufferbloat (\supp{Section~\ref{S-sec:capacity-detail}}).
+
+To test whether spatial and bitrate adaptation rescues video at $100$--$200$~kbps, Panel~B of Table~\ref{tab:capacity} evaluates capacity-adapted $480$p ($150$~kbps) and $360$p ($100$ and $150$~kbps) H.265 streams. Under the $4$-slice RTP ($38.4$~kbps header floor at $30$~fps) and $19.4$~Hz JSON pose ($40.5$~kbps) protocol, packetization and pose headers alone consume $78.9$~kbps before any video payload. Consequently, the $150$~kbps $480$p and $360$p streams total $235.4$ and $235.7$~kbps on the wire: they sustain $38.2$ and $30.7\,\%$ recall at $C = 350$~kbps yet suffer queue congestion at $C = 200$~kbps ($16.9\,\%$ and $15.3\,\%$ recall; twin leads $+29.7$ and $+31.3$~pp). Reducing $360$p to $100$~kbps ($183.6$~kbps wire) eliminates queueing at $C = 200$~kbps and recovers $28.8\,\%$ recall ($+17.8$~pp twin lead, [$-3.5$, $+43.5$], no difference detected), yet all three $4$-slice low-resolution streams still collapse to $0.0$--$0.3\,\%$ at $C = 100$~kbps ($16.0$--$27.2\,\%$ queue drops). Switching to $1$-slice RTP ($9.6$~kbps floor, $11.0$~kbps actual) with $24$~B binary pose ($9.9$~kbps) lowers the overhead floor to $19.5$~kbps, achieving $37.7\,\%$ recall ($3.0\,\%$ frozen frames) at $C = \infty$ and $31.9\,\%$ recall ($+14.7$~pp twin lead, [$-7.6$, $+38.3$], $54.5$~ms mean delay, $0.0\,\%$ queue drop) at $C = 200$~kbps; however, its $122.9$~kbps coded wire rate still exceeds $C = 100$~kbps, causing $7.4\,\%$ queue drops, $305.9$~ms mean delay and $0.0\,\%$ recall (twin $-$ video $+46.4$~pp, [$+18.9$, $+70.7$]).
+
+Even if the $18.4$~MB ($147.2$~Mbit) pre-loaded ground-station Cesium $3$D Tiles prior is charged against cumulative mission data, the twin breaks even against $500$~kbps H.265 ($617$~kbps wire rate) at $4.3$~min (and against $250$~kbps H.265 at $7.9$~min), shorter than the $5.0$~min Flight~B sortie (Fig.~\ref{fig:capacity-prior}(c); \supp{Section~\ref{S-sec:capacity-detail}}).
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Capacity-limited FIFO bottleneck sensitivity on the $12$ geometry-selected clips ($1{,}902$ pairs, $10$ CRN DUCC LTE realizations, tail-drop delay budget $B_{\max} = 0.5$~s, blind tracks and $1$~s memory). Panel~A compares $720$p fixed-rate video against the twin; Panel~B evaluates capacity-adapted $360$p/$480$p H.265 baselines (4-slice RTP + JSON pose, and 1-slice RTP + $24$~B binary pose). Co-transmitted $19.4$~Hz pose shares the link with video. Differences: twin (JSON) $-$ video in matched recall with $95\,\%$ hierarchical bootstrap intervals (flight $\to$ clip $\to$ replication, $B = 2000$); bold indicates a detected difference (interval excludes zero). Full $10$-stream breakdown and $B_{\max} = 1.0$~s sensitivity in \supp{Section~\ref{S-sec:capacity-detail}} and \supp{Table~\ref{S-tab:capacity-full}}.}
+\label{tab:capacity}
+\resizebox{\linewidth}{!}{\input{tables/paper_tab_capacity.tex}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/paper/fig_capacity_prior.pdf}
+\caption{Coupled capacity-limited FIFO bottleneck ($12$ clips, $10$ CRN DUCC LTE realizations, $B_{\max} = 0.5$~s) and cumulative $3$D prior data accounting. (a) Matched recall (blind tracks, $1$~s memory) against link capacity $C$ for the twin, $720$p streams, and capacity-adapted $480$p ($150$~kbps) and $360$p ($100$~kbps) H.265 baselines; grey shading marks $C \le 500$~kbps. (b) Mean queueing plus serialization delay against $B_{\max} = 500$~ms. (c) Cumulative mission data volume versus duration when the $18.4$~MB ground-station $3$D prior is charged to the twin (wire rates from \supp{Table~\ref{S-tab:rates}}), breaking even against $500$~kbps H.265 at $4.3$~min.}
+\label{fig:capacity-prior}
+\end{figure}
+
+\subsection{Twin-side display policies and synthetic retirements}
+\label{sec:res-policies}
+
+Because the semantic stream's low bit rate avoids FIFO collapse while its stable rendering masks packet losses, the ground station requires a display policy for missing updates (Table~\ref{tab:policies}, Fig.~\ref{fig:pareto}; full intervals and per-link tables in \supp{Tables~\ref{S-tab:channel-policies}--\ref{S-tab:orders}}). With the perception chain of Section~\ref{sec:perception}, post-discovery detection probability is $0.67$ per in-view tick, yielding live confirmation within $1$~s on $83.3\,\%$ of post-discovery in-view support--ticks under lossless and LTE links and $80.3\,\%$ on the C2 stress link ([$74.9$, $87.8$]; varying from $57.1\,\%$ in M\_20\_1R to $86.0\,\%$ in M\_20\_1RR).
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Display policies with blind on-board tracks ($U_F = 1{,}185$ in-frustum and $U_O = 4{,}267$ out-of-frustum support--ticks within $215$~m); means over $50$ CRN replications. UNW: stale in-frustum support--ticks without a warning; UNW$_{\mathrm{loss}}$: the part a lossless link would have kept fresh; NUIS: in-frustum warnings also raised on a lossless link; OOFA: warnings on out-of-frustum supports; DEL: deletions of supports that still exist; loss silences warned: share of the link-caused stale in-frustum episodes warned before they end; PH: proxy-seconds per run of unmatched tracks (phantoms and surplus duplicates) displayed without a warning within $215$~m. LTE trace: within $0.07$ points of the lossless values. --: not run on that condition. No policy is dominated on any link.}
+\label{tab:policies}
+\resizebox{\linewidth}{!}{\input{tables/paper_tab_policies.tex}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/paper/fig_policies_pareto.pdf}
+\caption{Presentation trade-offs of the eight display policies with blind on-board tracks ($U_F = 1{,}185$ in-view and $U = 5{,}452$ total support--ticks within $215$~m). Horizontal axis: unwarned staleness (UNW, $\%~U_F$). Vertical axes: (a) nuisance warnings also raised on a lossless link (NUIS, $\%~U_F$); (b) deletions of supports that still exist (DEL, $\%~U$). Filled markers: C2 stress link, mean and $95\,\%$ channel CI over $50$ replications; thick grey bars: $95\,\%$ pass-cluster bootstrap interval (representative policies); open markers: lossless link. Existence-filter tuning sweep and out-of-view alarms appear in \supp{Table~\ref{S-tab:policies-ccal}} and \supp{Fig.~\ref{S-fig:sensitivity}}.}
+\label{fig:pareto}
+\end{figure}
+
+\paragraph{Existence versus freshness and policy trade-offs} On the C2 stress link, the three-state rule leaves $3.98\,\%$ of in-view support--ticks unwarned ($0.04\,\%$ link-caused, because blind track medoids lie $11$--$18$~m from surveyed positions), warns $99.1\,\%$ of link-caused silences, deletes nothing and incurs $6.4\,\%$ nuisance warnings set by detector misses (Epistemic-PD trades $-0.24$~pp nuisance warnings for $+0.24$~pp unwarned staleness). Hold-last raises no warnings and deletes nothing, but displays $12.3\,\%$ of in-view support--ticks stale without warning ($1.87\,\%$ link-caused). AoI-timeouts eliminate unwarned staleness at the cost of either deleting existing supports ($27.8\,\%$ at $\tau = 2$~s) or flooding out-of-view alarms ($29.8\,\%$ at $\tau = 30$~s). Crucially, the Bernoulli existence filter ($5.5\,\%$ unwarned staleness, $1.6\,\%$ nuisance warnings, $4.1\,\%$ out-of-view alarms, $8.0\,\%$ deletions) warns only $8.7\,\%$ of link-caused silences: because lost pose heartbeats suppress filter updates, it models object existence rather than link freshness. No policy is dominated across five or six objectives (\supp{Table~\ref{S-tab:orders}}), and most surviving pass-level orderings hold structurally from policy definitions. Only two empirical orderings survive pass variability on C2 stress: the existence filter leaves $+1.51$~pp more unwarned staleness than the rule ([$0.14$, $2.87$], \supp{Table~\ref{S-tab:channel-policies}}; rendered $+1.50$ [$0.12$, $2.97$] in \supp{Table~\ref{S-tab:orders}} due to independent bootstrap seeds and rounding), and the $30$~s timeout raises $+25.7$~pp more out-of-view alarms than the filter. The former disappears when outages keep their measured positions ($-0.34$~pp, [$-1.71$, $+1.07$]).
+
+\paragraph{Phantom tracks and synthetic retirements} The overriding operational bottleneck is blind-track false presence: without a ground-side GIS filter or inventory, the $20$ phantom tracks (all $> 56.7$~m from surveyed supports, including $7$ from flight M\_20\_1) occupy $64.0\,\%$ of displayed proxy time under both the three-state rule and hold-last, alongside $8.8\,\%$ duplicate tracks and $27.3\,\%$ surveyed supports (\supp{Table~\ref{S-tab:classes}}). Visual inspection classifies those $20$ phantoms as $15$ terrain/vegetation false detections, $3$ partial-tower projections behind T$_{B1}$ and $2$ mis-geolocated Corridor~A poles beyond the $35$~m gate. The existence filter reduces the phantom share to $34.0\,\%$ only via the same deletion mechanism that removes real supports; if phantom display costs $f = 0.5$ per tick and deletion $d = 1$, the existence filter becomes lowest-cost for $0.51 < a < 5.71$ (\supp{Section~\ref{S-sec:res-costs}}). Finally, across $200$ synthetic retirements compared with matched placebos (\supp{Section~\ref{S-sec:retire-detail}}, \supp{Tables~\ref{S-tab:retire}--\ref{S-tab:retire-full}}), no policy discriminates a retirement from an ordinary detector silence at event level ($34.8\,\%$ vs.\ $31.3\,\%$ flagged under the rule; $39.2\,\%$ vs.\ $32.3\,\%$ under the filter; $100\,\%$ vs.\ $100\,\%$ under timeouts). Discrimination occurs only upon revisiting the site ($93.8\,\%$ vs.\ $15.2\,\%$ in-view warned time under the rule), while timeouts lower unwarned presence only by flagging existing out-of-view supports ($89.3\,\%$).
+
+\section{Discussion and limitations}
+\label{sec:discussion}
+
+\paragraph{Detector-mediated support visibility versus inspection} Under matched scoring on exogenous LTE and C2 losses, $500$~kbps H.265 video and the semantic twin yielded equivalent detector-mediated support visibility within $\pm 10$~pp ($+0.5$~pp on LTE), while H.264 remained inconclusive across $\pm 20$~pp (median $+6.6$~pp over geometric uncertainty). Both streams delivered a fresh view on roughly $95$--$96\,\%$ of in-view pairs, so the evaluated perception chain ($P_D = 0.67$, $19.25$~m median geolocation error against a $35$~m gate, top-1 box limit) governed absolute recall. Under unconstrained capacity, the measurements support three twin advantages: a $13$-fold mean bit-rate reduction ($45.4$ vs.\ $617$~kbps, comparable to semantic reductions in power-line vision--language reporting \cite{farahani2026evlm}), a $30$~dB local picture-quality bound not matched by $500$~kbps video, and per-object staleness cues. Once capacity drops to $\le 500$~kbps, however, the coupled FIFO bottleneck turns that rate ratio into widening recall separation: $500$~kbps H.265 falls to $37.6\,\%$ at $500$~kbps and $5.5\,\%$ at $350$~kbps ($13.9\,\%$ for H.264), and all tested $720$p streams collapse below $6\,\%$ at $\le 200$~kbps, whereas the twin retains $46.4$--$46.7\,\%$ recall across $100$--$1000$~kbps ($46.8\,\%$ at $C = \infty$) and amortizes its pre-loaded $3$D prior in $4.3$~min. Lowering resolution to capacity-adapted $360$p H.265 ($100$~kbps) recovers $28.8$--$31.9\,\%$ recall at $200$~kbps, yet protocol and pose headers plus coded video still overflow $100$~kbps ($0.0$--$0.3\,\%$ recall across $360$p/$480$p). Because semantic proxies cannot convey insulator defects, conductor damage or unmodelled obstacles, practical ground stations point toward a hybrid architecture (an always-on semantic layer paired with on-demand or rate-adapted video for inspection), following hybrid designs that send detections alongside video \cite{mohammad2013uavdetection}.
+
+\paragraph{Methodological lessons for heterogeneous-stream simulation} Asymmetric scoring inflated the twin's recall advantage up to $5.2$-fold on the $12$ geometry-selected clips ($5.9$-fold on the four secondary clips), and Shapley decomposition traced that illusion primarily to identity and memory mismatches rather than link loss or onboard resolution. Similar structural asymmetries appear in published evaluations (such as comparing H.265 receiver re-detection against precomputed source tracks \cite{sun2026objectstate}) and motivate common-detection benchmarks in tracking \cite{dendorfer2021motchallenge, sanmiguel2022tem} and matched re-evaluations \cite{musgrave2020realitycheck}. Evaluation-window selection poses a second pitfall: selecting clips on twin detections shifted matched results by $1$--$2$~pp, and although our geometric eligibility rule was coded before computing any matched output, whole-flight twin results and asymmetric video scores on secondary clips already existed and the rule was not externally pre-registered. Matching every scoring component, decomposing residual gaps via order-independent Shapley attribution, pre-registering clip selection and enforcing one inferential criterion are transferable requirements across heterogeneous-stream simulations, from UAV video vs.\ telemetry to LiDAR vs.\ semantic meshes or VCM feature streams \cite{duan2020vcm} vs.\ pixel codecs \cite{wang2023dvst}.
+
+\paragraph{Trade-offs of visibility-gated display rules} The three-state rule never shows a stale entity as live or deletes within retention, warning $99.1\,\%$ of link-caused silences when the delivered ground frustum matches the reference frustum. With blind tracks it still leaves about $4\,\%$ of in-view support--ticks unwarned even without loss and inherits about $6.4\,\%$ detector-driven nuisance warnings. On surveyed supports alone it minimizes weighted cost when warnings cost less than unwarned staleness; counting phantom tracks reverses that ranking unless deletions carry high operational penalties.
+
+\paragraph{Existence filtering versus freshness and retirement detection} When pose packets act as the sole heartbeat, lost link cycles suppress existence-filter updates, so the filter tracks object existence rather than link freshness ($8.7\,\%$ link-silence warnings vs.\ $8.0\,\%$ deletions of real supports). Neither timeouts nor existence filters detect synthetic retirements without revisiting the site; transmitting explicit per-cycle negative reports with sequence numbers, akin to multi-robot negative information \cite{powers2005negative}, would separate link loss from confirmed absence.
+
+\paragraph{Pre-display identity filtering against phantom tracks} Without an inventory or GIS gate at the ground station, $20$ phantom tracks consume $64.0\,\%$ of displayed proxy time under non-deleting policies. Pre-display identity filtering against the operator's geospatial inventory is therefore a deployment prerequisite for any twin display rule.
+
+\paragraph{Threats to validity}
+\begin{itemize}
+\item \emph{Channel.} Exogenous loss isolates burst effects under condition~(i), while Section~\ref{sec:res-capacity} bounds open-loop FIFO queueing across $100$--$1000$~kbps ($B_{\max} = 0.5$ and $1.0$~s); closed-loop congestion control (GCC, SCReAM, QUIC) and adaptive bitrate switching \cite{carlucci2017gcc, johansson2018scream, langley2017quic, baltaci2022uavabr} remain outside the model. Our flights logged only $1$~s command-uplink counters rather than a video downlink trace, while DUCC LTE traces come from another platform and load. The ground-station $3$D prior is assumed pre-loaded before flight ($15$--$147$~s at $1$--$10$~Mbps), imposing a higher upfront cost on ultra-short sorties without pre-flight connectivity.
+\item \emph{Sample.} Four flights over two corridors yield $7$ discovered twin passes and $12$ clips across $3$ flights ($N_{\mathrm{eff}} = 2.2$ flights, $10$ distinct bootstrap multisets), so hierarchical intervals remain coarse. Equivalence margins ($\pm 5$, $\pm 10$~pp) were chosen post hoc, and the $70$ supplementary contrasts carry no multiplicity correction; threshold-free hierarchical intervals and $\delta^\ast$ therefore anchor inference.
+\item \emph{Perception.} The evaluated chain ($P_D = 0.67$, $19.25$~m median geolocation error, top-1 box cap, $5$th-percentile height $55$~px) limits absolute recall in both arms. Multi-box detection of smaller distant supports would penalize compressed $720$p video more than $4$K onboard inference while adding little twin bit rate, making our matched recall comparison conservative for the twin. Inter-implementation detector disagreement ($92$--$93\,\%$) shifts existence-filter deletions by $1.78$~pp.
+\item \emph{Geometry.} Absent a digital elevation model, nominal support heights, nominal intrinsics and uncertain Corridor~B synchronization are propagated via the $224$-run Latin hypercube, conditional on the recorded clips and passes.
+\item \emph{Identity.} Visual inspection resolved P4/P6 and classified all $20$ phantoms, though P1/P2 and P9/P10 pairings remain sensitive to synchronization and mount uncertainty, and H.264 comparisons remain sensitive to the $35$~m gate (\code{N12\_m1\_260}).
+\item \emph{Video and fixed parameters.} H.265 results depend on the \code{libx265}/\code{libavcodec} build and error concealment; sub-$80$~kbps extreme spatial/temporal downsampling, closed-loop ABR switching, and a ground-side tracker with multi-minute history were not evaluated. The staleness threshold $\tau_s = 1$~s was fixed, retirements are synthetic, and the frustum test omits terrain occlusion, which is minor over flat corridors \cite{morse2010coverage}.
+\item \emph{Operators.} No human operators participated; whether warnings on one in sixteen in-view ticks aid ground-station situational awareness requires operator-in-the-loop experiments \cite{endsley1995theory}.
+\end{itemize}
+
+\section{Conclusions}
+\label{sec:conclusion}
+
+We presented a generalizable trace-driven comparison protocol for heterogeneous telemetry streams, instantiated on four UAV power-line inspection flights, verified against an Unreal Engine~5.8 plugin and partially validated against recorded link counters. Under matched detector, identity and memory rules across $12$ geometry-selected clips under exogenous loss, the semantic twin and $500$~kbps H.265 video delivered equivalent detector-mediated support visibility within $\pm 10$~pp on replayed LTE traces ($46.8\,\%$ vs.\ $46.3\,\%$, $+0.5$~pp, [$-7.3$, $+5.9$]), aligned C2 outages ($+0.5$~pp, $\delta^\ast = 6.0$) and stationary GE stress, while H.264 comparisons were inconclusive ($+1.4$~pp, [$-20.6$, $+19.2$]; $+6.6$~pp median over geometric uncertainty) with no detected precision gap. Under exogenous loss, the shared perception pipeline set recall and burst losses produced comparable staleness in both arms; in contrast, asymmetric scoring manufactured up to a $5.2$-to-$5.9$-fold recall illusion driven mainly by identity and memory rules. Under a coupled FIFO bottleneck, the twin's $13$-fold bit-rate advantage ($45.4$ vs.\ $617$~kbps) preserves $46.4$--$46.7\,\%$ recall across $100$--$1000$~kbps with $< 50$~ms delay ($46.8\,\%$ at $C = \infty$). Conversely, $500$~kbps video degrades at $500$~kbps ($+9.1$~pp twin lead) and collapses at $350$~kbps ($5.5\,\%$ H.265, $13.9\,\%$ H.264); all tested $720$p streams collapse below $6\,\%$ at $\le 200$~kbps; and although capacity-adapted $360$p H.265 ($100$~kbps) recovers $28.8$--$31.9\,\%$ at $200$~kbps, packetization and pose overheads plus coded video still force all tested $360$p/$480$p configurations to $0.0$--$0.3\,\%$ at $100$~kbps. Because semantic proxies cannot replace pixels for defect inspection, ground stations require a hybrid design. Among twin display policies, none dominated, existence filtering tracked presence rather than link freshness, retirements went undetected without revisiting the site, and phantom tracks occupied $64.0\,\%$ of displayed time under non-deleting policies, making pre-display GIS identity filtering essential.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Xabier Olaz}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Visualization. \textbf{Daniel Al\'aez}: Methodology, Software, Validation, Data curation, Writing -- review \& editing. \textbf{Iker Go\~ni}: Software, Validation, Data curation. \textbf{Jes\'us Villadangos Alonso}: Conceptualization, Formal analysis, Resources, Writing -- review \& editing, Supervision, Project administration.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. FuVeX Civil S.L.\ provided the flight recordings and logs; it had no role in the study design, analysis or writing.
+
+\section*{Funding}
+This work was supported by Ministerio de Ciencia, Innovaci\'on y Universidades del Gobierno de Espa\~na / Agencia Estatal de Investigaci\'on under project \textit{Entornos Cognitivos para el Envejecimiento Aut\'onomo, Activo y Saludable} [grant number PID2024-158490OB-C32] and project \textit{LongRange ElectraDrone AI} (ElectroDron) [grant number CPP2024-011509]; and by Departamento de Industria y de Transici\'on Digital Empresarial del Gobierno de Navarra under projects H2DRON [grant number 0011-1411-2024-000038] and FREEDRONE [grant number 0011-1411-2025-000086]. The funding sources had no involvement in the study design, in the collection, analysis and interpretation of data, in the writing of the report, or in the decision to submit the article for publication.
+
+\section*{Data availability}
+The simulation and analysis code, the configuration files, the patch of the Unreal Engine plugin, a standalone CPU-only synthetic demo (\code{examples/synthetic\_demo/run\_demo.py}, about $35$~s runtime without private data), every figure file and the aggregate result tables behind every result table of this paper and of its supplementary material and behind Figs.~\ref{fig:v5a-clips}, \ref{fig:capacity-prior} and~\ref{fig:pareto} and \supp{Figs.~\ref{S-fig:video} and~\ref{S-fig:sensitivity}} are publicly available at \url{https://github.com/xabierolaz/vr_telemetry} (release tag \texttt{v1.0-simpat}). The raw flight logs and onboard video recordings belong to FuVeX Civil S.L. The intermediate data derived from them (trajectories, per-tick detections and tracks, link-outage traces, video and twin rollouts), which also feed Fig.~\ref{fig:channel} and \supp{Figs.~\ref{S-fig:geo}, \ref{S-fig:ue} and~\ref{S-fig:timeline}}, and the code files that contain surveyed support positions are available from the corresponding author on reasonable request, subject to the permission of FuVeX Civil S.L. The cellular-trace realizations are regenerated by the published scripts from the public DUCC dataset \cite{purucker2023ducc}, distributed under CC BY-NC-SA 4.0; the result tables derived from it are shared under the same licence.
+
+\section*{Ethics statement}
+This study involved no human participants and no animals. The flights were industrial inspection operations performed by FuVeX Civil S.L.
+
+\section*{Acknowledgements}
+The authors thank FuVeX Civil S.L.\ for the four power-line inspection flight recordings and flight logs.
+
+\setlength{\bibsep}{1pt plus 0.3ex}
+\bibliographystyle{elsarticle-num}
+\bibliography{pipeline_b}
+
+\end{document}

@@ -3,7 +3,7 @@
 """s7_corridor_map.py -- Corridor A / B maps: 4 flight trajectories, 13 GT supports,
 ROW geofence and per-variant (A1-A4) estimated support positions with their error.
 
-Evidence package 2026-10-28 (vrih_pipeline_b). Real data only:
+Evidence package 2026-10-28. Real data only:
   * reproducibility/flights/raw_candidate_boxes_619frames.json  (authors' cached detector boxes)
   * reproducibility/flights/trajectory_*.csv                    (flight logs, one row per video frame)
   * reproducibility/flights/corridor_ground_truth.csv           (13 GT supports)
@@ -32,7 +32,7 @@ from pathlib import Path
 
 import numpy as np
 
-PKG = Path(__file__).resolve().parents[2]          # D:\UPNA\papers\vrih_pipeline_b
+PKG = Path(__file__).resolve().parents[2]          # repository root
 OUT = PKG / "evidence_20261028"
 sys.path.insert(0, str(PKG / "tools"))
 from geo_projector import GeoProjector  # noqa: E402  (read-only import)

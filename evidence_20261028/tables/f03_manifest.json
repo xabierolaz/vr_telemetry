@@ -1,5 +1,5 @@
 {
-  "input": "D:\\UPNA\\papers\\vrih_pipeline_b\\reproducibility\\multiflight_geolocation_errors.csv",
+  "input": "reproducibility\\multiflight_geolocation_errors.csv",
   "sha256": "7467cf70fa2f1432749a9eb59e29bd1d306ad20176840816acf5c410971077f8",
   "scipy": "1.18.1",
   "statsmodels": "0.15.0",

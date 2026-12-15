@@ -72,11 +72,6 @@ def main():
     fig, axs = plt.subplots(2, 2, figsize=(S.FULL, 5.6))
     axs = axs.ravel()
     col_b, mk_b = S.POLICY_STYLE["Bernoulli"]
-    off_map = {
-        0: {0: (5, 3, "left"), 4: (-4, 5, "right"), 8: (-5, 4, "right")},
-        1: {0: (-5, -5, "right"), 4: (-6, -4, "right"), 8: (-5, 4, "right")},
-        2: {0: (-5, -3, "right"), 4: (4, 5, "left"), 8: (-5, 4, "right")},
-    }
     for i, (ax, (ym, ylab)) in enumerate(zip(axs[:3], METRICS)):
         # tuning sweep of the Bernoulli filter: margin 0 -> 4 -> 8 deg at each gamma_warn
         for g, ls in (("0.5", "-"), ("0.8", "--"), ("0.95", ":")):
@@ -86,11 +81,9 @@ def main():
             ax.scatter(xs, ys, s=10, marker="o", facecolors="white", edgecolors=col_b, linewidths=0.7, zorder=2)
             if g == "0.95":
                 for r, x, y in zip(pts, xs, ys):
-                    deg = int(round(float(r["margin_deg"])))
-                    dx, dy, ha = off_map[i][deg]
-                    ax.annotate(f"{deg}°", (x, y), xytext=(dx, dy), textcoords="offset points",
-                                fontsize=7, color=col_b, ha=ha, va="bottom" if dy >= 0 else "top",
-                                bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none", alpha=0.88), zorder=5)
+                    ax.annotate(f"{float(r['margin_deg']):.0f}°", (x, y), xytext=(-3, 3), textcoords="offset points",
+                                fontsize=7, color=col_b, ha="right", va="bottom",
+                                bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none", alpha=0.8))
         # policies whose points coincide (R = 2 with R = 1, Bernoulli with persistence) are drawn first and larger
         for pol in S.POLICY_ORDER8:
             col, mk = S.POLICY_STYLE[pol]

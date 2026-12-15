@@ -1,14 +1,14 @@
 # Reproducibility package
 
-**Paper:** *Video or semantic state for situational awareness in UAV power-line inspection? A matched, detector-mediated trace-driven simulation under lossy and capacity-limited links* (X. Olaz, D. Aláez, I. Goñi, J. Villadangos Alonso; submitted to *Simulation Modelling Practice and Theory*, release tag `v1.0-simpat`). Manuscript `pipeline_b_concept.tex`, supplementary material `supplementary.tex`.
+**Paper:** *Matched trace-driven comparison of video and semantic-state streams under lossy and capacity-limited UAV links* (X. Olaz, D. Aláez, I. Goñi, J. Villadangos Alonso; submitted to *Simulation Modelling Practice and Theory*, release tag `v1.0-simpat`). Manuscript `pipeline_b_concept.tex`, supplementary material `supplementary.tex`.
 
-Table and figure numbers in Section 4 reflect the submission package of 15 December 2026 (including the aligned-link hierarchical bootstrap intervals `s160` and the capacity-limited FIFO bottleneck and 3D-prior amortization study `s161`–`s162`). This file describes the analysis chain as it is in the code; every dependency listed was read from the scripts.
+Table and figure numbers in Section 4 reflect the revised submission package of 15 December 2026 (including the aligned-link hierarchical bootstrap intervals `s160`, the 10-stream capacity-limited FIFO bottleneck and 3D-prior amortization study with $360$p/$480$p low-resolution baselines `s161`–`s162` / `s161_r4_lowres.py`–`s162_r4_analysis.py`, and the R1–R4 table/figure updates). This file describes the analysis chain as it is in the code; every dependency listed was read from the scripts.
 
 ## 1. Layout
 
 | Path | Content |
 |---|---|
-| `evidence_20261028/scripts/` | Simulation and analysis scripts (`s1`–`s162`). Run them from this folder. |
+| `evidence_20261028/scripts/` | Simulation and analysis scripts (`s1`–`s162`, plus R4 low-res extension `s161_r4_lowres.py` and `s162_r4_analysis.py`). Run them from this folder. |
 | `evidence_20261028/tables/` | Result tables written by the scripts (`t_*.csv/.json/.tex`), and `claims_sources_simpat.json` (written by `s121`): for every number quoted in the text, the table, row selector and field it comes from. |
 | `tables/` | The `.tex` tables that the manuscript and the supplementary material `\input` (`paper_tab_*`, `supp_tab_*`). |
 | `figures/paper/` | The figures of the manuscript and the supplementary material (PDF, and PNG at 300 dpi). |
@@ -22,7 +22,7 @@ Paths inside the scripts are relative to the repository root (they are resolved 
 
 ## 2. What is public and what is not
 
-**Public (repository `xabierolaz/vr_telemetry`, release tag `v1.0-simpat`).** The scripts (`s1`–`s162`), the synthetic demo (`examples/synthetic_demo/`), the result tables, the paper tables and figures, the plugin sources and patch, under the licences of `LICENSE` (code, MIT) and `LICENSE-DATA.txt` (tables and figures, CC BY 4.0, except the DUCC-derived files, CC BY-NC-SA 4.0).
+**Public (repository `xabierolaz/vr_telemetry`, release tag `v1.0-simpat`).** The scripts (`s1`–`s162` including R4 low-res scripts `s161_r4_lowres.py` and `s162_r4_analysis.py`), the synthetic demo (`examples/synthetic_demo/`), the result tables, the paper tables and figures, the plugin sources and patch, under the licences of `LICENSE` (code, MIT) and `LICENSE-DATA.txt` (tables and figures, CC BY 4.0, except the DUCC-derived files, CC BY-NC-SA 4.0).
 
 **Not public; available from the corresponding author on reasonable request, subject to the permission of FuVeX Civil S.L.** The raw inputs belong to FuVeX Civil S.L. Neither they nor the intermediate data derived from them are in the public repository:
 
@@ -60,6 +60,7 @@ Every table that the manuscript and the supplementary material `\input` is writt
 cd evidence_20261028/scripts
 python s120_paper_tables.py        # standard library only; writes the 27 files listed below into tables/
 python s71_paper_tables.py         # standard library only; see the note on s71
+python s162_r4_analysis.py --from-csv  # Tables 6 & S43 and Fig. 4 from aggregate t_cap_*.csv
 python s101_fig_pareto.py          # Fig. 5
 python s103_fig_video_twin.py      # Fig. S1
 python s104_fig_sensitivity.py     # Fig. S4
@@ -136,27 +137,28 @@ The example was run in a copy of the repository without `local_data/`, in a fres
 
 "Chain" names refer to the upstream chains of Section 5. Tables marked *withheld* are not in the public repository (Section 2).
 
-### Manuscript (final SIMPAT submission: Tables 1–6, Figs. 1–5)
+### Manuscript (revised SIMPAT submission: Tables 1–7, Figs. 1–5)
 
 | No. | Element | Written by | Reads | Upstream |
 |---|---|---|---|---|
 | Fig. 1 | Model structure | TikZ in `pipeline_b_concept.tex` | — | — |
-| Table 1 | Flights | typed in `pipeline_b_concept.tex` | durations: `t_wire_bitrate_G.json`; frames & 5 Hz paths: `t_geo_path_lengths.csv`; supports seen: `t_geo_effective_sample.csv` | `s72`, `s47`, `s49` |
+| Table 1 | Positioning against the closest work | typed in `pipeline_b_concept.tex` | — | — |
+| Table 2 | Flights | typed in `pipeline_b_concept.tex` | durations: `t_wire_bitrate_G.json`; frames & 5 Hz paths: `t_geo_path_lengths.csv`; supports seen: `t_geo_effective_sample.csv` | `s72`, `s47`, `s49` |
 | Fig. 2 | Channel validation (C2 + DUCC) | `s108_fig_channel_validation.py` → `fig_channel_validation_cell.pdf` | `t_channel_calibration.json`, `t_channel_validation.csv`, `t_cell_calibration.json`, `local_data/.../C/` | chains C and D |
-| Table 2 | Matched ground-truth task | `s120` → `tables/paper_tab_v4_task.tex` | `t_v4_task_main.csv`, `t_v4_diff_main.csv`, `t_v5a_inference.csv` | `s135`, `s153` |
-| Fig. 3 | Clip-level recall differences | `s154_v5a_fig_policy_misc.py` → `fig_v5a_clip_differences.pdf` | `t_v4_per_clip.csv`, `t_v5a_inference.csv` | `s135`, `s153` |
-| Table 3 | Single criterion across matched comparisons | `s120` → `tables/paper_tab_criterion.tex` | `t_v5a_summary.csv`, `t_v5a_radius.csv`, `t_v5a_upper_bound.csv` | `s150`–`s153` |
-| Table 4 | Geometric and tuning metamodel (DoE) | `s120` → `tables/paper_tab_doe_effects.tex` | `t_v5b_doe_effects.csv`, `t_v5b_doe_fit.csv`, `t_v5b_doe_propagation.csv` | `s155`–`s156` |
-| Table 5 | Capacity-limited FIFO bottleneck | `s162_capacity_analysis_and_fig.py` → `tables/paper_tab_capacity.tex` | `t_cap_summary.csv`, `t_cap_diffs.csv` (from `s161` 12-clip FIFO + `libavcodec` + GPU runs; `s162` also exports `t_cap_b1000_summary.csv` for $B_{\max} = 1.0$~s) | `s161`–`s162` |
-| Fig. 4 | Capacity-limited FIFO bottleneck and 3D prior amortization | `s162_capacity_analysis_and_fig.py` → `fig_capacity_prior.pdf` | `t_cap_summary.csv`, `t_cap_diffs.csv`, `t_v5a_rates_same_basis.csv` | `s161`–`s162`, `s153` |
-| Table 6 | Display policies with blind tracks | `s120` → `tables/paper_tab_policies.tex` | `t_twinB_pareto.csv`, `t_cell_twin_main.csv`, `t_t5_phantom_objective.csv`, `t_v5b_channel_twin.csv` | `s84`, `s111`, `s142`, `s157` |
-| Fig. 5 | Presentation trade-offs of display policies | `s101_fig_pareto.py` (clean label placement) → `fig_policies_pareto.pdf` | `t_twinB_metrics_long.csv`, `t_twinB_pareto.csv`, `t_twinB_filter_sweep.csv`, `t_twinB_ci_between.csv` | `s84`, `s86` |
+| Table 3 | Matched ground-truth task | `s120` → `tables/paper_tab_v4_task.tex` | `t_v4_task_main.csv`, `t_v4_diff_main.csv`, `t_v5a_inference.csv` | `s135`, `s153` |
+| Fig. 3 | Clip-level recall differences | `s154_v5a_fig_policy_misc.py` (R3 broken y-axis) → `fig_v5a_clip_differences.pdf` | `t_v4_per_clip.csv`, `t_v5a_inference.csv` | `s135`, `s153` |
+| Table 4 | Single criterion across matched comparisons | `s120` (2-dp staleness rows) → `tables/paper_tab_criterion.tex` | `t_v5a_summary.csv`, `t_v5a_radius.csv`, `t_v5a_upper_bound.csv` | `s150`–`s153` |
+| Table 5 | Geometric and tuning metamodel (DoE) | `s120` (M4 Twin $-$ H.265 suppressed) → `tables/paper_tab_doe_effects.tex` | `t_v5b_doe_effects.csv`, `t_v5b_doe_fit.csv`, `t_v5b_doe_propagation.csv` | `s155`–`s156` |
+| Table 6 | Capacity-limited FIFO bottleneck | `s162_r4_analysis.py` → `tables/paper_tab_capacity.tex` | `t_cap_summary.csv`, `t_cap_diffs.csv` (from `s161_capacity_bottleneck.py` 720p + `s161_r4_lowres.py` 360p/480p 12-clip FIFO + `libavcodec` + GPU runs; `s162` also exports `t_cap_b1000_summary.csv` for $B_{\max} = 1.0$~s) | `s161`–`s162`, `s161_r4_lowres`, `s162_r4_analysis` |
+| Fig. 4 | Capacity-limited FIFO bottleneck and 3D prior amortization | `s162_r4_analysis.py` → `fig_capacity_prior.pdf` | `t_cap_summary.csv`, `t_cap_diffs.csv`, `t_v5a_rates_same_basis.csv` | `s161`–`s162`, `s161_r4_lowres`, `s162_r4_analysis`, `s153` |
+| Table 7 | Display policies with blind tracks | `s120` → `tables/paper_tab_policies.tex` | `t_twinB_pareto.csv`, `t_cell_twin_main.csv`, `t_t5_phantom_objective.csv`, `t_v5b_channel_twin.csv` | `s84`, `s111`, `s142`, `s157` |
+| Fig. 5 | Presentation trade-offs of display policies | `s101_fig_pareto.py` (R3 1×2 clean layout) → `fig_policies_pareto.pdf` | `t_twinB_metrics_long.csv`, `t_twinB_pareto.csv`, `t_twinB_filter_sweep.csv`, `t_twinB_ci_between.csv` | `s84`, `s86` |
 
-Additional updates in release `v1.0-simpat`: `s160_aligned_hier_ci.py` computes the exact hierarchical bootstrap intervals (`B = 2000`, `s153.Engine`) for the position-preserving V5b channel conditions (`t_v5b_hier_ci.csv`, `tables/paper_tab_channels.tex` = Table S43, `tables/supp_tab_criterion_full.tex` = Table S11); `s161_capacity_bottleneck.py` and `s162_capacity_analysis_and_fig.py` produce the full six-stream capacity breakdown (`tables/supp_tab_capacity_full.tex` = Table S44) and the $B_{\max} = 1.0$~s bufferbloat sensitivity (`t_cap_b1000_summary.csv`).
+Additional updates in release `v1.0-simpat`: `s160_aligned_hier_ci.py` computes the exact hierarchical bootstrap intervals (`B = 2000`, `s153.Engine`) for the position-preserving V5b channel conditions (`t_v5b_hier_ci.csv`, `tables/paper_tab_channels.tex` = Table S42, `tables/supp_tab_criterion_full.tex` = Table S11); `s161_capacity_bottleneck.py`, `s161_r4_lowres.py`, and `s162_r4_analysis.py` produce the full ten-stream capacity breakdown (six 720p/twin baselines plus four 360p/480p low-resolution H.265 baselines, `tables/supp_tab_capacity_full.tex` = Table S43) and the $B_{\max} = 1.0$~s bufferbloat sensitivity (`t_cap_b1000_summary.csv`).
 
 Numbers quoted in the text are listed with their source in `evidence_20261028/tables/claims_sources_simpat.json` (written by `s121_claims_sources.py`, which names 81 result tables). A few of those sources are private: `t_twinB_tracks.csv`, `reproducibility/flights/corridor_ground_truth.csv`, and `local_data/.../G/r95_envelopes.json`, `T4/s83_checks.json` and `F/timeline_blind_selected.{csv,json}`; the values taken from them are in `claims_sources_simpat.json`. Section 6.5: Unreal Engine frame time from `t_ue58_frame_time_measured.csv` (`s12`, from the `s9` measurement inside the editor); modelled latency from `t_twin2_latency_modelled_cal_G.csv` (`s77`, which runs `s38` on the `s73` feed with `--tinf-json ../tables/t_inference_gpu_for_latency.json`); detector inference time from `t_inference_gpu.json` (`s80`). No script writes `t_inference_gpu_for_latency.json`: it holds the two `times_ms` arrays of `t_inference_gpu.json`, which were checked to be identical. Section 4.1: regression against the earlier implementation in `t_twin_meta.json` (`s2`); ground frustum against the onboard flag in `t_ground_service_vs_plugin.csv` (`s5`); plugin against the reference model in `t_ue3_frustum_cpp_vs_python.csv` (`s51`), `t_ue3_state_agreement.csv` and `t_ue3_confusion.csv` (`s53`, from the `s50`/`s52` replays), and `t_ue3_frustum_cpp_timing.txt` (output of `s81_frustum_cpp_timing.cpp` on the `s51` test grid).
 
-### Supplementary material (Tables S1–S45, Figs. S1–S5)
+### Supplementary material (Tables S1–S44, Figs. S1–S5)
 
 | No. | Element | Written by | Reads | Upstream |
 |---|---|---|---|---|
@@ -200,11 +202,10 @@ Numbers quoted in the text are listed with their source in `evidence_20261028/ta
 | Table S38 | Synthetic retirements on the C2 stress link | `s120` → `tables/paper_tab_retire.tex` | `t_t5_retire.csv`, `t_twinB_retire.csv` | `s143` (chain T5), `s85` (chain T4) |
 | Table S39 | Synthetic retirements, every policy and both links | `s120` → `tables/supp_tab_retire_full.tex` | `t_t5_retire.csv` | `s143` (chain T5) |
 | Table S40 | Single-frame geolocation error on all 5 Hz ticks | `s71` (`geo_table`) → `evidence_20261028/tables/paper_tab_geoloc.tex`, copied to `tables/` | `t_geo_ablation.csv` (rows `dense5hz`) | `s47` (chain G) |
-| Table S41 | Positioning against the closest work | typed in `supplementary.tex` | — | — |
-| Table S42 | Link-caused staleness on geometric instants $Q_{\mathrm{ref}}$ | `s120` → `tables/paper_tab_stale.tex` | `t_v5a_summary.csv` | `s153` |
-| Table S43 | Link conditions and position of the outages | `s120` → `tables/paper_tab_channels.tex` (with `s160` hierarchical CIs) | `t_v5b_channel_alignment.csv`, `t_v5b_channel_stale.csv`, `t_v5b_channel_task.csv`, `t_v5b_hier_ci.csv` | `s157`, `s160` |
-| Table S44 | Capacity-limited FIFO bottleneck sensitivity across all six streams | `s162_capacity_analysis_and_fig.py` → `tables/supp_tab_capacity_full.tex` | `t_cap_summary.csv`, `t_cap_diffs.csv` (and `t_cap_b1000_summary.csv` for $B_{\max} = 1.0$~s text) | `s161`–`s162` |
-| Table S45 | Partition of the 200 synthetic retirements | `s120` → `tables/paper_tab_retire_partition.tex` | `t_v5b_retire_contingency.csv` | `s159` |
+| Table S41 | Link-caused staleness on geometric instants $Q_{\mathrm{ref}}$ | `s120` (2-dp rows) → `tables/paper_tab_stale.tex` | `t_v5a_summary.csv` | `s153` |
+| Table S42 | Link conditions and position of the outages | `s120` → `tables/paper_tab_channels.tex` (with `s160` hierarchical CIs) | `t_v5b_channel_alignment.csv`, `t_v5b_channel_stale.csv`, `t_v5b_channel_task.csv`, `t_v5b_hier_ci.csv` | `s157`, `s160` |
+| Table S43 | Capacity-limited FIFO bottleneck sensitivity across all ten streams | `s162_r4_analysis.py` → `tables/supp_tab_capacity_full.tex` | `t_cap_summary.csv`, `t_cap_diffs.csv` (and `t_cap_b1000_summary.csv` for $B_{\max} = 1.0$~s text) | `s161`–`s162`, `s161_r4_lowres`, `s162_r4_analysis` |
+| Table S44 | Partition of the 200 synthetic retirements | `s120` → `tables/paper_tab_retire_partition.tex` | `t_v5b_retire_contingency.csv` | `s159` |
 | Fig. S1 | Video against twin on the matched task (12 clips) | `s103_fig_video_twin.py` → `fig_video_vs_twin.pdf` | `t_v4_task_main.csv`, `t_v4_rates.csv`, `t_v4_stale.csv`, `t_v5a_summary.csv`, `t_v5b_channel_stale.csv` | `s135`, `s153`, `s157` |
 | Fig. S2 | Single-frame base-contact error and conformal coverage | `s105_fig_geoloc.py` → `fig_geolocation.pdf` | `local_data/.../G/geo_obs.csv` through `s46.load` (private); `t_geo_r95_oos.csv` | `s45`, `s46` (chain G) |
 | Fig. S3 | Verification of Unreal Engine 5.8 plugin against reference model | `s107_fig_ue_verification.py` → `fig_ue_verification.pdf` | `local_data/.../ground_service_timelines.csv` (`s5`), `local_data/.../U/ue_*.csv` (`s52` replays), `reproducibility/multiflight_geolocation_errors.csv` (private) | chain U |
